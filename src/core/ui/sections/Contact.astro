@@ -1,0 +1,73 @@
+---
+/** How to reach you: phone, email and address, from the contact details in site.config.ts. */
+import { site } from 'virtual:foundations'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The heading. */
+  title?: string
+}
+
+const { title } = Astro.props
+const { email, phone, address } = site.contact
+---
+
+{(email || phone || address?.length) && (
+  <section class="section">
+    {title && <h2>{title}</h2>}
+    <dl>
+      {phone && (
+        <div>
+          <dt class="label">{words.phone}</dt>
+          <dd>
+            <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+          </dd>
+        </div>
+      )}
+      {email && (
+        <div>
+          <dt class="label">{words.email}</dt>
+          <dd>
+            <a href={`mailto:${email}`}>{email}</a>
+          </dd>
+        </div>
+      )}
+      {address && address.length > 0 && (
+        <div>
+          <dt class="label">{words.address}</dt>
+          <dd>
+            {address.map(line => (
+              <span>{line}</span>
+            ))}
+          </dd>
+        </div>
+      )}
+    </dl>
+  </section>
+)}
+
+<style>
+  h2 {
+    margin-block-end: 1.25rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.75rem;
+  }
+
+  dd {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  dd span {
+    display: block;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>

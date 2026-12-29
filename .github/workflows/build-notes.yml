@@ -1,0 +1,20 @@
+# Only for Foundations itself. Setting up a site removes this file.
+name: Build notes
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  build-notes:
+    # Pull requests that a program opens, such as automatic updates, have no notes to write.
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node .github/build-notes.mjs
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}

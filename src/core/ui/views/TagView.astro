@@ -1,0 +1,39 @@
+---
+/** Every tag, or the posts with one tag. Its title is in src/content/pages/tags.mdx. */
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import PostList from '../components/PostList.astro'
+import Tags from '../components/Tags.astro'
+import WithSide from '../components/WithSide.astro'
+import Layout from '../Layout.astro'
+import type { Page, Post } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  page: Page
+  title: string
+  tags: { name: string; slug: string; posts: Post[] }[]
+  /** The tag in the address. Without it, the page lists them all. */
+  tag?: string | undefined
+}
+
+const { page, title, tags, tag } = Astro.props
+const chosen = tag ? tags[0] : undefined
+---
+
+<Layout title={title} description={chosen ? undefined : page.data.description}>
+  <div class="content">
+    <Breadcrumbs
+      above={chosen && [{ label: page.data.title, href: '/tags/' }]}
+      here={chosen?.name ?? title}
+    />
+    {chosen ? (
+      <WithSide>
+        <PostList posts={chosen.posts} />
+      </WithSide>
+    ) : tags.length ? (
+      <Tags tags={tags.map(t => t.name)} />
+    ) : (
+      <p>{words.noPosts}</p>
+    )}
+  </div>
+</Layout>

@@ -1,0 +1,40 @@
+---
+/** An image from src/content/images/, resized for the screen it is on. */
+import { Image } from 'astro:assets'
+import { findImage } from '../lib/images.ts'
+
+interface Props {
+  /** File name in src/content/images/ */
+  image: string
+  /** What it shows. Empty only when the words beside it already say so. */
+  alt: string
+  /** How wide it is drawn, for the browser to choose a size. */
+  sizes?: string
+  /** True when it is at the top of the page and should load at once. */
+  first?: boolean
+}
+
+const { image, alt, sizes = '(min-width: 60rem) 40rem, 100vw', first = false } = Astro.props
+if (typeof alt !== 'string')
+  throw new Error(`The image "${image}" has no description. Add imageAlt to say what it shows.`)
+const file = findImage(image)
+const loading = first
+  ? ({ loading: 'eager', fetchpriority: 'high' } as const)
+  : ({ loading: 'lazy' } as const)
+const wide = (width: number) => [400, 800, 1200, 1600].filter(w => w < width).concat(Math.min(width, 1600))
+---
+
+{typeof file === 'string' ? (
+  <img src={file} alt={alt} {...loading} />
+) : file.format === 'svg' ? (
+  <img src={file.src} width={file.width} height={file.height} alt={alt} {...loading} />
+) : (
+  <Image src={file} alt={alt} widths={[...new Set(wide(file.width))]} sizes={sizes} {...loading} />
+)}
+
+<style>
+  img {
+    width: 100%;
+    border-radius: var(--radius-image);
+  }
+</style>

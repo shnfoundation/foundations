@@ -1,0 +1,58 @@
+---
+/** Your opening hours, from the contact details in site.config.ts. */
+import { site } from 'virtual:foundations'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The heading. Without it, the heading is "Opening hours". */
+  title?: string
+  /** A line under the hours, such as a holiday closing. */
+  note?: string
+}
+
+const { title = words.openingHours, note } = Astro.props
+const hours = site.contact.hours ?? []
+---
+
+{hours.length > 0 && (
+  <section class="section">
+    <h2>{title}</h2>
+    <table>
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col">{words.days}</th>
+          <th scope="col">{words.hours}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {hours.map(row => (
+          <tr>
+            <th scope="row">{row.days}</th>
+            <td>{row.hours}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {note && <p>{note}</p>}
+  </section>
+)}
+
+<style>
+  h2 {
+    margin-block-end: 1.25rem;
+  }
+
+  table {
+    display: table;
+  }
+
+  th {
+    padding-inline-end: 2.5rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin-block-start: 1rem;
+    color: var(--ink-soft);
+  }
+</style>

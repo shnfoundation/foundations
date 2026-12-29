@@ -1,0 +1,34 @@
+---
+/** The list of posts, a few to a page. Its title and opening words are in src/content/pages/blog.mdx. */
+import type { Page as Paged } from 'astro'
+import { render } from 'astro:content'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Pagination from '../components/Pagination.astro'
+import PostList from '../components/PostList.astro'
+import WithSide from '../components/WithSide.astro'
+import Layout from '../Layout.astro'
+import type { Page, Post } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+import { sections } from '../sections/index.ts'
+
+interface Props {
+  page: Page
+  posts: Paged<Post>
+}
+
+const { page, posts } = Astro.props
+const { title, description, image } = page.data
+const { Content } = await render(page)
+const tab = posts.currentPage > 1 ? `${title}, ${posts.currentPage}` : title
+---
+
+<Layout title={tab} band={title} description={description} image={image}>
+  <div class="content">
+    <Breadcrumbs here={title} />
+    {posts.currentPage === 1 && <Content components={sections} />}
+    <WithSide>
+      {posts.data.length ? <PostList posts={posts.data} /> : <p>{words.noPosts}</p>}
+      <Pagination page={posts} />
+    </WithSide>
+  </div>
+</Layout>

@@ -1,0 +1,11 @@
+dist
+.astro
+.netlify
+package-lock.json
+docs/case-study/*.md
+docs/devrelay
+src/content
+test-results
+playwright-report
+# Came with its own style, before this check existed.
+.claude/skills/build-story/

@@ -1,0 +1,148 @@
+---
+/** Every page's frame: head, skip link, header, title band, content and footer. */
+import { site, stage } from 'virtual:foundations'
+import brand from '../../site/brand.css?raw'
+import '../../site/brand.css'
+import './auk/roles.css'
+import SiteFooter from './components/SiteFooter.astro'
+import SiteHeader from './components/SiteHeader.astro'
+import { getPage } from './lib/content.ts'
+import { findImage } from './lib/images.ts'
+import { words } from './lib/words.ts'
+import './styles/base.css'
+import './styles/tokens.css'
+
+interface Props {
+  /** Leave it out and the tab shows the site's name alone. */
+  title?: string | undefined
+  description?: string | undefined
+  /** Picture for link previews: a file name in src/content/images/ */
+  image?: string | undefined
+  /** The heading in the band at the top. It is the title unless you set it. false leaves the band out. */
+  band?: string | false | undefined
+  type?: 'website' | 'article'
+}
+
+const { title, description = site.description, image, band = title, type = 'website' } = Astro.props
+const tab = title && title !== site.name ? `${title} | ${site.name}` : site.name
+const canonical = new URL(Astro.url.pathname, site.url).href
+const picture = image ? findImage(image) : undefined
+const preview = picture && new URL(typeof picture === 'string' ? picture : picture.src, site.url).href
+const hasBlog = Boolean(await getPage('blog'))
+
+// Heading fonts load early, but only the ones the brand file uses.
+const fonts = Object.entries(
+  import.meta.glob<string>('/src/site/fonts/*.woff2', { eager: true, query: '?url', import: 'default' }),
+).filter(([file]) => brand.includes(file.slice('/src/site/fonts/'.length)))
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Before anything is drawn, so a chosen theme never flashes.
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+    <style is:inline>
+      @layer base, auk;
+    </style>
+    <title>{tab}</title>
+    <meta name="description" content={description} />
+    {stage === 'staging' && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {hasBlog && <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />}
+    {fonts.map(([, url]) => (
+      <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />
+    ))}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {preview && <meta property="og:image" content={preview} />}
+    <meta name="twitter:card" content={preview ? 'summary_large_image' : 'summary'} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {words.skip}
+    </a>
+    {stage === 'staging' && <p class="stage label">{words.testSite}</p>}
+    <header>
+      <SiteHeader />
+    </header>
+    <main id="main" tabindex="-1">
+      {band && (
+        <div class="band">
+          <h1>{band}</h1>
+          <p>{description}</p>
+        </div>
+      )}
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  main {
+    flex: 1;
+    min-width: 0;
+    padding-block-end: 2rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip {
+    position: absolute;
+    z-index: 1;
+    padding: 0.75rem 1.25rem;
+    background: var(--paper);
+    transform: translateY(-120%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  .stage {
+    max-width: none;
+    padding: 0.375rem 1.25rem;
+    border-block-end: 1px solid var(--rule);
+    background: var(--warning-bg);
+    color: var(--warning);
+    text-align: center;
+  }
+
+  .band {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    min-height: clamp(14rem, 31vw, 24.75rem);
+    margin-block-end: 2rem;
+    padding: 3rem var(--gutter);
+    background: var(--paper-sunk);
+    text-align: center;
+  }
+
+  .band p {
+    font-size: clamp(1.125rem, 0.9vw + 0.9rem, 1.5rem);
+    line-height: 1.5;
+  }
+</style>

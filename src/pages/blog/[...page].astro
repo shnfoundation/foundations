@@ -1,0 +1,15 @@
+---
+import type { Page as Paged } from 'astro'
+import { type Page, type Post, blogPaths } from '../../core/ui/lib/content.ts'
+import BlogView from '../../core/ui/views/BlogView.astro'
+
+export const getStaticPaths = blogPaths
+interface Props {
+  intro: Page
+  page: Paged<Post>
+}
+
+const { intro, page } = Astro.props
+---
+
+<BlogView page={intro} posts={page} />

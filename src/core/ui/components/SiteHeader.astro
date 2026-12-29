@@ -1,0 +1,149 @@
+---
+/** The bar at the top: menu, site name, theme and account. The menu is Auk's popover. */
+import AccountMenu from '#auth/AccountMenu.astro'
+import { featureMenu, site } from 'virtual:foundations'
+import '../auk/popover.css'
+import { words } from '../lib/words.ts'
+import ThemeToggle from './ThemeToggle.astro'
+
+const menu = [...site.menu, ...featureMenu]
+const path = Astro.url.pathname.replace(/\/?$/, '/')
+const isHere = (href: string) => href.replace(/\/?$/, '/') === path
+---
+
+<div class="bar">
+  <nav aria-labelledby="menu-button">
+    <button
+      type="button"
+      class="icon-button"
+      id="menu-button"
+      popovertarget="menu"
+      aria-expanded="false"
+      aria-label={words.menu}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+    <div
+      class="auk-popover"
+      id="menu"
+      popover="auto"
+      data-placement="trigger"
+      role="group"
+      aria-labelledby="menu-button"
+    >
+      <ul data-part="body" class="plain-list">
+        {menu.map(item => (
+          <li>
+            <a href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+  <a class="name" href="/">
+    {site.name}
+  </a>
+  <div class="end">
+    <ThemeToggle />
+    <AccountMenu />
+  </div>
+</div>
+
+<script>
+  // From Auk's popover: the browser opens and closes it, this says so in an attribute.
+  const menu = document.getElementById('menu')
+  const button = document.getElementById('menu-button')
+  menu?.addEventListener('toggle', event => {
+    button?.setAttribute('aria-expanded', String((event as ToggleEvent).newState === 'open'))
+  })
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4rem;
+    padding-inline: 1rem;
+  }
+
+  .name {
+    min-width: 0;
+    padding-block: 0.625rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .name:hover {
+    text-decoration: underline;
+  }
+
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .bar :global(.icon-button) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .bar :global(.icon-button:hover),
+  .bar :global(.icon-button[aria-expanded='true']) {
+    border-color: color-mix(in srgb, currentcolor 30%, transparent);
+  }
+
+  .bar :global(.icon-button svg) {
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .auk-popover {
+    --auk-popover-inline-size: min(16rem, calc(100vw - 2rem));
+    --auk-popover-max-block-size: calc(100dvh - 5rem);
+    --auk-popover-padding: 0.5rem;
+    --auk-popover-focus-width: 2px;
+    --auk-popover-focus-offset: -2px;
+  }
+
+  /* Without this, a browser that has no popover would show the menu open for good. */
+  @supports not selector(:popover-open) {
+    #menu-button {
+      display: none;
+    }
+  }
+
+  li a {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--island-bg);
+  }
+
+  li a[aria-current] {
+    font-weight: 600;
+  }
+</style>

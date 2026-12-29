@@ -1,0 +1,69 @@
+---
+/** Content with a column beside it for the newest posts and the tags. The column goes under it on a phone. */
+import { getPage, getPosts, getTags } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+import PostList from './PostList.astro'
+import Tags from './Tags.astro'
+
+const posts = (await getPosts()).slice(0, 3)
+const tags = (await getPage('tags')) ? await getTags() : []
+---
+
+<div class="with-side">
+  <div class="main">
+    <slot />
+  </div>
+  <aside aria-label={words.latestPosts}>
+    <slot name="side" />
+    {posts.length > 0 && (
+      <section>
+        <h2>{words.latestPosts}</h2>
+        <PostList posts={posts} size="links" />
+      </section>
+    )}
+    {tags.length > 0 && (
+      <section>
+        <h2>{words.tags}</h2>
+        <Tags tags={tags.map(tag => tag.name)} look="list" />
+      </section>
+    )}
+  </aside>
+</div>
+
+<style>
+  .with-side {
+    display: grid;
+    gap: 3rem 2rem;
+  }
+
+  .main {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  aside {
+    min-width: 0;
+  }
+
+  aside > :global(*) {
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  aside > :global(* + *) {
+    margin-block-start: 1.25rem;
+  }
+
+  aside :global(h2) {
+    margin-block-end: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 60rem) {
+    .with-side {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+  }
+</style>

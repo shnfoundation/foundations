@@ -1,0 +1,63 @@
+---
+import { featureMenu, site } from 'virtual:foundations'
+import { words } from '../lib/words.ts'
+
+const { email, phone } = site.contact
+const links = [...site.menu, ...featureMenu]
+---
+
+<footer>
+  <ul class="plain-list">
+    {links.map(link => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+      </li>
+    ))}
+  </ul>
+  {(email || phone) && (
+    <ul class="plain-list">
+      {email && (
+        <li>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+      )}
+      {phone && (
+        <li>
+          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+        </li>
+      )}
+    </ul>
+  )}
+  <p>
+    &copy; {new Date().getFullYear()} {site.name}. {words.rights}
+  </p>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2rem 1.25rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

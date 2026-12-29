@@ -1,0 +1,147 @@
+---
+/** The opening of a page: a large headline, a sentence and up to two buttons, with a picture beside it if you like. Use it once, first on the page. */
+import Button from '../components/Button.astro'
+import Picture from '../components/Picture.astro'
+
+interface Props {
+  /** The headline. Short works best. */
+  title: string
+  /** A few words above the headline. */
+  eyebrow?: string
+  /** One or two sentences under the headline. */
+  text?: string
+  /** What the main button says. */
+  buttonLabel?: string
+  /** Where the main button goes. */
+  buttonHref?: string
+  /** What the second button says. */
+  secondLabel?: string
+  /** Where the second button goes. */
+  secondHref?: string
+  /** A picture, by its file name in src/content/images/ */
+  image?: string
+  /** What the picture shows. Needed with a picture. */
+  imageAlt?: string
+  /** A few words above the picture. */
+  imageLabel?: string
+}
+
+const {
+  title,
+  eyebrow,
+  text,
+  buttonLabel,
+  buttonHref,
+  secondLabel,
+  secondHref,
+  image,
+  imageAlt,
+  imageLabel,
+} = Astro.props
+---
+
+<section class:list={['hero', 'bleed', { pictured: image }]}>
+  <div class="words">
+    {eyebrow && <p class="label">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {text && <p class="deck">{text}</p>}
+    {(buttonHref || secondHref) && (
+      <div class="buttons">
+        {buttonHref && buttonLabel && <Button href={buttonHref}>{buttonLabel}</Button>}
+        {secondHref && secondLabel && (
+          <Button href={secondHref} variant="secondary">
+            {secondLabel}
+          </Button>
+        )}
+      </div>
+    )}
+  </div>
+  {image && (
+    <figure>
+      {imageLabel && <figcaption class="label">{imageLabel}</figcaption>}
+      <Picture image={image} alt={imageAlt as string} sizes="(min-width: 60rem) 26rem, 92vw" first />
+    </figure>
+  )}
+</section>
+
+<style>
+  .hero {
+    --size: clamp(2.75rem, 6.6vw, 4.5rem);
+
+    display: grid;
+    align-items: center;
+    gap: 3.5rem;
+    padding-block: 4.5rem 4rem;
+    background: var(--paper-sunk);
+  }
+
+  .words,
+  figure {
+    min-width: 0;
+  }
+
+  h1 {
+    margin-block-end: 1.25rem;
+    font-size: var(--size);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-transform: none;
+  }
+
+  .words > .label {
+    margin-block-end: 1.25rem;
+  }
+
+  .deck {
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: calc(var(--size) / 3.2);
+    font-size: max(1.0625rem, calc(var(--size) / 3.2));
+    line-height: 1.5;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2rem;
+  }
+
+  figure {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  figure :global(img) {
+    border-radius: 0;
+  }
+
+  figcaption {
+    padding: 0.625rem 1rem;
+    border-block-end: 1px solid var(--rule);
+    background: var(--paper-sunk);
+    font-size: 0.6875rem;
+  }
+
+  @media (min-width: 60rem) {
+    .pictured {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .hero {
+      gap: 2.25rem;
+      padding-block: 3rem 2.5rem;
+    }
+  }
+
+  /* A long word fits no line on the narrowest screens, and a hyphen beats a bare break. */
+  @media (max-width: 21rem) {
+    h1 {
+      hyphens: auto;
+    }
+  }
+</style>

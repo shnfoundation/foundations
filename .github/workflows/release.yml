@@ -1,0 +1,24 @@
+# Puts the version on the test site live. Only a person starts it.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        default: Show what would go live
+        options:
+          - Show what would go live
+          - Release
+          - Undo the last release
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/shared-release.yml
+    with:
+      what: ${{ inputs.what }}

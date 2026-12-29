@@ -1,0 +1,64 @@
+---
+/** Writing with a picture beside it. Write the paragraphs inside. */
+import Button from '../components/Button.astro'
+import Picture from '../components/Picture.astro'
+
+interface Props {
+  /** The heading. */
+  title: string
+  /** A picture, by its file name in src/content/images/ */
+  image: string
+  /** What the picture shows. */
+  imageAlt: string
+  /** The side the picture is on. */
+  imageSide?: 'left' | 'right'
+  /** What the button says. */
+  buttonLabel?: string
+  /** Where the button goes. */
+  buttonHref?: string
+}
+
+const { title, image, imageAlt, imageSide = 'right', buttonLabel, buttonHref } = Astro.props
+---
+
+<section class:list={['section', imageSide]}>
+  <div>
+    <h2>{title}</h2>
+    <div class="prose">
+      <slot />
+    </div>
+    {buttonHref && buttonLabel && (
+      <p class="button">
+        <Button href={buttonHref}>{buttonLabel}</Button>
+      </p>
+    )}
+  </div>
+  <Picture image={image} alt={imageAlt} />
+</section>
+
+<style>
+  section {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  h2 {
+    margin-block-end: 1.25rem;
+  }
+
+  .button {
+    margin-block-start: 1.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5rem;
+    }
+
+    .left > div {
+      order: 1;
+    }
+  }
+</style>

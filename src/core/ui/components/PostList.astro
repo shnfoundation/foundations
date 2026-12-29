@@ -1,0 +1,84 @@
+---
+import { type Post, postAddress, showDate } from '../lib/content.ts'
+
+interface Props {
+  posts: Post[]
+  /** `large` for the blog itself, `small` for a section of another page, `links` for a side column. */
+  size?: 'large' | 'small' | 'links'
+}
+
+const { posts, size = 'large' } = Astro.props
+const Title = size === 'small' ? 'h3' : 'h2'
+---
+
+{size === 'links' ? (
+  <ul class="plain-list links">
+    {posts.map(post => (
+      <li>
+        <a href={postAddress(post)}>{post.data.title}</a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class:list={['plain-list', size]}>
+    {posts.map(post => (
+      <li>
+        <Title>
+          <a href={postAddress(post)}>{post.data.title}</a>
+        </Title>
+        <p>{post.data.description}</p>
+        <p class="date">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{showDate(post.data.date)}</time>
+        </p>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: grid;
+    gap: 2rem;
+  }
+
+  li {
+    max-width: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  li:has(p) {
+    padding-block-end: 2rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .large h2 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.15;
+  }
+
+  li > p {
+    margin-block-start: 0.75rem;
+  }
+
+  li > .date {
+    margin-block-start: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .links {
+    gap: 0.25rem;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 0.1875rem;
+  }
+</style>

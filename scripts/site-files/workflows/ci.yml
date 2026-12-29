@@ -1,0 +1,14 @@
+# This only calls the shared version in Foundations, which is kept up to date for you.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    uses: shnfoundation/foundations/.github/workflows/shared-ci.yml@production

@@ -1,0 +1,36 @@
+---
+/** A band that asks for one thing, such as donating or signing up. */
+import Button from '../components/Button.astro'
+
+interface Props {
+  /** The heading: what you are asking. */
+  title: string
+  /** One or two sentences on why. */
+  text?: string
+  /** What the button says. */
+  buttonLabel: string
+  /** Where the button goes: a page here, or a full address such as your donation page. */
+  buttonHref: string
+}
+
+const { title, text, buttonLabel, buttonHref } = Astro.props
+---
+
+<section class="section bleed">
+  <h2>{title}</h2>
+  {text && <p>{text}</p>}
+  <Button href={buttonHref}>{buttonLabel}</Button>
+</section>
+
+<style>
+  section {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "$comment": "Written by Foundations. `npm run upgrade` reads this to know what it may change.",
+  "version": "1.0.0",
+  "repository": "https://github.com/shnfoundation/foundations.git",
+  "core": [
+    "src/core/**",
+    "src/adapters/**",
+    "src/features/**",
+    "src/middleware.ts",
+    "src/env.d.ts",
+    "astro.config.ts",
+    "scripts/**",
+    "netlify.toml",
+    "supabase/migrations/*_foundations_*.sql",
+    ".claude/skills/{site-setup,customize-design,upgrade-site,build-pages,manage-site,release-site}/**",
+    "docs/guides/**",
+    "tests/{foundation,ui,releases,upgrades,agents}/**",
+    "tsconfig.json",
+    "eslint.config.js",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    ".prettierrc.json",
+    ".nvmrc",
+    ".npmrc",
+    ".env.example",
+    "AGENTS.md",
+    "docs/architecture.md",
+    "foundations.json"
+  ]
+}

@@ -1,0 +1,39 @@
+---
+/** Links to the headings of a long page. */
+import { words } from '../lib/words.ts'
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[]
+}
+
+const headings = Astro.props.headings.filter(h => h.depth === 2 || h.depth === 3)
+---
+
+{headings.length > 1 && (
+  <nav aria-labelledby="contents-title">
+    <h2 id="contents-title">{words.onThisPage}</h2>
+    <ul class="plain-list">
+      {headings.map(h => (
+        <li class:list={{ deeper: h.depth === 3 }}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .deeper {
+    padding-inline-start: 1rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.1875rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

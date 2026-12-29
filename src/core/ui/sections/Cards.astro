@@ -1,0 +1,57 @@
+---
+/** A group of short items, such as programs or services. Put one Card inside for each. */
+interface Props {
+  /** The heading above the group. */
+  title?: string
+  /** `cards` are boxes side by side. `rows` are smaller, with a thin line above each. */
+  look?: 'cards' | 'rows'
+}
+
+const { title, look = 'cards' } = Astro.props
+---
+
+<section class="section">
+  {title && <h2 class="section-title">{title}</h2>}
+  <div class:list={['cards', look]}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+  }
+
+  .rows {
+    grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 24rem), calc(50% - 1.25rem)), 1fr));
+    gap: 0 2.5rem;
+  }
+
+  /* The same Card, made quiet: no box, only a line above. */
+  .rows :global(.card) {
+    --auk-box-padding: 1rem 0;
+    --auk-box-bg: transparent;
+    --auk-box-radius: 0;
+
+    border: 0;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .rows :global(.card h3) {
+    font-size: 1rem;
+  }
+
+  .rows :global(.card .prose) {
+    margin-block-start: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .rows :global(.card .more a) {
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 0;
+  }
+</style>

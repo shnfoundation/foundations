@@ -1,0 +1,12 @@
+---
+// Makes a page for every file in src/content/pages/. To add a page, add a file there.
+import { type Page, pagePaths } from '../core/ui/lib/content.ts'
+import PageView from '../core/ui/views/PageView.astro'
+
+export const getStaticPaths = pagePaths
+interface Props {
+  page: Page
+}
+---
+
+<PageView page={Astro.props.page} />

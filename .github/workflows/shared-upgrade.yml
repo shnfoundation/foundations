@@ -1,0 +1,89 @@
+# Takes the newest Foundations release and proposes it. Every site calls this same file.
+name: Shared upgrade
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Installs and runs the new packages, so this job may read and nothing more.
+  upgrade:
+    name: Upgrade and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      outcome: ${{ steps.upgrade.outputs.outcome }}
+      version: ${{ steps.upgrade.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # A cache would be shared with jobs that may write to the repository.
+          package-manager-cache: false
+      - run: npm ci
+      - id: upgrade
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir "$RUNNER_TEMP/upgrade"
+          code=0
+          node scripts/upgrade.ts --report "$RUNNER_TEMP/upgrade/report.md" || code=$?
+          # 2 is failed checks and 3 is a conflict. Both are reported below. Anything else is a fault here.
+          case $code in 0|2|3) ;; *) exit "$code" ;; esac
+          git diff --binary "$GITHUB_SHA" HEAD > "$RUNNER_TEMP/upgrade/changes.patch"
+      - if: steps.upgrade.outputs.outcome != 'none'
+        uses: actions/upload-artifact@v7
+        with:
+          name: upgrade
+          path: ${{ runner.temp }}/upgrade
+          retention-days: 7
+
+  propose:
+    name: Open the pull request
+    needs: upgrade
+    if: needs.upgrade.outputs.outcome != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: foundations-upgrade
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.upgrade.outputs.version }}
+      OUTCOME: ${{ needs.upgrade.outputs.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: upgrade
+          path: ${{ runner.temp }}/upgrade
+      # The upgrade is added to the branch and never run here. This job uses its own copy of the scripts.
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -R scripts "$RUNNER_TEMP/scripts"
+          propose() { node "$RUNNER_TEMP/scripts/open-pull-request.ts" --branch foundations-upgrade --body "$RUNNER_TEMP/upgrade/report.md" "$@"; }
+          if [ "$OUTCOME" = conflicts ]; then
+            propose --title "Foundations $VERSION needs your help" --issue-only
+          else
+            git apply --index "$RUNNER_TEMP/upgrade/changes.patch"
+            git commit --quiet --message "chore: upgrade Foundations to $VERSION"
+            passed=no
+            if [ "$OUTCOME" = ready ]; then passed=yes; fi
+            propose --title "chore: upgrade Foundations to $VERSION" --passed "$passed"
+          fi

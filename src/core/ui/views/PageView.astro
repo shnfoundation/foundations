@@ -1,0 +1,32 @@
+---
+/** A page from src/content/pages/. */
+import { render } from 'astro:content'
+import { site } from 'virtual:foundations'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Layout from '../Layout.astro'
+import type { Page } from '../lib/content.ts'
+import { sections } from '../sections/index.ts'
+
+interface Props {
+  page: Page
+}
+
+const { page } = Astro.props
+const { title, description, image } = page.data
+const { Content } = await render(page)
+const isHome = page.id === 'home'
+// A Hero brings its own headline, so the page does not need a second one.
+const startsWithHero = /^\s*<Hero\b/.test(page.body ?? '')
+---
+
+<Layout
+  title={isHome ? undefined : title}
+  description={description}
+  image={image}
+  band={startsWithHero ? false : isHome ? site.name : title}
+>
+  <div class="content">
+    {!isHome && !startsWithHero && <Breadcrumbs here={title} />}
+    <Content components={sections} />
+  </div>
+</Layout>

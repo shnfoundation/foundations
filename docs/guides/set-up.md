@@ -1,0 +1,67 @@
+# Set up your site
+
+You need a GitHub account and a Netlify account. Both are free to start. You do not need to install anything if your agent works in the browser.
+
+## 1. Put a copy online
+
+1. Open [Foundations on GitHub](https://github.com/shnfoundation/foundations) and choose **Deploy to Netlify**.
+2. Netlify asks to connect to GitHub. Say yes, and give your copy a name.
+3. Wait about two minutes. Your copy is online at an address that ends in `.netlify.app`.
+
+It shows a sample organization, Riverside Neighbors. The next steps make it yours.
+
+## 2. Make it yours
+
+Open your copy in an agent and say **"Help me set up my site"**. It asks for:
+
+- your organization's name, and one sentence about what you do
+- your web address, or the `.netlify.app` one for now
+- your phone, email, street address and opening hours. Each is optional, and all of it will be public.
+- your main colour
+- which pages you want
+
+By hand: put these in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, run `node scripts/start-blank.ts`.
+
+Then run `node scripts/setup-site.ts` once. It removes the files that only Foundations needs.
+
+## 3. Turn on the test site
+
+This step is worth it: you see every change before anyone else does. If you want one site where every change goes live at once, skip it.
+
+1. Make a branch named `production` from `main` on GitHub. Your agent can do this.
+2. In Netlify, open your project, then **Project configuration**, **Build & deploy**, **Branches and deploy contexts**.
+3. Set the production branch to `production`.
+4. Under branch deploys, add `main`.
+
+Now `main` is your test site, at `https://main--your-site.netlify.app`, and `production` is the real one. The test site has a "Test site" label and stays out of search engines.
+
+## 4. Use your own web address
+
+In Netlify, open **Domain management** and follow the steps there. Then change `url` in `site.config.ts` to the new address. If you have a test site, add its address too, or releases stop: `stagingUrl: 'https://main--your-site.netlify.app'`.
+
+## 5. Let updates arrive
+
+On GitHub, open **Settings**, **Actions**, **General**. At the bottom, tick **Allow GitHub Actions to create and approve pull requests**. New versions of Foundations then arrive as a pull request. Without it, you get an issue with a link.
+
+## Working on your own computer
+
+You need [Node](https://nodejs.org) 22.23.4 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:4321`. A site with every extra off needs no keys and no `.env` file.
+
+## If something goes wrong
+
+| What you see                   | What to do                                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| "Please check site.config.ts"  | The lines under it name the setting and what is wrong with it.                                  |
+| Netlify says the deploy failed | Open the deploy and read the last lines, or give them to your agent. Your site stays as it was. |
+| "Port 4321 is in use"          | Another copy is running. Close it, or run `npm run dev -- --port 4322`.                         |
+| "Unsupported engine"           | Your Node is too old. Install the newest one from nodejs.org.                                   |

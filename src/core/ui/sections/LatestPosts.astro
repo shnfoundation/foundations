@@ -1,0 +1,23 @@
+---
+/** The newest posts from the blog. It shows nothing until there is one. */
+import PostList from '../components/PostList.astro'
+import { getPosts, hasBlog } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The heading. Without it, the heading is "Latest posts". */
+  title?: string
+  /** How many to show. */
+  count?: number
+}
+
+const { title = words.latestPosts, count = 3 } = Astro.props
+const posts = (await hasBlog()) ? (await getPosts()).slice(0, Number(count)) : []
+---
+
+{posts.length > 0 && (
+  <section class="section">
+    <h2 class="section-title">{title}</h2>
+    <PostList posts={posts} size="small" />
+  </section>
+)}

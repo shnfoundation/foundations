@@ -1,0 +1,10 @@
+# Foundations owns this file, and an upgrade may change it.
+#
+# One Netlify site serves both addresses. In Netlify, the production branch is `production`, and
+# `main` is a branch deploy. Without a production branch, set it to `main` and every change goes live.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.4"
