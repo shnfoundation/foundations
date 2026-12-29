@@ -16,6 +16,33 @@ const ok = (r: Result) => {
   expect(r.code, r.output).toBe(0)
 }
 
+/** Runs the copy on a real server for as long as `visit` takes. */
+const serve = async (site: SiteCopy, visit: (base: string) => Promise<void>) => {
+  const server = spawn(join(site.dir, 'node_modules/.bin/astro'), ['dev', '--port', '4391'], {
+    cwd: site.dir,
+    env: cleanEnv(),
+  })
+  try {
+    await visit(
+      await new Promise<string>((found, failed) => {
+        let text = ''
+        const read = (chunk: Buffer) => {
+          text += chunk.toString()
+          const at = /http:\/\/localhost:\d+/.exec(text)
+          if (at) found(at[0])
+        }
+        server.stdout.on('data', read)
+        server.stderr.on('data', read)
+        server.on('exit', () => {
+          failed(new Error(text))
+        })
+      }),
+    )
+  } finally {
+    server.kill()
+  }
+}
+
 const PROVIDERS = 'src/core/config/providers.ts'
 const addProvider = (site: SiteCopy, env = '{}') => {
   site.write(
@@ -204,24 +231,7 @@ if (Astro.url.searchParams.has('go')) return Astro.redirect('/')
   it('gives each visit an ID, and keeps cookies and redirects working', async () => {
     const site = copy()
     addServerPage(site)
-    const server = spawn(join(site.dir, 'node_modules/.bin/astro'), ['dev', '--port', '4391'], {
-      cwd: site.dir,
-      env: cleanEnv(),
-    })
-    try {
-      const base = await new Promise<string>((found, failed) => {
-        let text = ''
-        const read = (chunk: Buffer) => {
-          text += chunk.toString()
-          const at = /http:\/\/localhost:\d+/.exec(text)
-          if (at) found(at[0])
-        }
-        server.stdout.on('data', read)
-        server.stderr.on('data', read)
-        server.on('exit', () => {
-          failed(new Error(text))
-        })
-      })
+    await serve(site, async base => {
       const page = await fetch(`${base}/visit`)
       const id = page.headers.get('x-request-id')
       expect(id).toMatch(/^[\da-f-]{36}$/)
@@ -231,8 +241,57 @@ if (Astro.url.searchParams.has('go')) return Astro.redirect('/')
       expect(moved.status).toBe(302)
       expect(moved.headers.get('x-request-id')).toBeTruthy()
       expect((await fetch(`${base}/account`)).status).toBe(404)
-    } finally {
-      server.kill()
+    })
+  })
+
+  it('lets only people with the right role open a page that names one', async () => {
+    const site = copy()
+    for (const [kind, make] of [
+      ['auth', 'memoryAuth().adapter'],
+      ['database', 'people.adapter'],
+    ] as const) {
+      const name = `memory${kind === 'auth' ? 'Auth' : 'Database'}`
+      site.write(`src/adapters/${kind}/memory/provider.ts`, 'export default {}\n')
+      site.write(
+        `src/adapters/${kind}/memory/index.ts`,
+        `import { ${name} } from '../../../../tests/foundation/memory-adapters.ts'
+${kind === 'auth' ? '' : `const people = memoryDatabase()\nawait people.seed('ann', 'admin')\nawait people.seed('sue', 'super_admin')`}
+const adapter = ${make}
+export default ${kind === 'auth' ? 'adapter' : `{ ...adapter, getProfile: s => (s.userId === 'lost' ? people.unreachable : adapter).getProfile(s) }`}\n`,
+      )
+      site.edit(
+        PROVIDERS,
+        `${kind}: {}`,
+        `${kind}: { memory: () => import('../../adapters/${kind}/memory/provider.ts') }`,
+      )
     }
+    site.write('src/adapters/auth/memory/AccountMenu.astro', '')
+    site.write(
+      'site.config.ts',
+      settings(`auth: 'memory', database: 'memory',`).replace('auth: false, database: false,', ''),
+    )
+    site.write(
+      'src/features/staff/feature.ts',
+      `import { defineFeature } from '../../core/features.ts'
+export default defineFeature({ name: 'staff', pages: [{ pattern: '/staff/[id]/', entrypoint: new URL('./page.astro', import.meta.url), role: 'admin' }] })\n`,
+    )
+    site.write('src/features/staff/page.astro', `<p>STAFF-ONLY</p>\n`)
+    await serve(site, async base => {
+      const open = async (user?: string, path = '/staff/1') => {
+        const r = await fetch(base + path, { redirect: 'manual', headers: user ? { user } : {} })
+        return {
+          status: r.status,
+          to: r.headers.get('location'),
+          shown: (await r.text()).includes('STAFF-ONLY'),
+        }
+      }
+      expect(await open()).toEqual({ status: 302, to: '/sign-in?to=%2Fstaff%2F1', shown: false })
+      expect(await open(undefined, '/%73taff/1')).toMatchObject({ shown: false })
+      expect(await open('down')).toMatchObject({ status: 302, shown: false })
+      expect(await open('mel')).toMatchObject({ status: 403, shown: false })
+      expect(await open('lost')).toMatchObject({ status: 503, shown: false })
+      expect(await open('ann')).toMatchObject({ status: 200, shown: true })
+      expect(await open('sue')).toMatchObject({ status: 200, shown: true })
+    })
   })
 })

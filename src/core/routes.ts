@@ -90,6 +90,12 @@ function virtualModules(site: Site, stage: Stage, features: Feature[], settings:
     stage,
     settings,
     featureMenu: features.flatMap(f => f.menu ?? []),
+    // Read by src/middleware.ts, which checks the role on every visit.
+    pageRoles: Object.fromEntries(
+      features
+        .flatMap(f => f.pages ?? [])
+        .flatMap(p => (p.role ? [[p.pattern.replace(/^\/+|\/+$/g, ''), p.role]] : [])),
+    ),
   }
   const sections = features.flatMap(f => f.sections ?? [])
   const modules: Record<string, string> = {

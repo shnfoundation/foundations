@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
+          # A cache would be shared with jobs that may write to the repository.
+          package-manager-cache: false
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - id: update

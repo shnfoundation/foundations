@@ -1,7 +1,10 @@
 import auth from '#auth'
+import database from '#database'
 import logging from '#logging'
 import type { MiddlewareHandler } from 'astro'
 import { sequence } from 'astro:middleware'
+import { pageRoles } from 'virtual:foundations'
+import { roles } from './adapters/auth/contract.ts'
 
 /** Gives every visit an ID, records how it went, and sends the ID back so a person can quote it. */
 const record: MiddlewareHandler = async (context, next) => {
@@ -56,8 +59,40 @@ const identify: MiddlewareHandler = async (context, next) => {
   return next()
 }
 
-const onServer = sequence(record, ...(auth.middleware ? [auth.middleware] : []), identify)
+/** The role a feature asks for on this page. Astro names the page, so how the address is typed does not matter. */
+const roleFor = (routePattern: string) => pageRoles[routePattern.replace(/^\/+|\/+$/g, '')]
+
+/** Opens a page with a role only for people who have it, or a higher one. Any doubt means no. */
+const protect: MiddlewareHandler = async (context, next) => {
+  const needed = roleFor(context.routePattern)
+  if (!needed) return next()
+  const { session, requestId } = context.locals
+  if (!session) {
+    const signIn = auth.signInUrl(context.url.pathname + context.url.search)
+    return signIn ? context.redirect(signIn) : new Response('Please sign in.', { status: 401 })
+  }
+  try {
+    const { role } = await database.getProfile(session)
+    if (roles.indexOf(role) < roles.indexOf(needed))
+      return new Response('You do not have access to this page.', { status: 403 })
+  } catch (error) {
+    logging.log({
+      level: 'error',
+      message: 'could not check what someone may do',
+      error,
+      ...(requestId ? { requestId } : {}),
+    })
+    return new Response('This page is not available right now.', { status: 503 })
+  }
+  return next()
+}
+
+const onServer = sequence(record, ...(auth.middleware ? [auth.middleware] : []), identify, protect)
 
 /** Pages built ahead of time have no visitor, so none of this applies to them. */
-export const onRequest: MiddlewareHandler = (context, next) =>
-  context.isPrerendered ? next() : onServer(context, next)
+export const onRequest: MiddlewareHandler = (context, next) => {
+  if (!context.isPrerendered) return onServer(context, next)
+  if (roleFor(context.routePattern))
+    throw new Error(`${context.routePattern} is only for some people, so it cannot be built ahead of time`)
+  return next()
+}

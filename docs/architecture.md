@@ -154,7 +154,7 @@ export default defineFeature({
 - **Built in:** `src/features/<name>/feature.ts`. It is found by its folder. `needs: ['email']` leaves it out while email is off.
 - **From a package, or only for one site:** add it to `features` in `src/site/astro.ts`. To remove it, take that line out.
 
-`src/core/features.ts` lists everything a feature can have. A page with a `role` needs sign-in and a database, and the build stops without them.
+`src/core/features.ts` lists everything a feature can have. A page with a `role` needs sign-in and a database, and the build stops without them. `src/middleware.ts` checks the role on every visit. An endpoint has no such check, so it checks who is asking itself.
 
 ## Add a React component to a page
 

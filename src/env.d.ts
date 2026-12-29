@@ -37,6 +37,8 @@ declare module 'virtual:foundations' {
   export const stage: import('./core/config/env').Stage
   export const settings: Record<string, unknown>
   export const featureMenu: import('./core/config/site').MenuItem[]
+  /** The role each protected page asks for, by its address without the outer slashes. */
+  export const pageRoles: Partial<Record<string, import('./adapters/auth/contract').Role>>
 }
 /** Page sections brought by features that are on, by name. */
 declare module 'virtual:foundations/sections' {
