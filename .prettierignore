@@ -9,3 +9,6 @@ test-results
 playwright-report
 # Came with its own style, before this check existed.
 .claude/skills/build-story/
+# Written by the build-story skill, with code quoted exactly as it was merged.
+docs/case-study/log.md
+docs/case-study/entries/
