@@ -18,6 +18,8 @@ One entry serves three readers, so the easy parts come first and the technical p
 
 The files are plain Markdown so they can become a tutorial, a report, a case study, a post or a video later. Write facts here and leave the polish to those.
 
+The usage guide for people is `docs/case-study/README.md`. Keep it in step when this skill changes.
+
 ## When to write
 
 Write an entry **after** the pull request merges. By then the reviews are in, so the entry can tell what went wrong too, and writing it does not restart that pull request's checks.
