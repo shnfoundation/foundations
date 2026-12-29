@@ -1,0 +1,37 @@
+# Agent instructions
+
+This is a website built with Foundations, or Foundations itself. `foundations.json` lists the files that belong to Foundations. Everything else belongs to the site.
+
+## Find the right skill
+
+| They want to                                                 | Skill              |
+| ------------------------------------------------------------ | ------------------ |
+| Set up a new copy                                            | `site-setup`       |
+| Change colours, font or icon                                 | `customize-design` |
+| Make or change a page                                        | `build-pages`      |
+| Change hours, menu or words, write a post, turn something on | `manage-site`      |
+| Put changes live, or go back                                 | `release-site`     |
+| Get a newer version                                          | `upgrade-site`     |
+
+The skills are in `.claude/skills/`. The same steps for people are in `docs/guides/`.
+
+## In a site
+
+- Change `site.config.ts`, `src/site/`, `src/content/`, `src/pages/` and `public/`. Do not change files that belong to Foundations: the next upgrade would clash.
+- Talk in plain words. The person may not be a developer.
+- Never make up facts about the organization.
+- Never ask for a key in chat, and never print one. `npm run status` says what is missing without showing it.
+- Ask before you release, merge or delete.
+
+## In the code
+
+- Read `docs/architecture.md` first.
+- `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects the sample content, so it fails in a site.
+- After a change to a section, run `npm run sections`. After a change to `src/content.config.ts`, run `npm run content:check -- --update-spec`.
+- TypeScript is strict. No `any`.
+- With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
+- Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.
+
+## After a pull request merges
+
+Document it with the `build-story` skill (`.claude/skills/build-story/SKILL.md`). It turns the pull request's Build notes, code and review into a Markdown guide in `docs/case-study/`. Several can be done in one go, so offer it when a lane or a day's work is finished. Do not write entries on a feature branch. The usage guide for people is `docs/case-study/README.md`.

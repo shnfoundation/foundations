@@ -1,0 +1,79 @@
+# Only for Foundations itself. Sites get a new Astro inside a Foundations release.
+name: Newest Astro
+
+on:
+  schedule:
+    - cron: '43 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs packages that are only days old, so this job may read and nothing more.
+  update:
+    name: Update and test
+    if: github.repository == 'shnfoundation/foundations'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      passed: ${{ steps.update.outputs.passed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - id: update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir "$RUNNER_TEMP/astro"
+          scripts/update-astro.sh "$RUNNER_TEMP/astro/report.md"
+          git format-patch -1 --stdout > "$RUNNER_TEMP/astro/update.patch"
+      - if: steps.update.outputs.changed == 'yes'
+        uses: actions/upload-artifact@v7
+        with:
+          name: astro
+          path: ${{ runner.temp }}/astro
+          retention-days: 7
+
+  propose:
+    name: Open the pull request
+    needs: update
+    if: needs.update.outputs.changed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: astro-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: astro
+          path: ${{ runner.temp }}/astro
+      # Only the two package files, whatever else the patch may hold.
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git apply --include=package.json --include=package-lock.json "$RUNNER_TEMP/astro/update.patch"
+          git commit --all --quiet --message "build: update Astro"
+          node scripts/open-pull-request.ts --branch astro-latest \
+            --title "build: update Astro" --body "$RUNNER_TEMP/astro/report.md" --passed "$PASSED"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PASSED: ${{ needs.update.outputs.passed }}

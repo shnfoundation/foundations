@@ -1,0 +1,69 @@
+---
+import type { Page } from 'astro'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  page: Page
+}
+
+const { page } = Astro.props
+const numbers = Array.from({ length: page.lastPage }, (_, i) => i + 1)
+const first = page.url.first ?? page.url.current
+const slash = (url: string) => (url.endsWith('/') ? url : `${url}/`)
+const link = (n: number) => (n === 1 ? slash(first) : `${slash(first)}${n}/`)
+---
+
+{page.lastPage > 1 && (
+  <nav aria-label={words.pages}>
+    {page.currentPage > 1 && (
+      <a rel="prev" href={link(page.currentPage - 1)}>
+        {words.previous}
+      </a>
+    )}
+    <ol class="plain-list">
+      {numbers.map(n => (
+        <li>
+          <a href={link(n)} aria-current={n === page.currentPage ? 'page' : undefined}>
+            {n}
+          </a>
+        </li>
+      ))}
+    </ol>
+    {page.currentPage < page.lastPage && (
+      <a rel="next" href={link(page.currentPage + 1)}>
+        {words.next}
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  nav,
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--island);
+    background: var(--island-bg);
+  }
+
+  [aria-current] {
+    border-color: var(--island);
+    font-weight: 600;
+  }
+</style>

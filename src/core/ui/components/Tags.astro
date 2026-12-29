@@ -1,0 +1,55 @@
+---
+import { tagAddress } from '../lib/content.ts'
+
+interface Props {
+  tags: string[]
+  /** A row of outlined links, or a plain list for a side column. */
+  look?: 'row' | 'list'
+}
+
+const { tags, look = 'row' } = Astro.props
+---
+
+{tags.length > 0 && (
+  <ul class:list={['plain-list', look]}>
+    {tags.map(tag => (
+      <li>
+        <a href={tagAddress(tag)}>{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .row a {
+    display: block;
+    padding: 0.375rem 1rem;
+    border: 2px solid var(--island);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .row a:hover {
+    background: var(--island-bg);
+  }
+
+  .list a {
+    display: inline-block;
+    padding-block: 0.1875rem;
+    text-transform: var(--title-case);
+  }
+</style>

@@ -1,0 +1,41 @@
+/*
+ * Your colours, fonts and corners. Change a value here and the whole site follows.
+ * Colours come in pairs: light-dark(light theme, dark theme).
+ * After a change, `npm run test:ui` measures that every text is still easy to read.
+ */
+
+/* The heading font. To use your own, put its .woff2 file in src/site/fonts/ and change these lines. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Text, and quieter text */
+  --ink: light-dark(#101418, #e8eaed);
+  --ink-soft: light-dark(#5a6472, #99a2ad);
+
+  /* The page, and areas set back from it */
+  --paper: light-dark(#fcfcfd, #0d1014);
+  --paper-sunk: light-dark(#f1f3f5, #151a20);
+
+  /* Your brand colour: links, buttons and anything a visitor can use. Then its pale version. */
+  --island: light-dark(#0b6070, #6bb9c9);
+  --island-bg: light-dark(#e6f2f6, #102a33);
+
+  /* Thin lines */
+  --rule: light-dark(#dde1e6, #262c33);
+
+  /* Fonts: headings, then everything else */
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+
+  /* Headings: capitalize, or none to keep them as you type them */
+  --title-case: capitalize;
+
+  /* Corners: 0 is square */
+  --radius: 0.5rem;
+  --radius-image: 1rem;
+}

@@ -1,0 +1,17 @@
+# Only for Foundations itself. Astro has its own job, astro-latest.yml, which runs every check.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: astro
+      - dependency-name: '@astrojs/*'
+    groups:
+      packages:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

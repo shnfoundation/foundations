@@ -1,0 +1,73 @@
+/*
+ * The design's starting values. A site changes them in src/site/brand.css, never here.
+ * light-dark(a, b) is a in the light theme and b in the dark one.
+ */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* The seven colours */
+    --ink: light-dark(#101418, #e8eaed);
+    --ink-soft: light-dark(#5a6472, #99a2ad);
+    --paper: light-dark(#fcfcfd, #0d1014);
+    --paper-sunk: light-dark(#f1f3f5, #151a20);
+    --island: light-dark(#0b6070, #6bb9c9);
+    --island-bg: light-dark(#e6f2f6, #102a33);
+    --rule: light-dark(#dde1e6, #262c33);
+
+    /* Messages: dark text on a pale ground in light, pale text on a dark ground in dark. */
+    --success: light-dark(#166534, #86efac);
+    --success-bg: light-dark(#dcfce7, #0f2a1a);
+    --warning: light-dark(#92400e, #fcd34d);
+    --warning-bg: light-dark(#fef3c7, #2e2006);
+    --danger: light-dark(#991b1b, #fca5a5);
+    --danger-bg: light-dark(#fee2e2, #341517);
+    --info: light-dark(#1d4ed8, #93c5fd);
+    --info-bg: light-dark(#dbeafe, #11233f);
+
+    /* Type */
+    --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+    --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+    --title-case: capitalize;
+
+    /* Corners */
+    --radius: 0.5rem;
+    --radius-image: 1rem;
+
+    /* Space */
+    --width: 80rem;
+    --gutter: max(1.25rem, calc((100% - var(--width)) / 2));
+
+    /* auk theme: binds project tokens to the auk roles. See ui-theme. */
+    --auk-role-primary: var(--island);
+    --auk-role-on-primary: var(--paper);
+    --auk-role-text: var(--ink);
+    --auk-role-surface: var(--paper);
+    --auk-role-border: var(--rule);
+    --auk-role-divider: var(--rule);
+    --auk-role-focus: var(--island);
+    --auk-role-info: var(--info);
+    --auk-role-info-surface: var(--info-bg);
+    --auk-role-danger: var(--danger);
+    --auk-role-danger-surface: var(--danger-bg);
+    --auk-role-success: var(--success);
+    --auk-role-success-surface: var(--success-bg);
+    --auk-role-warning: var(--warning);
+    --auk-role-warning-surface: var(--warning-bg);
+    --auk-role-muted: var(--ink-soft);
+    --auk-role-on-muted: var(--paper);
+    --auk-role-inverse: var(--ink);
+    --auk-role-on-inverse: var(--paper);
+    --auk-role-radius: var(--radius);
+    --auk-role-font: var(--font-body);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

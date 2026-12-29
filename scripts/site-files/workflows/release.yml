@@ -1,0 +1,24 @@
+# This only calls the shared version in Foundations, which is kept up to date for you.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        default: Show what would go live
+        options:
+          - Show what would go live
+          - Release
+          - Undo the last release
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    uses: shnfoundation/foundations/.github/workflows/shared-release.yml@production
+    with:
+      what: ${{ inputs.what }}

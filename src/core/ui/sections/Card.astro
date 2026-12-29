@@ -1,0 +1,80 @@
+---
+/** One item inside Cards. Write its sentence or two inside. */
+import '../auk/box.css'
+import Picture from '../components/Picture.astro'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The name of the item. */
+  title: string
+  /** Where it links to. */
+  href?: string
+  /** What the link says. Without it, the link says "Read more". */
+  linkLabel?: string
+  /** A picture, by its file name in src/content/images/ */
+  image?: string
+  /** What the picture shows. Needed with a picture. */
+  imageAlt?: string
+}
+
+const { title, href, linkLabel, image, imageAlt } = Astro.props
+---
+
+<article class="auk-box card">
+  {image && <Picture image={image} alt={imageAlt as string} />}
+  <h3>{title}</h3>
+  <div class="prose">
+    <slot />
+  </div>
+  {href && (
+    <p class="more">
+      <a href={href}>
+        {linkLabel ?? (
+          <>
+            {words.readMore}
+            <span class="visually-hidden">: {title}</span>
+          </>
+        )}
+      </a>
+    </p>
+  )}
+</article>
+
+<style>
+  .card {
+    --auk-box-padding: 1.5rem;
+    --auk-box-bg: var(--paper-sunk);
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .card :global(img) {
+    margin-block-end: 1.25rem;
+    border-radius: var(--radius);
+  }
+
+  .prose {
+    margin-block-start: 0.75rem;
+  }
+
+  .more {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+  }
+
+  .more a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--island);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .more a:hover {
+    background: var(--island-bg);
+    text-decoration: underline;
+  }
+</style>

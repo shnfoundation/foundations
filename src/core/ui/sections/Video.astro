@@ -1,0 +1,94 @@
+---
+/** A YouTube video. Nothing loads from YouTube until someone presses play. */
+import Picture from '../components/Picture.astro'
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The part of the video's address after v= */
+  id: string
+  /** What the video is called. */
+  title: string
+  /** A picture to show before it plays, by its file name in src/content/images/ */
+  image?: string
+}
+
+const { id, title, image } = Astro.props
+if (!/^[\w-]{11}$/.test(id))
+  throw new Error(`Video id "${id}" is not a YouTube id. It is the 11 characters after v= in the address.`)
+---
+
+<div class="video" data-video={id} data-title={title}>
+  {image && <Picture image={image} alt="" />}
+  <a href={`https://www.youtube.com/watch?v=${id}`}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+      <path d="M7 4v16l13-8z"></path>
+    </svg>
+    <span>
+      <span class="visually-hidden">{words.playVideo}: </span>
+      {title}
+    </span>
+  </a>
+</div>
+
+<script>
+  // Without this script the link opens the video on YouTube.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-video]'))
+    box.querySelector('a')?.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      const player = document.createElement('iframe')
+      player.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1`
+      player.title = box.dataset.title ?? ''
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      player.referrerPolicy = 'strict-origin-when-cross-origin'
+      box.replaceChildren(player)
+      player.focus()
+    })
+</script>
+
+<style>
+  .video {
+    position: relative;
+    display: grid;
+    place-items: center;
+    max-width: 50rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper-sunk);
+  }
+
+  .video :global(iframe),
+  .video :global(img) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--island);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    flex: none;
+    fill: currentcolor;
+  }
+</style>

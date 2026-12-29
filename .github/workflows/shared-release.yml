@@ -1,0 +1,51 @@
+# The Release button. Every site calls this same file.
+name: Shared release
+
+on:
+  workflow_call:
+    inputs:
+      what:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: ${{ inputs.what }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # One at a time, and never stopped halfway.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Run this from the main branch." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          case "$WHAT" in
+            "Release") node scripts/release.ts release ;;
+            "Undo the last release") node scripts/release.ts undo ;;
+            *) node scripts/release.ts show ;;
+          esac
+        env:
+          WHAT: ${{ inputs.what }}
+          # Only needed when site.config.ts does not have the real address, as in Foundations itself.
+          SITE_URL: ${{ vars.SITE_URL }}
+          GH_TOKEN: ${{ github.token }}

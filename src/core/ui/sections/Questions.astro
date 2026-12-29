@@ -1,0 +1,14 @@
+---
+/** Questions and answers that open when someone picks one. Put one Question inside for each. */
+interface Props {
+  /** The heading above the questions. */
+  title?: string
+}
+
+const { title } = Astro.props
+---
+
+<section class="section">
+  {title && <h2 class="section-title">{title}</h2>}
+  <slot />
+</section>

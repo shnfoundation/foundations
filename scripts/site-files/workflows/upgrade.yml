@@ -1,0 +1,17 @@
+# This only calls the shared version in Foundations, which is kept up to date for you.
+name: Upgrade
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  upgrade:
+    uses: shnfoundation/foundations/.github/workflows/shared-upgrade.yml@production

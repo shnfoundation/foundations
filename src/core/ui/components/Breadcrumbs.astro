@@ -1,0 +1,55 @@
+---
+import { words } from '../lib/words.ts'
+
+interface Props {
+  /** The pages above this one, from the top. Home is added for you. */
+  above?: { label: string; href: string }[] | undefined
+  /** This page's name. */
+  here: string
+}
+
+const { above = [], here } = Astro.props
+const links = [{ label: words.home, href: '/' }, ...above]
+---
+
+<nav aria-label={words.breadcrumbs}>
+  <ol class="plain-list">
+    {links.map(link => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+      </li>
+    ))}
+    <li>
+      <span aria-current="page">{here}</span>
+    </li>
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9375rem;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  li:not(:last-child)::after {
+    margin-inline: 0.5rem;
+    color: var(--ink-soft);
+    content: '\00bb' / '';
+  }
+
+  a {
+    padding-block: 0.25rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

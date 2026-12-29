@@ -1,0 +1,39 @@
+---
+/** One question inside Questions. Write the answer inside. */
+interface Props {
+  /** The question, as a visitor would ask it. */
+  question: string
+  /** Shows the answer from the start. */
+  open?: boolean
+}
+
+const { question, open = false } = Astro.props
+---
+
+<details open={String(open) === 'true'}>
+  <summary>{question}</summary>
+  <div class="prose">
+    <slot />
+  </div>
+</details>
+
+<style>
+  details {
+    border-block-end: 1px solid var(--rule);
+  }
+
+  summary {
+    padding-block: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose {
+    padding-block-end: 1.25rem;
+  }
+</style>

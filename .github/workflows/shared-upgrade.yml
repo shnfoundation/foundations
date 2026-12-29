@@ -1,0 +1,53 @@
+# Takes the newest Foundations release and proposes it. Every site calls this same file.
+name: Shared upgrade
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade:
+    name: Upgrade Foundations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: foundations-upgrade
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: upgrade
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          code=0
+          node scripts/upgrade.ts --report "$RUNNER_TEMP/report.md" || code=$?
+          # 2 is failed checks and 3 is a conflict. Both are reported below. Anything else is a fault here.
+          case $code in 0|2|3) ;; *) exit "$code" ;; esac
+      - if: steps.upgrade.outputs.outcome == 'ready' || steps.upgrade.outputs.outcome == 'failed'
+        run: >
+          node scripts/open-pull-request.ts --branch foundations-upgrade
+          --title "chore: upgrade Foundations to $VERSION" --body "$RUNNER_TEMP/report.md"
+          --passed "$PASSED"
+        env:
+          VERSION: ${{ steps.upgrade.outputs.version }}
+          PASSED: ${{ steps.upgrade.outputs.outcome == 'ready' && 'yes' || 'no' }}
+      - if: steps.upgrade.outputs.outcome == 'conflicts'
+        run: >
+          node scripts/open-pull-request.ts --branch foundations-upgrade
+          --title "Foundations $VERSION needs your help" --body "$RUNNER_TEMP/report.md" --issue-only
+        env:
+          VERSION: ${{ steps.upgrade.outputs.version }}

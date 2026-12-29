@@ -1,0 +1,28 @@
+---
+/** A picture on its own, with a caption if you like. */
+import Picture from '../components/Picture.astro'
+
+interface Props {
+  /** The file name in src/content/images/ */
+  image: string
+  /** What the picture shows. */
+  imageAlt: string
+  /** Words under the picture. */
+  caption?: string
+}
+
+const { image, imageAlt, caption } = Astro.props
+---
+
+<figure>
+  <Picture image={image} alt={imageAlt} sizes="(min-width: 80rem) 80rem, 100vw" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  figcaption {
+    margin-block-start: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+</style>

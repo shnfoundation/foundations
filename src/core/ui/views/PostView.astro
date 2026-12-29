@@ -1,0 +1,62 @@
+---
+/** One post from src/content/posts/. */
+import { render } from 'astro:content'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Contents from '../components/Contents.astro'
+import Picture from '../components/Picture.astro'
+import Tags from '../components/Tags.astro'
+import WithSide from '../components/WithSide.astro'
+import Layout from '../Layout.astro'
+import { type Post, getPage, showDate } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+import { sections } from '../sections/index.ts'
+
+interface Props {
+  post: Post
+}
+
+const { post } = Astro.props
+const { title, description, date, updated, author, tags, image, imageAlt } = post.data
+const { Content, headings } = await render(post)
+const blog = await getPage('blog')
+const hasTags = Boolean(await getPage('tags'))
+const day = (d: Date) => d.toISOString().slice(0, 10)
+---
+
+<Layout title={title} description={description} image={image} type="article">
+  <div class="content">
+    <Breadcrumbs above={blog && [{ label: blog.data.title, href: '/blog/' }]} here={title} />
+    <WithSide>
+      <Contents slot="side" headings={headings} />
+      <article class="prose">
+        <p class="about">
+          {words.published} <time datetime={day(date)}>{showDate(date)}</time>
+          {author && ` ${words.by} ${author}`}
+          {updated && (
+            <>
+              {`. ${words.updated} `}
+              <time datetime={day(updated)}>{showDate(updated)}</time>
+            </>
+          )}
+        </p>
+        {image && (
+          <Picture image={image} alt={imageAlt as string} sizes="(min-width: 60rem) 56rem, 100vw" first />
+        )}
+        <Content components={sections} />
+      </article>
+      {hasTags && <Tags tags={tags} />}
+    </WithSide>
+  </div>
+</Layout>
+
+<style>
+  .about {
+    color: var(--ink-soft);
+  }
+
+  /* A tall picture would push the first words off the screen. */
+  .about + :global(img) {
+    max-height: 28rem;
+    object-fit: cover;
+  }
+</style>

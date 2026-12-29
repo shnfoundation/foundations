@@ -1,0 +1,28 @@
+---
+/** A short message that stands out, such as a holiday closing. */
+import '../auk/alert.css'
+
+interface Props {
+  /** The message. */
+  text: string
+  /** `error` is only for something urgent, because screen readers interrupt to say it. */
+  kind?: 'info' | 'success' | 'warning' | 'error'
+}
+
+const { text, kind = 'info' } = Astro.props
+const urgent = kind === 'error'
+const icon = { info: '\u2139', success: '\u2713', warning: '\u26a0', error: '\u26a0' }[kind]
+---
+
+<div
+  class="auk-alert"
+  data-variant={kind}
+  role={urgent ? 'alert' : 'status'}
+  aria-live={urgent ? 'assertive' : 'polite'}
+  aria-atomic="true"
+>
+  <span data-part="icon" aria-hidden="true">
+    {icon}&#xfe0e;
+  </span>
+  <span data-part="message">{text}</span>
+</div>

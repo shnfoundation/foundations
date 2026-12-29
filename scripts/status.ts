@@ -1,0 +1,28 @@
+// What is on, and what is missing: npm run status
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { loadEnv } from 'vite'
+import config from '../site.config.ts'
+import { SettingsError, checkSite } from '../src/core/config/site.ts'
+import { builtInFeatures, chooseFeatures } from '../src/core/routes.ts'
+import extension from '../src/site/astro.ts'
+import { describeStatus } from './lib/status.ts'
+
+const root = new URL('../', import.meta.url)
+try {
+  const site = checkSite(config)
+  const { lines, ready } = await describeStatus(
+    site,
+    chooseFeatures(site, await builtInFeatures(), extension.features ?? []).features,
+    loadEnv('production', fileURLToPath(root), ''),
+  )
+  const { version } = JSON.parse(readFileSync(new URL('foundations.json', root), 'utf8')) as {
+    version: string
+  }
+  console.log([`Foundations ${version}`, ...lines].join('\n'))
+  if (!ready) process.exitCode = 1
+} catch (error) {
+  if (!(error instanceof SettingsError)) throw error
+  console.error(error.message)
+  process.exitCode = 1
+}

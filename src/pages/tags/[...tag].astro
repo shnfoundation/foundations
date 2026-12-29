@@ -1,0 +1,13 @@
+---
+import { type Page, type Post, tagPaths } from '../../core/ui/lib/content.ts'
+import TagView from '../../core/ui/views/TagView.astro'
+
+export const getStaticPaths = tagPaths
+interface Props {
+  page: Page
+  title: string
+  tags: { name: string; slug: string; posts: Post[] }[]
+}
+---
+
+<TagView {...Astro.props} tag={Astro.params.tag} />

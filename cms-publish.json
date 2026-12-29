@@ -1,0 +1,123 @@
+{
+  "cms": "astro-content-collections",
+  "cmsVersion": "7",
+  "transport": {
+    "type": "git-commit",
+    "branch": "main",
+    "via": "pull-request",
+    "branchPrefix": "content/"
+  },
+  "contentTypes": [
+    {
+      "name": "pages",
+      "path": "src/content/pages",
+      "format": "mdx",
+      "slug": {
+        "source": "title",
+        "strategy": "kebab-case"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The name of the page. It shows at the top, in the browser tab and in search"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "One sentence about the page, for search and link previews"
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "required": false,
+          "description": "File name of a picture in src/content/images/, such as market-day.webp"
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "required": false,
+          "description": "What the picture shows, for people who cannot see it"
+        },
+        {
+          "name": "draft",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the page off the site while true",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "path": "src/content/posts",
+      "format": "md",
+      "slug": {
+        "source": "title",
+        "strategy": "kebab-case"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The headline of the post"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "One or two sentences that make someone want to read it"
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "required": true,
+          "description": "The day it is published, such as 2027-01-05"
+        },
+        {
+          "name": "updated",
+          "type": "date",
+          "required": false,
+          "description": "The day it last changed in a way readers should know"
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "required": false,
+          "description": "Who wrote it"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "description": "A few topics, such as volunteers or events",
+          "default": [],
+          "items": "string"
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "required": false,
+          "description": "File name of a picture in src/content/images/, such as market-day.webp"
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "required": false,
+          "description": "What the picture shows, for people who cannot see it"
+        },
+        {
+          "name": "draft",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the post off the site while true",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "notes": "Never commit to main. Commit to a new branch named content/<short-name>, open a pull request to main and let a person merge it. Change only src/content/ and public/images/, then run: npm run content:check -- --against origin/main. The text of an entry goes under its fields. The home page is src/content/pages/home.mdx, and its words are in the options of its sections. src/core/ui/SECTIONS.md lists the sections a page can use, and a post that uses one is saved as .mdx. Pictures go in src/content/images/ and are named by file name. Fields come from src/content.config.ts."
+}
