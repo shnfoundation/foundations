@@ -63,6 +63,7 @@ Every test should pass. Then change one character in a quoted piece of code in a
 ## For developers
 
 - [Pull request 3](https://github.com/shnfoundation/foundations/pull/3)
+- **Time:** not recorded. The first commit to the merge took 8 minutes, but that leaves out the work before the commit.
 - [`.claude/skills/build-story/scripts/story.ts`](https://github.com/shnfoundation/foundations/blob/b944094e62b0195ab4602ad60892a4a6cfbb9201/.claude/skills/build-story/scripts/story.ts) has the three commands, and `test-story.ts` beside it has the tests.
 - Handing a guide to OnCue for a video had not been tried when this merged.
 

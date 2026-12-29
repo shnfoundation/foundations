@@ -43,6 +43,7 @@ Open [the page](https://github.com/shnfoundation/foundations/blob/24e8c43788e066
 ## For developers
 
 - [Pull request 4](https://github.com/shnfoundation/foundations/pull/4)
+- **Time:** not recorded. The first commit to the merge took 1 minute, but that leaves out the work before the commit.
 - `AGENTS.md` and the skill point to the page. Keep it in step when the skill changes.
 
 ## Video idea

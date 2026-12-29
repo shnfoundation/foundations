@@ -5,9 +5,9 @@ url: https://github.com/shnfoundation/foundations/pull/5
 merged: 2026-12-29
 commit: 7c6068786f8d0afadb6e552cb271c873f01db5fa
 steps: part 1, steps 1 to 23 (16 finished when it merged)
-agent_minutes: not recorded
+agent_minutes: 83
 person_minutes: not recorded
-time_basis: not recorded
+time_basis: measured
 ---
 
 # A website anyone can launch, with extras that cost nothing until they are on
@@ -104,7 +104,7 @@ You should get a finished site in `dist/`, with no key asked for, and a list tha
 - [Pull request 5](https://github.com/shnfoundation/foundations/pull/5) and [issue 1](https://github.com/shnfoundation/foundations/issues/1)
 - [`docs/architecture.md`](https://github.com/shnfoundation/foundations/blob/7c6068786f8d0afadb6e552cb271c873f01db5fa/docs/architecture.md) explains the switches, and how to add a provider or a feature.
 - `tests/foundation/switches.builds.test.ts` builds whole sites with different switches. `src/adapters/*/contract.suite.ts` holds the tests every provider must pass.
-- **Time:** the Build notes say one day, estimated. It was not split between the agent and people, so the minutes above are not recorded.
+- **Time:** 83 minutes of agent time, measured from the timestamps of the session that built it: from its start at 19:01 UTC to the merge at 20:36, less 11 minutes waiting between turns. Helpers that ran side by side are not counted twice, and one command that took 10 minutes is counted. The two spec commits made before that session are not counted. People's time was not recorded.
 - **Still open when it merged:** releases to a real address, a trial site online, the automatic updates on GitHub, and a rule that makes the checks required.
 
 ## Video idea
