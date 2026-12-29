@@ -23,6 +23,10 @@ test('edited code is caught', () => assert.match(check(entry(good.replace('two',
 test('code without a source is caught', () => assert.match(check(entry('```ts\nmade up\n```'), read).join(), /has no "From/))
 test('commands need no source', () => assert.deepEqual(check(entry('```bash\nnpm test\n```'), read), []))
 test('a commit this clone lacks is reported, not passed', () => assert.match(check(entry(good.replaceAll(SHA, 'b'.repeat(40))), read).join(), /not in this clone/))
+test('code from an earlier commit is caught, even when the quote is exact', () => {
+  const old = 'c'.repeat(40)
+  assert.match(check(entry(good.replaceAll(SHA, old)), () => FILE).join(), /must use this entry's merge commit/)
+})
 test('an empty section is caught', () => assert.match(check(entry(''), read).join(), /"How it was built" is empty/))
 test('minutes and their basis must agree', () => {
   assert.match(check(entry(good, { time_basis: 'not recorded' }), read).join(), /does not match/)

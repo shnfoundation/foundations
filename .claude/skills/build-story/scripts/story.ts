@@ -119,6 +119,7 @@ export function check(entry: Entry, read: ReadAt = readAt): string[] {
     const from = /^\s*From \[`([^`]+)`\]\(https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/([0-9a-f]{40})\/([^#)]+)#L(\d+)(?:-L(\d+))?\):\s*$/.exec(line)
     if (from) {
       if (from[1] !== from[3]) errors.push(`${from[1]}: the name shown and the link are different files`)
+      if (from[2] !== get('commit')) errors.push(`${from[3]}: the link must use this entry's merge commit, so the code shown is what was merged`)
       source = { path: from[3] ?? '', commit: from[2] ?? '', from: Number(from[4]), to: Number(from[5] ?? from[4]) }
     } else {
       if (source) errors.push(`${source.path}: a "From" line must be followed directly by its code`)
