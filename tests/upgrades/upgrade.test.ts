@@ -92,6 +92,18 @@ describe('npm run upgrade', () => {
     expect(site.git('branch', '--show-current')).toBe('foundations-v1.1.0')
   })
 
+  it('leaves a file alone once a release stops counting it as core, changed or removed', () => {
+    rmSync(join(foundations.dir, 'src/core/gone.ts'))
+    publish('1.1.0', { 'src/core/a.ts': lines([1, 'NEW']), 'src/core/b.ts': lines([1, 'NEW']) }, [
+      'src/core/b.ts',
+      'foundations.json',
+    ])
+    expect(upgrade(site.dir)).toMatchObject({ outcome: 'ready', conflicts: [] })
+    expect(site.read('src/core/a.ts')).toBe(lines())
+    expect(site.read('src/core/gone.ts')).toBe('old\n')
+    expect(site.read('src/core/b.ts')).toBe(lines([1, 'NEW']))
+  })
+
   it('never opens a site file, even when a release claims it as core', () => {
     publish('1.1.0', { 'site.config.ts': 'taken over\n', 'src/content/pages/home.mdx': 'taken over\n' }, [
       '**',

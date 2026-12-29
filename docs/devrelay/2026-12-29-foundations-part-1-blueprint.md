@@ -11,7 +11,7 @@ updated: 2026-12-29
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/1
 artifact: 94196606-2ad2-4d90-8198-bfba77e817db
-published: 8b641af31156
+published: d0cee81920f8
 ---
 
 # Blueprint: Foundations part 1, a static site anyone can launch
@@ -194,7 +194,7 @@ Core and site files:
 - [ ] Every merged pull request has build notes covering time, challenges, decisions and changes from the plan, and they are collected in `docs/case-study/log.md`.
   Blocked: nothing is merged yet.
 - [ ] `npm run check` exits 0 with no type errors and no failing tests, and every check in CI blocks a merge.
-  Blocked: npm run check exits 0 with 148 tests passing. Blocking a merge needs a branch rule that requires the checks, which Shawn has to approve.
+  Blocked: npm run check exits 0 here and in CI on the pull request. Blocking a merge needs a branch rule that requires the checks, which Shawn has to approve.
 - [x] Nothing from Turso or Starlight remains in the code, settings or guides.
 - [ ] After release: the one-click button on the README creates a live site from the released version.
 

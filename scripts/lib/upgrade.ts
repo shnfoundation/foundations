@@ -96,7 +96,6 @@ export function upgrade(site: string, { to }: { to?: string | undefined } = {}):
   const installed = JSON.parse(readFileSync(file('foundations.json'), 'utf8')) as {
     version: string
     repository: string
-    core: string[]
   }
   // Kept apart from the site's own tags, which may have the same names.
   const fetched = attempt(
@@ -149,7 +148,8 @@ export function upgrade(site: string, { to }: { to?: string | undefined } = {}):
   const list = (ref: string) => git('ls-tree', '-r', '-z', '--name-only', ref).split('\0').filter(Boolean)
   const show = (ref: string, name: string) => git('show', `${ref}:${name}`)
   const released = JSON.parse(show(next, 'foundations.json')) as { core: string[] }
-  const core = [...new Set([...installed.core, ...released.core])]
+  // The new list alone: a file that is no longer on it belongs to the site from now on.
+  const { core } = released
   const matches = (name: string, globs: string[]) => globs.some(glob => matchesGlob(name, glob))
   const before = new Set(list(base))
   const after = new Set(list(next))

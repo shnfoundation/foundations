@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap'
 import type { AstroIntegration, AstroUserConfig } from 'astro'
 import { mergeConfig } from 'astro/config'
 import { loadEnv } from 'vite'
+import { roles } from '../adapters/auth/contract.ts'
 import { type Stage, checkEnv, isPlaceholder, readStage } from './config/env.ts'
 import {
   type AdapterKind,
@@ -55,11 +56,16 @@ export function chooseFeatures(
     known.add(f.name)
   }
   for (const f of features)
-    for (const page of f.pages ?? [])
+    for (const page of f.pages ?? []) {
+      if (page.role !== undefined && !roles.includes(page.role))
+        problems.push(
+          `the page ${page.pattern} asks for "${page.role}", which is not a role. Use ${roles.join(', ')}`,
+        )
       if (page.role && !(site.auth && site.database))
         problems.push(
           `the page ${page.pattern} is only for the role "${page.role}", which needs both auth and database to be on`,
         )
+    }
   for (const name of Object.keys(site.features))
     if (!known.has(name))
       problems.push(`features.${name} has settings, but no feature with that name is installed`)

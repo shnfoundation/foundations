@@ -114,6 +114,15 @@ describe('features', () => {
     expect(message(() => chooseFeatures(site, [], [shop]))).toMatch(/shop.*email/)
   })
 
+  it('refuses a role that does not exist, which would otherwise protect nothing', () => {
+    for (const role of ['admn', '']) {
+      const staff = defineFeature({ name: 'staff', pages: [{ ...page, role: role as never }] })
+      expect(() => chooseFeatures({ ...site, auth: 'a', database: 'b' } as never, [], [staff])).toThrow(
+        /is not a role/,
+      )
+    }
+  })
+
   it('refuses a page for a role when nobody can sign in', () => {
     const staff = defineFeature({ name: 'staff', pages: [{ ...page, role: 'admin' }] })
     expect(message(() => chooseFeatures(site, [], [staff]))).toMatch(/\/x.*admin.*auth and database/)

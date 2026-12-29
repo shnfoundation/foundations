@@ -73,7 +73,8 @@ const protect: MiddlewareHandler = async (context, next) => {
   }
   try {
     const { role } = await database.getProfile(session)
-    if (roles.indexOf(role) < roles.indexOf(needed))
+    const least = roles.indexOf(needed)
+    if (least < 0 || roles.indexOf(role) < least)
       return new Response('You do not have access to this page.', { status: 403 })
   } catch (error) {
     logging.log({
