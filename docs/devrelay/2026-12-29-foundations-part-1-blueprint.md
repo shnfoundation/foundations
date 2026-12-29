@@ -11,7 +11,7 @@ updated: 2026-12-29
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/1
 artifact: 94196606-2ad2-4d90-8198-bfba77e817db
-published: f717bb4b4baf
+published: 5c3b491772db
 ---
 
 # Blueprint: Foundations part 1, a static site anyone can launch
@@ -192,7 +192,7 @@ Core and site files:
 - [x] A new adapter needs only its own folder and one line in the provider list, and must pass the shared suite.
 - [x] Before and after numbers, taken with the same script, sit side by side in `docs/case-study/`, with matching screenshots.
 - [ ] Every merged pull request has build notes covering time, challenges, decisions and changes from the plan, and they are collected in `docs/case-study/log.md`.
-  Blocked: log.md has an entry for each of the three merged pull requests. Pull request 5 has its agent time, measured. Agent time for pull requests 3 and 4 and people's time for all three are not recorded, so time is not covered for every one.
+  Blocked: log.md has an entry for each of the three merged pull requests. Pull request 5 has its agent time, measured. People's time for all three is estimated. Agent time for pull requests 3 and 4 is not recorded, so time is not covered for every one.
 - [ ] `npm run check` exits 0 with no type errors and no failing tests, and every check in CI blocks a merge.
   Blocked: npm run check exits 0 here and CI is green on main. Blocking a merge needs a branch rule that requires the checks, which Shawn has to approve.
 - [x] Nothing from Turso or Starlight remains in the code, settings or guides.

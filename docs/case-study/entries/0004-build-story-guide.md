@@ -6,8 +6,8 @@ merged: 2026-12-29
 commit: 24e8c43788e066c61e09da59016dfc36e5a216b9
 steps: none
 agent_minutes: not recorded
-person_minutes: not recorded
-time_basis: not recorded
+person_minutes: 2
+time_basis: estimated
 ---
 
 # A guide to using the build story
@@ -43,7 +43,7 @@ Open [the page](https://github.com/shnfoundation/foundations/blob/24e8c43788e066
 ## For developers
 
 - [Pull request 4](https://github.com/shnfoundation/foundations/pull/4)
-- **Time:** not recorded. The first commit to the merge took 1 minute, but that leaves out the work before the commit.
+- **Time:** not recorded. The first commit to the merge took 1 minute, but that leaves out the work before the commit. People's time was about 2 minutes, estimated afterwards and confirmed by the person.
 - `AGENTS.md` and the skill point to the page. Keep it in step when the skill changes.
 
 ## Video idea

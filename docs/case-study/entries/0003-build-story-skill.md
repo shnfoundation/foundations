@@ -6,8 +6,8 @@ merged: 2026-12-29
 commit: b944094e62b0195ab4602ad60892a4a6cfbb9201
 steps: part 1, steps 18 and 22 (changes how both are done)
 agent_minutes: not recorded
-person_minutes: not recorded
-time_basis: not recorded
+person_minutes: 5
+time_basis: estimated
 ---
 
 # A skill that writes down how Foundations is built
@@ -63,7 +63,7 @@ Every test should pass. Then change one character in a quoted piece of code in a
 ## For developers
 
 - [Pull request 3](https://github.com/shnfoundation/foundations/pull/3)
-- **Time:** not recorded. The first commit to the merge took 8 minutes, but that leaves out the work before the commit.
+- **Time:** not recorded. The first commit to the merge took 8 minutes, but that leaves out the work before the commit. People's time was about 5 minutes, estimated afterwards and confirmed by the person.
 - [`.claude/skills/build-story/scripts/story.ts`](https://github.com/shnfoundation/foundations/blob/b944094e62b0195ab4602ad60892a4a6cfbb9201/.claude/skills/build-story/scripts/story.ts) has the three commands, and `test-story.ts` beside it has the tests.
 - Handing a guide to OnCue for a video had not been tried when this merged.
 
