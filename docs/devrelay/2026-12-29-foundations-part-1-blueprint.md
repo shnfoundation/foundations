@@ -11,7 +11,7 @@ updated: 2026-12-29
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/1
 artifact: 94196606-2ad2-4d90-8198-bfba77e817db
-published: d0cee81920f8
+published: ebce13af9e60
 ---
 
 # Blueprint: Foundations part 1, a static site anyone can launch
@@ -116,7 +116,7 @@ Core and site files:
 
 ### Before merging
 
-- [ ] Open the preview on a real phone in light and dark. Why you: the design is your call. Blocks: the merge of the `ui` lane. Confirm: it looks like the current design and the menu is comfortable to use.
+- [x] Open the preview on a real phone in light and dark. Why you: the design is your call. Blocks: the merge of the `ui` lane. Confirm: it looks like the current design and the menu is comfortable to use.
 - [ ] Ask one person who is not a developer to follow the setup guide while you watch and stay quiet. Why you: only a real person shows where the words fail. Confirm: they reach a live site, and every place they got stuck is written down.
 
 ### After merge
