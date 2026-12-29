@@ -8,13 +8,16 @@ part: 1 of 2
 created: 2026-12-29
 updated: 2026-12-29
 repo: shnfoundation/foundations
+issue: https://github.com/shnfoundation/foundations/issues/1
 artifact: 94196606-2ad2-4d90-8198-bfba77e817db
-published: ba867103478a
+published: d6594ee254b2
 ---
 
 # Blueprint: Foundations part 1, a static site anyone can launch
 
 **View:** [published page](https://claude.ai/artifact/KHha5U8eHt8mgbigy9EK7p)
+
+**Issue:** [#1](https://github.com/shnfoundation/foundations/issues/1)
 
 ## Objective
 

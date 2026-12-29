@@ -8,13 +8,16 @@ part: 2 of 2
 created: 2026-12-29
 updated: 2026-12-29
 repo: shnfoundation/foundations
+issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 244d5553f7c2
+published: 7650e4019c0e
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
 
 **View:** [published page](https://claude.ai/artifact/QzsDGFNjkMfZS4edod6ymB)
+
+**Issue:** [#2](https://github.com/shnfoundation/foundations/issues/2)
 
 ## Objective
 
