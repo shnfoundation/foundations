@@ -29,10 +29,10 @@ A test enforces the rules marked with a star.
 - **The brand colour marks what a visitor can use.\*** Links, buttons and focus rings have it. Headings, borders and cards never do.
 - **Text on the brand colour is `--paper`, not white.\*** The brand colour is light in the dark theme, where white would be too faint.
 - **Nothing is wider than a 320 pixel screen.\*** Long words break, and wide tables and code scroll inside their own box.
-- **Three kinds of type.** Inter for headings, the device's own font for reading, and a small capital mono for labels. There is no fourth.
+- **Three kinds of type.** Inter for headings, the device's own font for reading, and a small mono for labels. There is no fourth.
 - **One heading weight.** Inter comes as one 24 KB file at weight 600. A second weight is a second download.
 - **Flat.** Areas are set apart by tone and a thin line. A shadow means something floats, such as the menu.
-- **Titles are capitalized, labels are not.** `h1` to `h3` follow `--title-case`. `h4` to `h6` stay as typed.
+- **Words show as typed.** The styles never capitalize a heading, a label or a link.
 - **Space between two parts belongs to the page,** not to either part.
 
 ## Sizes

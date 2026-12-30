@@ -29,7 +29,6 @@
     --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
     --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
-    --title-case: capitalize;
 
     /* Corners */
     --radius: 0.5rem;
