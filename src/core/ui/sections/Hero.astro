@@ -22,6 +22,8 @@ interface Props {
   image?: string
   /** What the picture shows. Needed with a picture. */
   imageAlt?: string
+  /** For a picture that moves: the file name of a still one, for people who ask for less motion. */
+  imageStill?: string
   /** A few words above the picture. */
   imageLabel?: string
 }
@@ -36,6 +38,7 @@ const {
   secondHref,
   image,
   imageAlt,
+  imageStill,
   imageLabel,
 } = Astro.props
 ---
@@ -59,7 +62,13 @@ const {
   {image && (
     <figure>
       {imageLabel && <figcaption class="label">{imageLabel}</figcaption>}
-      <Picture image={image} alt={imageAlt as string} sizes="(min-width: 60rem) 26rem, 92vw" first />
+      <Picture
+        image={image}
+        alt={imageAlt as string}
+        still={imageStill}
+        sizes="(min-width: 60rem) 26rem, 92vw"
+        first
+      />
     </figure>
   )}
 </section>
@@ -85,7 +94,6 @@ const {
     font-size: var(--size);
     letter-spacing: -0.035em;
     line-height: 1.02;
-    text-transform: none;
   }
 
   .words > .label {

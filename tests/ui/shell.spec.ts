@@ -71,6 +71,15 @@ test('a page with no title shows the name of the site', async ({ page }) => {
   await expect(page).toHaveTitle(`Every section | ${name}`)
 })
 
+test('the play button is in the middle of its picture', async ({ page }) => {
+  await page.goto('/test-sections/')
+  const off = await page.locator('.video').evaluate(box => {
+    const middle = (e: Element) => e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2
+    return Math.abs(middle(box) - middle(box.querySelector('a') as Element))
+  })
+  expect(off).toBeLessThan(2)
+})
+
 test('a video loads nothing from YouTube until someone plays it', async ({ page }) => {
   const asked: string[] = []
   await page.route(/youtube|ytimg/, route => {

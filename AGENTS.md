@@ -32,6 +32,7 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 - TypeScript is strict. No `any`.
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
 - Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.
+- In Foundations itself, write the company name as "SHN Inc." (pronounced S-H-N Inc.); keep domains, repository names and identifiers as they are.
 
 ## After a pull request merges
 

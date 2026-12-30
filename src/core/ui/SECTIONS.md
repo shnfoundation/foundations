@@ -60,6 +60,7 @@ The opening of a page: a large headline, a sentence and up to two buttons, with 
 - `secondHref` (optional, string): Where the second button goes.
 - `image` (optional, string): A picture, by its file name in src/content/images/
 - `imageAlt` (optional, string): What the picture shows. Needed with a picture.
+- `imageStill` (optional, string): For a picture that moves: the file name of a still one, for people who ask for less motion.
 - `imageLabel` (optional, string): A few words above the picture.
 
 ## LatestPosts

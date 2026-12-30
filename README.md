@@ -2,6 +2,8 @@
 
 A fast, accessible website for a nonprofit or a small business, that you can run by talking to an AI agent.
 
+SHN Inc. is pronounced S-H-N Inc.
+
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/shnfoundation/foundations)
 
 - **Start for free, with nothing to set up.** Your site needs no database and no keys.

@@ -36,6 +36,8 @@ You do not need experience. We will show you how.
 
 Put them in `src/content/images/` and use the file name: `image="market-day.webp"`. Always say what a picture shows with `imageAlt`. People who cannot see it hear those words.
 
+If the picture in a `Hero` moves, add a still one with `imageStill`, such as `imageStill="main-street-still.svg"`. People who ask their device for less motion see that one. Keep the motion under five seconds and let it play once.
+
 ## Donations
 
 Make a button that goes to the donation page you already have:

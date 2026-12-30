@@ -36,12 +36,6 @@
     text-wrap: balance;
   }
 
-  h1,
-  h2,
-  h3 {
-    text-transform: var(--title-case);
-  }
-
   h1 {
     font-size: clamp(2.5rem, 6.2vw, 5rem);
     letter-spacing: -0.02em;
@@ -153,13 +147,12 @@
     vertical-align: top;
   }
 
-  /* Small mono capitals: the design's voice for labels. */
+  /* Small mono: the design's voice for labels. */
   .label {
     color: var(--ink-soft);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .visually-hidden {

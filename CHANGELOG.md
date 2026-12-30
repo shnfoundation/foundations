@@ -24,6 +24,7 @@ The first version. It replaces the `astro-basics` template, and starts fresh.
 
 - A static site with no database and no keys: home, about, contact, blog, topics, RSS feed, sitemap and a page for wrong addresses
 - 14 page sections that need no code
+- A picture in a `Hero` can move, with a still one for people who ask for less motion. The sample home page has a blueprint that draws itself.
 - One settings file, `site.config.ts`, and one file for colours and font, `src/site/brand.css`
 - Light and dark themes
 - Switches for sign-in, a database, error reports, email, phone install and staff screens. All are off, and the first providers come in the next version.

@@ -22,8 +22,8 @@
   --paper-sunk: light-dark(#f1f3f5, #151a20);
 
   /* Your brand colour: links, buttons and anything a visitor can use. Then its pale version. */
-  --island: light-dark(#0b6070, #6bb9c9);
-  --island-bg: light-dark(#e6f2f6, #102a33);
+  --island: light-dark(#1d568a, #5991c9);
+  --island-bg: light-dark(#e9f1f9, #182837);
 
   /* Thin lines */
   --rule: light-dark(#dde1e6, #262c33);
@@ -31,9 +31,6 @@
   /* Fonts: headings, then everything else */
   --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
-
-  /* Headings: capitalize, or none to keep them as you type them */
-  --title-case: capitalize;
 
   /* Corners: 0 is square */
   --radius: 0.5rem;
