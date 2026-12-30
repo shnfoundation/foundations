@@ -27,6 +27,36 @@ const FOUNDATIONS_WORKFLOWS = [
   'shared-upgrade.yml',
 ]
 
+// What Foundations says about itself. Only these are taken out, so a page or a post you added stays.
+const ABOUT_FOUNDATIONS = [
+  ...['404', 'about', 'blog', 'contact', 'features', 'home', 'install', 'tags'].map(n => `pages/${n}.mdx`),
+  ...['draft-example', 'how-we-built-it', 'meet-foundations', 'what-is-coming'].map(n => `posts/${n}.md`),
+]
+
+/** Puts the sample organization where the pages about Foundations are. All of it, or nothing. */
+function swapInSample(sample: string): void {
+  const read = (file: string) => (existsSync(at(file)) ? readFileSync(at(file), 'utf8') : '')
+  const config = read('site.config.ts')
+  const untouched =
+    config.includes("name: 'Foundations'") &&
+    config.includes("url: 'https://foundations.shninc.dev'") &&
+    read('src/content/pages/home.mdx').includes('Foundations is a fast')
+  if (!untouched) {
+    console.log(`Your words were kept. The sample organization is in ${sample}, if you want to look.`)
+    return
+  }
+  // Git keeps what is saved. Words that it does not have would be lost for good.
+  const unsaved = attempt('git', ['status', '--porcelain', '--', 'src/content', 'site.config.ts'], site)
+  if (!unsaved.ok || unsaved.out)
+    throw new Stop(`Nothing was changed. Save your work with a commit first.\n${unsaved.out}`.trim())
+  for (const file of ABOUT_FOUNDATIONS) rmSync(at(`src/content/${file}`), { force: true })
+  for (const folder of ['pages', 'posts', 'images'])
+    cpSync(at(`${sample}/${folder}`), at(`src/content/${folder}`), { recursive: true })
+  cpSync(at(`${sample}/site.config.ts.sample`), at('site.config.ts'))
+  rmSync(at(sample), { recursive: true })
+  console.log('Swapped the pages about Foundations for a sample organization. Git still has the old ones.')
+}
+
 await main(() => {
   const remote = attempt('git', ['remote', 'get-url', 'origin'], site).out.trim()
   if (/[/:]shnfoundation\/foundations(?:\.git)?$/i.test(remote))
@@ -38,6 +68,10 @@ await main(() => {
     console.log('This was already done.')
     return 0
   }
+  // Foundations' own pages are about Foundations. A new site starts from the sample instead.
+  const sample = 'src/site/sample'
+  if (existsSync(at(sample))) swapInSample(sample)
+
   const removed = [...ONLY_FOUNDATIONS, ...FOUNDATIONS_WORKFLOWS.map(w => `.github/workflows/${w}`)].filter(
     name => existsSync(at(name)),
   )

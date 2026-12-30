@@ -8,7 +8,7 @@ You need a GitHub account and a Netlify account. Both are free to start. You do 
 2. Netlify asks to connect to GitHub. Say yes, and give your copy a name.
 3. Wait about two minutes. Your copy is online at an address that ends in `.netlify.app`.
 
-It shows a sample organization, Riverside Neighbors. The next steps make it yours.
+At first it shows the pages about Foundations itself. The next steps swap in a sample organization, Riverside Neighbors, and make it yours.
 
 ## 2. Make it yours
 
@@ -20,9 +20,7 @@ Open your copy in an agent and say **"Help me set up my site"**. It asks for:
 - your main colour
 - which pages you want
 
-By hand: put these in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, run `node scripts/start-blank.ts`.
-
-Then run `node scripts/setup-site.ts` once. It removes the files that only Foundations needs.
+By hand: run `node scripts/setup-site.ts` once, first. It swaps in the sample and removes the files that only Foundations needs. Commit that. Then put your details in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, commit again and run `node scripts/start-blank.ts`.
 
 ## 3. Turn on the test site
 

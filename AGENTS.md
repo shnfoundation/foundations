@@ -26,7 +26,7 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 ## In the code
 
 - Read `docs/architecture.md` first.
-- `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects the sample content, so it fails in a site.
+- `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects Foundations' own content, so it fails in a site.
 - After a change to a section, run `npm run sections`. After a change to `src/content.config.ts`, run `npm run content:check -- --update-spec`.
 - TypeScript is strict. No `any`.
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
