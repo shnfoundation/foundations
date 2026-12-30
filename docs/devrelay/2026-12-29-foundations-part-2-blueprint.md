@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: e5dccdbcb932
+published: cfe8a493ebd4
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -101,8 +101,7 @@ Risk:
 
 ### Lane: setup (owns: package.json, package-lock.json, .env.example, site.config.ts, src/core/config/**, .github/workflows/ci.yml)
 
-1. Add the packages this part needs, the provider names `clerk`, `supabase`, `axiom` and `resend`, and a second CI build with every switch on and stub keys. Why: moves "a switch that is on without its keys fails the build"; the other lanes must not edit these shared files. Verify: CI builds the site both ways, and `auth: 'clerk'` with no keys stops the build and names both missing keys.
-   Blocked: both builds pass here, and a missing key stops the build and names every one. The workflow has not run on GitHub, because nothing is pushed yet.
+1. [x] Add the packages this part needs, the provider names `clerk`, `supabase`, `axiom` and `resend`, and a second CI build with every switch on and stub keys. Why: moves "a switch that is on without its keys fails the build"; the other lanes must not edit these shared files. Verify: CI builds the site both ways, and `auth: 'clerk'` with no keys stops the build and names both missing keys.
 
 ### Lane: identity (owns: src/adapters/auth/clerk/**, src/adapters/database/supabase/**, src/features/account/**, src/features/admin/**, supabase/**, tests/identity/**; after: setup)
 
@@ -121,7 +120,7 @@ Risk:
 ### Lane: database-releases (owns: .github/workflows/migrations.yml, .github/workflows/release.yml, scripts/migrations/**, tests/migrations/**; after: identity)
 
 9. Check every database change on its pull request, then apply it to staging when it merges. The check builds an empty database from all the changes in order, and refuses an edit to a change that already shipped or one that deletes or renames something the live site uses. Why: moves "a database change is proven on staging before production". Verify: a broken change, an edited old change and a dropped column each fail with a plain message; a good one is on staging after the merge, and running the job again does nothing.
-   Blocked: every case passes here on throwaway Supabase databases: a broken change, an edited one and a dropped column each fail with a plain message, and a good one applies once. Reaching the real staging project on a merge needs the database secrets, which wait for Shawn.
+   Blocked: every case passes here on throwaway Supabase databases: a broken change, an edited one and a dropped column each fail with a plain message, and a good one applies once. The check also ran on GitHub, on this pull request's own database change. Reaching the real staging project on a merge needs the database secrets, which wait for Shawn.
 10. Add the database to the Release action. When a release holds database changes, it confirms they are on staging, shows a dry run, applies them to production, checks the record of applied changes, and only then publishes the site. When it holds none, it skips all of this. Why: moves "a database change is proven on staging before production"; the database goes first so the new site never meets an old one. Verify: a release with a change applies it before the site updates, a failed change stops the release with the old site still working, a release with no change needs no database password, and a missing password stops with its name.
    Blocked: the real Release script passes all four cases here, against two throwaway databases and a stand-in repository. A real release needs the production branch and the database secrets, which wait for Shawn.
 
@@ -151,9 +150,8 @@ Risk:
   Blocked: the release refuses one project for both, and a test site refuses a live Clerk key. The two projects do not exist yet.
 - [x] React loads only on pages that use an interactive React component, and never on a starter page.
 - [ ] Every merged pull request has build notes, and `docs/case-study/log.md` includes them.
-  Blocked: no pull request is open yet. A draft of the build notes is ready.
-- [ ] `npm run check` exits 0, and CI passes with every switch off and with every switch on.
-  Blocked: every part of it passes here with every switch off and on. The command itself stops on formatting in an untracked `.agents/` folder that is not part of this work, and CI has not run because nothing is pushed.
+  Blocked: pull request 10 has its build notes. They go into `log.md` after it merges.
+- [x] `npm run check` exits 0, and CI passes with every switch off and with every switch on.
 
 ## Verification
 
