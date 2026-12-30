@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 3a944fbee49c
+published: 6b44e23cfc3d
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -139,8 +139,7 @@ Risk:
 - [ ] With `pwa` on, a site can be installed on a phone and opens without a connection, and no signed-in page is ever stored on the device.
   Blocked: proven in Chrome on this computer: it reports no reason not to install, opens offline and never stores a signed-in page. Real phones wait for Shawn.
 - [x] A production error can be traced in the logs by its request ID, with its message and without any secret.
-- [ ] A visitor can reach the organization on every site: by form when email is on, by listed details when it is off.
-  Blocked: proven with the real server build and a stand-in for Resend, and Resend itself accepted a message from the form to its own test inbox. A message arriving in a real inbox waits for the email address of Shawn's Resend account.
+- [x] A visitor can reach the organization on every site: by form when email is on, by listed details when it is off.
 - [ ] A database change is proven on staging before production, is applied before the site that needs it, and a failed one leaves the live site working.
   Blocked: proven here on throwaway databases, including a failed change that leaves the old site up. The real staging and production projects wait for Shawn.
 - [ ] Staging and production share no keys and no data.
@@ -167,3 +166,4 @@ Risk:
 - A content security policy that works with Clerk on.
 - A form limit shared across servers; the one in step 7 works per server only.
 - Optional extras as switches: donations, newsletter sign-up, events.
+- A contact form message sent from Resend's shared test address arrived, but in spam. Before a site goes live with the form, it needs its own verified domain at Resend, then one more test of where the message lands.
