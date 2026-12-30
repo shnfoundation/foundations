@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: cfe8a493ebd4
+published: 0ce22c97c2c1
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -85,7 +85,7 @@ Risk:
 
 ### Before starting
 
-- [ ] Create test projects in Clerk and Supabase, connect them with Clerk's Supabase setup page, and put the keys in your local `.env`. Why you: the accounts are yours. Blocks: step 2. Confirm: say "Clerk and Supabase are connected".
+- [x] Create test projects in Clerk and Supabase, connect them with Clerk's Supabase setup page, and put the keys in your local `.env`. Why you: the accounts are yours. Blocks: step 2. Confirm: say "Clerk and Supabase are connected".
 - [ ] Create a test Axiom dataset and a Resend key with a verified sending address, and put them in your local `.env`. Why you: the accounts are yours. Blocks: step 12. Confirm: say "Axiom and email are set".
 - [ ] Create separate Supabase projects for staging and production, and add both database passwords and a Supabase access token as GitHub secrets. Check the cost of a second project on your plan first. Why you: the account and its passwords are yours. Blocks: step 9. Confirm: say "the database secrets are set".
 
@@ -105,8 +105,7 @@ Risk:
 
 ### Lane: identity (owns: src/adapters/auth/clerk/**, src/adapters/database/supabase/**, src/features/account/**, src/features/admin/**, supabase/**, tests/identity/**; after: setup)
 
-2. Build the Clerk adapter: session lookup, sign-in and sign-up pages and the account menu. Give protected pages one guard to call. Why: moves "signed-out visitors never see a protected page". Verify: the shared sign-in suite passes, encoded and doubled-slash addresses for `/account` are refused, a public page still builds as static, and the pull request records how much script Clerk adds to it.
-   Blocked: the shared suite passes, odd spellings of `/account` are refused, and public pages stay static. How much script Clerk adds is not measured: its own script comes from a real Clerk project, which waits for Shawn. The site's own scripts with every switch on are 13,317 bytes compressed.
+2. [x] Build the Clerk adapter: session lookup, sign-in and sign-up pages and the account menu. Give protected pages one guard to call. Why: moves "signed-out visitors never see a protected page". Verify: the shared sign-in suite passes, encoded and doubled-slash addresses for `/account` are refused, a public page still builds as static, and the pull request records how much script Clerk adds to it.
 3. [x] Write the Supabase migration for `profiles` (Clerk user ID, role, created date) with its access rules and a `set_role` function only a super admin can use, and generate `supabase/setup.sql` for people who paste it. Name core migrations `<date>_foundations_<name>.sql` so a site's own never clash. Why: moves "a member cannot raise their own role". Verify: `supabase test db` proves that a member reads only their own row, cannot insert or change a role, an admin can list profiles, only a super admin can set roles, and the last super admin cannot be removed.
 4. [x] Build the Supabase adapter on that schema, passing Clerk's token through the client's `accessToken` option and creating the profile on first sign-in. Why: moves "gains sign-in and roles by changing `site.config.ts` and adding keys". Verify: the shared database suite passes against a local Supabase, two first requests at once make one profile, and no service-role key appears in the code or `.env.example`.
 5. [x] Build the account page and the admin page as React components based on Auk's React examples, where a super admin sees people and changes roles, using the three roles `member`, `admin` and `super_admin`. The account page shows a person their own ID with the one line to paste in Supabase that makes them the first super admin. People deleted in Clerk are marked, and a super admin can remove their leftover row. Why: moves "a member cannot open the admin page". Verify: Playwright, with a test session per role, gets the right page or a 403 for each, a fresh site gets its first super admin by the documented line alone, and an unreachable database refuses instead of letting anyone in.
@@ -127,15 +126,14 @@ Risk:
 ### Lane: lead (after: setup, identity, extras, database-releases)
 
 11. Add the `turn-on-features` agent skill and its plain guide, teach `scripts/status.ts` about every provider, and update the README, `docs/architecture.md` and the changelog. Why: moves "gives working sign-in and roles with no other code change". Verify: a fresh agent session given only "turn on sign-in" gets a static site to working sign-in and roles, asks for no key in chat, and `status.ts` prints none.
-   Blocked: the skill, guide, status command and docs are written, and `npm run status` lists every key without showing one. The fresh agent session needs Clerk and Supabase keys, which wait for Shawn.
+   Blocked: the skill, guide, status command and docs are written, and `npm run status` lists every key without showing one. The keys are now set, but a fresh agent session has not been tried.
 12. Make two trial sites from the template, one with everything off and one with everything on, and take both through an upgrade to a second test release. Add this part's build notes to `docs/case-study/log.md`. Why: moves the objective's three parts together. Verify: both are live on preview addresses, and the walk in Verification passes on them.
    Blocked: not started. Two live trial sites need the accounts and keys, and each needs its own repository and Netlify site.
 
 ## Acceptance Criteria
 
 - [x] That build contains no code from a provider that is off (search `dist/` for Clerk, Supabase and Axiom).
-- [ ] Turning on `auth` and `database` and adding keys gives working sign-in and roles with no other code change.
-  Blocked: works here with a real local Supabase and a stand-in for Clerk. It has not been tried with real keys, which wait for Shawn.
+- [x] Turning on `auth` and `database` and adding keys gives working sign-in and roles with no other code change.
 - [x] A switch that is on without its keys fails the build with a plain message that names what is missing.
 - [x] Signed-out visitors never see a protected page, a member cannot open the admin page, and a member cannot raise their own role even by calling the database directly.
 - [ ] With `pwa` on, a site can be installed on a phone and opens without a connection, and no signed-in page is ever stored on the device.
