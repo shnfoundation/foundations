@@ -1,6 +1,6 @@
 {
   "$comment": "Written by Foundations. `npm run upgrade` reads this to know what it may change.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "https://github.com/shnfoundation/foundations.git",
   "core": [
     "src/core/**",

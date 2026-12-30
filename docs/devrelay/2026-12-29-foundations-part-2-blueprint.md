@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 12718008956e
+published: 50ac5a38e063
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -96,7 +96,7 @@ Risk:
 
 ### After merge
 
-- [ ] Publish release `v1.1.0`. Why you: only you may publish. Confirm: the release shows, and part 1 sites get an upgrade pull request for it.
+Nothing. Cancelled by Shawn on 2026-12-30, not done: publish release `v1.1.0`. The files say version 1.1.0, but there is no tag or release, and the changelog marks it as not released. Until there is a tag, sites are not offered an upgrade.
 
 ## Steps
 
@@ -129,7 +129,7 @@ Risk:
 11. Add the `turn-on-features` agent skill and its plain guide, teach `scripts/status.ts` about every provider, and update the README, `docs/architecture.md` and the changelog. Why: moves "gives working sign-in and roles with no other code change". Verify: a fresh agent session given only "turn on sign-in" gets a static site to working sign-in and roles, asks for no key in chat, and `status.ts` prints none.
    Blocked: the skill, guide, status command and docs are written, and `npm run status` lists every key without showing one. The keys are now set, but a fresh agent session has not been tried.
 12. Make two trial sites from the template, one with everything off and one with everything on, and take both through an upgrade to a second test release. Add this part's build notes to `docs/case-study/log.md`. Why: moves the objective's three parts together. Verify: both are live on preview addresses, and the walk in Verification passes on them.
-   Blocked: not started. Two live trial sites need the accounts and keys, and each needs its own repository and Netlify site.
+   Blocked: not started. Two live trial sites need the accounts and keys, and each needs its own repository and Netlify site. The upgrade part also needs version tags, and Shawn cancelled the `v1.1.0` release.
 
 ## Acceptance Criteria
 
