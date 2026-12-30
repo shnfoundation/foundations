@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 0ce22c97c2c1
+published: 3a944fbee49c
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -138,10 +138,9 @@ Risk:
 - [x] Signed-out visitors never see a protected page, a member cannot open the admin page, and a member cannot raise their own role even by calling the database directly.
 - [ ] With `pwa` on, a site can be installed on a phone and opens without a connection, and no signed-in page is ever stored on the device.
   Blocked: proven in Chrome on this computer: it reports no reason not to install, opens offline and never stores a signed-in page. Real phones wait for Shawn.
-- [ ] A production error can be traced in the logs by its request ID, with its message and without any secret.
-  Blocked: proven with the real server build and a stand-in for Axiom. Finding one in Axiom itself needs a key, which waits for Shawn.
+- [x] A production error can be traced in the logs by its request ID, with its message and without any secret.
 - [ ] A visitor can reach the organization on every site: by form when email is on, by listed details when it is off.
-  Blocked: proven with the real server build and a stand-in for Resend. A message arriving in an inbox needs a key, which waits for Shawn.
+  Blocked: proven with the real server build and a stand-in for Resend, and Resend itself accepted a message from the form to its own test inbox. A message arriving in a real inbox waits for the email address of Shawn's Resend account.
 - [ ] A database change is proven on staging before production, is applied before the site that needs it, and a failed one leaves the live site working.
   Blocked: proven here on throwaway databases, including a failed change that leaves the old site up. The real staging and production projects wait for Shawn.
 - [ ] Staging and production share no keys and no data.
