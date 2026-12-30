@@ -8,14 +8,19 @@ afterEach(() => {
   site.remove()
 })
 const setup = () => site.run(process.execPath, ['scripts/setup-site.ts'])
-/** As a new copy arrives: everything saved in Git. */
+const git = async (...args: string[]) => {
+  ok(await site.run('git', ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', ...args]))
+}
+const commit = async () => {
+  await git('add', '-A')
+  await git('commit', '--quiet', '-m', 'saved')
+}
+/** As a new copy arrives. Its `main` stands in for Foundations, and the owner works beside it. */
 const save = async () => {
-  for (const args of [
-    ['init', '--quiet'],
-    ['add', '.'],
-    ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', 'commit', '--quiet', '-m', 'copy'],
-  ])
-    ok(await site.run('git', args))
+  site.edit('foundations.json', 'https://github.com/shnfoundation/foundations.git', '.')
+  await git('init', '--quiet', '-b', 'main')
+  await commit()
+  await git('checkout', '--quiet', '-b', 'mine')
 }
 const ok = (r: Result) => {
   expect(r.code, r.output).toBe(0)
@@ -89,37 +94,36 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
   expect(tests.code, tests.output).toBe(0)
 })
 
-it.each([
-  ['there is no Git to keep the old words', async () => {}],
-  [
-    'words are not saved',
-    async () => {
-      await save()
-      site.write('src/content/pages/about.mdx', 'mine\n')
-    },
-  ],
-])('changes nothing while %s', async (_why, prepare) => {
+it('changes nothing while Foundations cannot be asked what it shipped', async () => {
   site = new SiteCopy({ keep: true })
   site.write('.github/build-notes.mjs', 'x\n')
-  await prepare()
-  const about = site.read('src/content/pages/about.mdx')
+  await save()
+  site.edit('foundations.json', '"."', '"./nowhere"')
   const refused = await setup()
   expect(refused.code).toBe(1)
-  expect(refused.output).toMatch(/commit first/)
+  expect(refused.output).toMatch(/Nothing was changed/)
   expect(site.read('site.config.ts')).toContain("name: 'Foundations'")
-  expect(site.read('src/content/pages/about.mdx')).toBe(about)
   expect(site.has('src/content/posts/meet-foundations.md')).toBe(true)
   expect(site.has('src/site/sample')).toBe(true)
 })
 
-it('keeps every word of a copy someone has already made theirs', async () => {
+it.each([
+  ['a contact email, saved', 'site.config.ts', 'contact: {}', "contact: { email: 'me@ours.invalid' }", true],
+  ['a new name, not saved', 'site.config.ts', "name: 'Foundations'", "name: 'Ours'", false],
+  ['a page of ours, saved', 'src/content/pages/about.mdx', 'Small organizations', 'Our group', true],
+  ['a post of ours, not saved', 'src/content/posts/meet-foundations.md', '## Why', '## Us', false],
+])('keeps every word after %s', async (_what, file, from, to, saved) => {
   site = new SiteCopy({ keep: true })
   site.write('.github/build-notes.mjs', 'x\n')
-  site.edit('site.config.ts', "name: 'Foundations'", "name: 'Ours'")
   await save()
+  site.edit(file, from, to)
+  if (saved) await commit()
+  const mine = site.read(file)
   const home = site.read('src/content/pages/home.mdx')
-  ok(await setup())
-  expect(site.read('site.config.ts')).toContain("name: 'Ours'")
+  const done = await setup()
+  ok(done)
+  expect(done.output).toMatch(/Your words were kept/)
+  expect(site.read(file)).toBe(mine)
   expect(site.read('src/content/pages/home.mdx')).toBe(home)
   expect(site.has('src/content/posts/meet-foundations.md')).toBe(true)
 })
@@ -127,12 +131,10 @@ it('keeps every word of a copy someone has already made theirs', async () => {
 it('keeps a post the owner added, and copes with a folder they emptied', async () => {
   site = new SiteCopy({ keep: true })
   site.write('.github/build-notes.mjs', 'x\n')
-  site.write('src/content/pages/mine.mdx', '---\ntitle: Mine\ndescription: Mine.\n---\n')
   await save()
-  ok(await site.run('git', ['rm', '-rq', 'src/content/posts']))
-  ok(
-    await site.run('git', ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', 'commit', '-qm', 'no posts']),
-  )
+  site.write('src/content/pages/mine.mdx', '---\ntitle: Mine\ndescription: Mine.\n---\n')
+  await git('rm', '-rq', 'src/content/posts')
+  await commit()
   ok(await setup())
   expect(site.has('src/content/pages/mine.mdx')).toBe(true)
   expect(site.has('src/content/posts/garden-beds.md')).toBe(true)

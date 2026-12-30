@@ -20,7 +20,7 @@ Open your copy in an agent and say **"Help me set up my site"**. It asks for:
 - your main colour
 - which pages you want
 
-By hand: run `node scripts/setup-site.ts` once, first. It swaps in the sample and removes the files that only Foundations needs. Commit that. Then put your details in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, commit again and run `node scripts/start-blank.ts`.
+By hand: run `node scripts/setup-site.ts` once, first. It swaps in the sample and removes the files that only Foundations needs. It asks GitHub what Foundations shipped, so it needs to be online, and it keeps anything you have changed. Commit that. Then put your details in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, commit again and run `node scripts/start-blank.ts`.
 
 ## 3. Turn on the test site
 

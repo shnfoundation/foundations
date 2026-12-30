@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Stop, attempt, main } from './lib/run.ts'
+import { Stop, attempt, main, run } from './lib/run.ts'
 import { siteInstructions } from './lib/upgrade.ts'
 
 const site = fileURLToPath(new URL('../', import.meta.url))
@@ -33,28 +33,40 @@ const ABOUT_FOUNDATIONS = [
   ...['draft-example', 'how-we-built-it', 'meet-foundations', 'what-is-coming'].map(n => `posts/${n}.md`),
 ]
 
+/** Whether every one of these files still says something Foundations itself once said. */
+function asShipped(files: string[]): boolean {
+  const { repository } = JSON.parse(readFileSync(at('foundations.json'), 'utf8')) as { repository: string }
+  if (!attempt('git', ['fetch', '--quiet', repository, 'main'], site).ok)
+    throw new Stop(
+      `Nothing was changed. To be sure your words are safe, this needs Git and ${repository}. Try again when you are online.`,
+    )
+  return files.every(file => {
+    const now = run('git', ['hash-object', file], site).trim()
+    return run('git', ['log', '--format=', '--raw', '--no-abbrev', 'FETCH_HEAD', '--', file], site).includes(
+      ` ${now} `,
+    )
+  })
+}
+
 /** Puts the sample organization where the pages about Foundations are. All of it, or nothing. */
 function swapInSample(sample: string): void {
-  const read = (file: string) => (existsSync(at(file)) ? readFileSync(at(file), 'utf8') : '')
-  const config = read('site.config.ts')
-  const untouched =
-    config.includes("name: 'Foundations'") &&
-    config.includes("url: 'https://foundations.shninc.dev'") &&
-    read('src/content/pages/home.mdx').includes('Foundations is a fast')
-  if (!untouched) {
+  // Every file the swap would take away or write over. One the owner deleted has nothing to lose.
+  const incoming = ['pages', 'posts', 'images'].flatMap(folder =>
+    readdirSync(at(`${sample}/${folder}`)).map(name => `src/content/${folder}/${name}`),
+  )
+  const touched = [
+    ...new Set(['site.config.ts', ...ABOUT_FOUNDATIONS.map(f => `src/content/${f}`), ...incoming]),
+  ].filter(file => existsSync(at(file)))
+  if (!asShipped(touched)) {
     console.log(`Your words were kept. The sample organization is in ${sample}, if you want to look.`)
     return
   }
-  // Git keeps what is saved. Words that it does not have would be lost for good.
-  const unsaved = attempt('git', ['status', '--porcelain', '--', 'src/content', 'site.config.ts'], site)
-  if (!unsaved.ok || unsaved.out)
-    throw new Stop(`Nothing was changed. Save your work with a commit first.\n${unsaved.out}`.trim())
   for (const file of ABOUT_FOUNDATIONS) rmSync(at(`src/content/${file}`), { force: true })
   for (const folder of ['pages', 'posts', 'images'])
     cpSync(at(`${sample}/${folder}`), at(`src/content/${folder}`), { recursive: true })
   cpSync(at(`${sample}/site.config.ts.sample`), at('site.config.ts'))
   rmSync(at(sample), { recursive: true })
-  console.log('Swapped the pages about Foundations for a sample organization. Git still has the old ones.')
+  console.log('Swapped the pages about Foundations for a sample organization.')
 }
 
 await main(() => {
