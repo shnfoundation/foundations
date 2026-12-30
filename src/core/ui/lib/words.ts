@@ -74,6 +74,7 @@ const english = {
   offline: 'You are offline',
   offlineHelp: 'This page is not saved on your device. Pages you opened since the last update still work.',
   install: 'Install this site',
+  installOnAndroid: 'To install this site, open the browser menu, then tap Install or Add to Home screen.',
   installOnIphone: 'To install this site, tap Share, then Add to Home Screen.',
   pageFailed: 'Something went wrong. If you tell us about it, please mention this number:',
   signInFirst: 'Please sign in.',

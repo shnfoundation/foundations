@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 3df75bf1c344
+published: 12718008956e
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -92,6 +92,7 @@ Risk:
 ### Before merging
 
 - [ ] Install a site with `pwa` on, on a real Android phone and a real iPhone. Open it from the home screen, turn on airplane mode and open it again, then release a change and check it appears. Why you: it needs real phones. Blocks: the merge of the `extras` lane. Confirm: all three work on both phones.
+  Android passed on 2026-12-30, tested by Shawn on a temporary draft address: it installed, opened from its icon with no address bar, opened offline, and showed the new release. The install button appeared only after a wait, so each page now shows the steps for Android at once, and both sit above the footer. The iPhone is still to do.
 
 ### After merge
 
@@ -137,7 +138,7 @@ Risk:
 - [x] A switch that is on without its keys fails the build with a plain message that names what is missing.
 - [x] Signed-out visitors never see a protected page, a member cannot open the admin page, and a member cannot raise their own role even by calling the database directly.
 - [ ] With `pwa` on, a site can be installed on a phone and opens without a connection, and no signed-in page is ever stored on the device.
-  Blocked: proven in Chrome on this computer: it reports no reason not to install, opens offline and never stores a signed-in page. Real phones wait for Shawn.
+  Blocked: proven in Chrome on this computer: it reports no reason not to install, opens offline and never stores a signed-in page. A real Android phone installed it and opened it offline. The iPhone waits for Shawn.
 - [x] A production error can be traced in the logs by its request ID, with its message and without any secret.
 - [x] A visitor can reach the organization on every site: by form when email is on, by listed details when it is off.
 - [ ] A database change is proven on staging before production, is applied before the site that needs it, and a failed one leaves the live site working.

@@ -58,6 +58,28 @@ When a page fails, the visitor sees a number they can tell you. Search for it in
 
 Set `pwa: true`. It needs no account. People can add your site to their home screen, and pages they opened since your last release still work without a connection. The icon is `public/favicon.svg`. Pages for signed-in people are never kept on the phone.
 
+Just above the footer, your pages show short steps on Android and in Safari on an iPhone. Here they are in full. Names in the menus can differ a little between versions.
+
+**On Android, in Chrome**
+
+1. Open your site and tap the menu, the three dots by the address.
+2. Tap **Install**, or **Add to Home screen**, and confirm. In some versions, **Install** is under **Install and create shortcut**.
+
+Or use the **Install this site** button. It takes the place of the steps on the page once Chrome allows it: after you tap the page and spend about 30 seconds on it.
+
+**On an iPhone, in Safari**
+
+1. Open your site and tap **Share**. If you do not see it, tap the page menu button by the address first.
+2. Scroll down and tap **Add to Home Screen**. If it is not there, tap **Edit Actions** at the end of the list and add it.
+3. If you see **Open as Web App**, turn it on. Then tap **Add**.
+
+**On an iPhone, in Chrome**
+
+1. Open your site and tap **Share**, on the right of the address bar.
+2. Tap **Add to Home Screen**, then **Add**.
+
+Browsers on an iPhone do not offer an install button, so the Share menu is the only way.
+
 ## Database changes
 
 Updates to Foundations, or your own features, may change the database. GitHub proves each change before you merge it, applies it to the test database when you do, and applies it to the real one when you release. You set this up once, before your first release with a database.

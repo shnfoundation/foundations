@@ -4,7 +4,7 @@ import { type Server, createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { extname, join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
-import { type BrowserContext, type Page, chromium } from '@playwright/test'
+import { type BrowserContext, type Page, chromium, devices } from '@playwright/test'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SiteCopy, settings } from '../foundation/site-copy.ts'
 
@@ -142,6 +142,49 @@ describe('a site with pwa on', () => {
       expect(await page.title()).toMatch(/offline/i)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     }
+  })
+
+  it('says how to install on Android straight away, then offers the button when Chrome allows it', async () => {
+    const { host, page } = await start()
+    const visit = async (device: string, { installed = false, inApp = false } = {}) => {
+      const kind = devices[device]
+      if (!kind) throw new Error(`Playwright does not know ${device}`)
+      const context = await page
+        .context()
+        .browser()
+        ?.newContext({
+          ...kind,
+          // How a browser inside another app, such as a social one, names itself. Its menu cannot install.
+          ...(inApp ? { userAgent: kind.userAgent.replace(')', '; wv)') } : {}),
+        })
+      if (!context) throw new Error('The browser has closed')
+      const phone = await context.newPage()
+      if (installed)
+        await phone.addInitScript(() => {
+          const real = window.matchMedia.bind(window)
+          window.matchMedia = query => real(query.includes('standalone') ? 'all' : query)
+        })
+      await phone.goto(`${host.base}/about/`)
+      // The install script registers the worker before it decides what to show.
+      await phone.evaluate(() => navigator.serviceWorker.ready)
+      return { phone, help: phone.locator('[data-install-android]'), button: phone.locator('[data-install]') }
+    }
+
+    const { phone, help, button } = await visit('Pixel 7')
+    expect([await help.isVisible(), await button.isVisible()]).toEqual([true, false])
+    const top = async (selector: string) => (await phone.locator(selector).boundingBox())?.y ?? NaN
+    expect(await top('[data-install-android]')).toBeLessThan(await top('body > footer'))
+    expect((await new AxeBuilder({ page: phone }).analyze()).violations).toEqual([])
+
+    // Chrome sends this after a tap and about 30 seconds, which a test cannot wait for.
+    await phone.evaluate(() => dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })))
+    expect([await help.isVisible(), await button.isVisible()]).toEqual([false, true])
+    expect(await top('[data-install]')).toBeLessThan(await top('body > footer'))
+    expect((await new AxeBuilder({ page: phone }).analyze()).violations).toEqual([])
+
+    expect(await (await visit('Pixel 7', { installed: true })).help.isVisible()).toBe(false)
+    expect(await (await visit('Pixel 7', { inApp: true })).help.isVisible()).toBe(false)
+    expect(await (await visit('Desktop Chrome')).help.isVisible()).toBe(false)
   })
 
   it('shows a new release on the next visit', async () => {

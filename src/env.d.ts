@@ -40,7 +40,7 @@ declare module 'virtual:foundations' {
   /** The role each protected page asks for, by its address without the outer slashes. */
   export const pageRoles: Partial<Record<string, import('./adapters/auth/contract').Role>>
 }
-/** What features that are on add to the head of every page, and to the end of its body. */
+/** What features that are on add to the head of every page, and to the end of its content. */
 declare module 'virtual:foundations/head' {
   const parts: ((props: Record<string, never>) => unknown)[]
   export default parts

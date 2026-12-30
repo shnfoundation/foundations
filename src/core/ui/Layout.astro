@@ -91,11 +91,11 @@ const fonts = Object.entries(
         </div>
       )}
       <slot />
+      {endParts.map(Part => (
+        <Part />
+      ))}
     </main>
     <SiteFooter />
-    {endParts.map(Part => (
-      <Part />
-    ))}
   </body>
 </html>
 

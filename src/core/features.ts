@@ -40,7 +40,7 @@ export interface Feature {
   /** Keys this feature needs, as rules for Astro's env.schema. */
   env?: EnvRules
   menu?: MenuItem[]
-  /** Something small for every page: an Astro file for the end of its head, and one for the end of its body. */
+  /** Something small for every page: an Astro file for the end of its head, and one for the end of its content, above the footer. */
   everyPage?: { head?: string | URL; end?: string | URL }
   sections?: FeatureSection[]
   /** Folders of database changes this feature brings. */
