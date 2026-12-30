@@ -5,6 +5,7 @@ import type { MiddlewareHandler } from 'astro'
 import { sequence } from 'astro:middleware'
 import { pageRoles } from 'virtual:foundations'
 import { roles } from './adapters/auth/contract.ts'
+import { words } from './core/ui/lib/words.ts'
 
 const withHeader = (response: Response, name: string, value: string): Response => {
   try {
@@ -45,7 +46,7 @@ const record: MiddlewareHandler = async (context, next) => {
     logging.log({ level: 'error', message: 'request failed', error, status: 500, ...entry() })
     // While you are working on the site, Astro shows where it went wrong.
     if (import.meta.env.DEV) throw error
-    return new Response(`Something went wrong. If you tell us about it, please mention ${requestId}`, {
+    return new Response(`${words.pageFailed} ${requestId}`, {
       status: 500,
       headers: { 'x-request-id': requestId, 'cache-control': 'no-store' },
     })
@@ -80,13 +81,12 @@ const protect: MiddlewareHandler = async (context, next) => {
   const { session, requestId } = context.locals
   if (!session) {
     const signIn = auth.signInUrl(context.url.pathname + context.url.search)
-    return signIn ? context.redirect(signIn) : new Response('Please sign in.', { status: 401 })
+    return signIn ? context.redirect(signIn) : new Response(words.signInFirst, { status: 401 })
   }
   try {
     const { role } = await database.getProfile(session)
     const least = roles.indexOf(needed)
-    if (least < 0 || roles.indexOf(role) < least)
-      return new Response('You do not have access to this page.', { status: 403 })
+    if (least < 0 || roles.indexOf(role) < least) return new Response(words.noAccess, { status: 403 })
   } catch (error) {
     logging.log({
       level: 'error',
@@ -94,7 +94,7 @@ const protect: MiddlewareHandler = async (context, next) => {
       error,
       ...(requestId ? { requestId } : {}),
     })
-    return new Response('This page is not available right now.', { status: 503 })
+    return new Response(words.pageUnavailable, { status: 503 })
   }
   // Never kept on the device, not even by the browser's own memory of pages.
   return withHeader(await next(), 'cache-control', 'private, no-store')

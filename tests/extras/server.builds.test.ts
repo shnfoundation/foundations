@@ -44,6 +44,7 @@ beforeAll(async () => {
     'src/pages/inside.astro',
     `---\nimport Broken from '../site/Broken.astro'\nexport const prerender = false\n---\n<html><body><p>Before</p><Broken /></body></html>\n`,
   )
+  site.translate({ pageFailed: 'Algo salió mal. Número:' })
   const keys = {
     AXIOM_TOKEN: 'xaat-stub-key',
     AXIOM_DATASET: 'site',
@@ -144,7 +145,8 @@ describe('logging on a real server', () => {
     expect(response.status).toBe(500)
     const entry = logs().find(body => body.includes('INSIDE')) ?? ''
     expect(entry).toContain(response.headers.get('x-request-id') ?? 'no ID')
-    expect(await response.text()).toMatch(/Something went wrong/)
+    // In the site's own words, with the number to quote.
+    expect(await response.text()).toBe(`Algo salió mal. Número: ${response.headers.get('x-request-id')}`)
   })
 
   it('never breaks a page when the log service fails', async () => {

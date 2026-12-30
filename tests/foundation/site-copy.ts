@@ -93,6 +93,11 @@ export class SiteCopy {
       text.replace(from, () => to),
     )
   }
+  /** Gives the site its own small words, as a site in another language does. */
+  translate(own: Record<string, string>): void {
+    const file = 'src/content/words.json'
+    this.write(file, JSON.stringify({ ...(JSON.parse(this.read(file)) as object), ...own }))
+  }
   astro(...args: string[]): Promise<Result> {
     return this.run(join(this.dir, 'node_modules/.bin/astro'), args)
   }

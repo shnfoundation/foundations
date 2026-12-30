@@ -13,6 +13,7 @@ The extras that 1.0.0 had switches for. All are still off until you turn them on
 - Install on a phone, with pages that open without a connection
 - Database changes are proven on their pull request, applied to the test database on merge, and to the real one before a release
 - The `turn-on-features` skill and its guide
+- The short messages when a page fails, needs sign-in or is refused are now in `src/content/words.json`, so a site can translate them
 - Fixed: a button in a form, such as `<Button type="submit">`, did nothing when pressed
 
 If your site was made with 1.0.0 and gets a database, copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/`.
