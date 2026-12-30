@@ -8,31 +8,44 @@ interface Props {
   image: string
   /** What it shows. Empty only when the words beside it already say so. */
   alt: string
+  /** For a picture that moves: the file name of a still one, for people who ask for less motion. */
+  still?: string | undefined
   /** How wide it is drawn, for the browser to choose a size. */
   sizes?: string
   /** True when it is at the top of the page and should load at once. */
   first?: boolean
 }
 
-const { image, alt, sizes = '(min-width: 60rem) 40rem, 100vw', first = false } = Astro.props
+const { image, alt, still, sizes = '(min-width: 60rem) 40rem, 100vw', first = false } = Astro.props
 if (typeof alt !== 'string')
   throw new Error(`The image "${image}" has no description. Add imageAlt to say what it shows.`)
 const file = findImage(image)
+const calm = still ? findImage(still) : undefined
 const loading = first
   ? ({ loading: 'eager', fetchpriority: 'high' } as const)
   : ({ loading: 'lazy' } as const)
 const wide = (width: number) => [400, 800, 1200, 1600].filter(w => w < width).concat(Math.min(width, 1600))
 ---
 
-{typeof file === 'string' ? (
-  <img src={file} alt={alt} {...loading} />
-) : file.format === 'svg' ? (
-  <img src={file.src} width={file.width} height={file.height} alt={alt} {...loading} />
-) : (
-  <Image src={file} alt={alt} widths={[...new Set(wide(file.width))]} sizes={sizes} {...loading} />
-)}
+<picture>
+  {calm && (
+    <source media="(prefers-reduced-motion: reduce)" srcset={typeof calm === 'string' ? calm : calm.src} />
+  )}
+  {typeof file === 'string' ? (
+    <img src={file} alt={alt} {...loading} />
+  ) : file.format === 'svg' ? (
+    <img src={file.src} width={file.width} height={file.height} alt={alt} {...loading} />
+  ) : (
+    <Image src={file} alt={alt} widths={[...new Set(wide(file.width))]} sizes={sizes} {...loading} />
+  )}
+</picture>
 
 <style>
+  /* So a section lays out the img itself. */
+  picture {
+    display: contents;
+  }
+
   img {
     width: 100%;
     border-radius: var(--radius-image);

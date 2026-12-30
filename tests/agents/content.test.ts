@@ -94,6 +94,11 @@ describe('an entry', () => {
       post('', '<Hero title="Hi" image="c.webp" imageAlt="C" />'),
       /c\.webp is not in/,
     ],
+    [
+      'a moving picture whose still one is missing',
+      post('', '<Hero title="Hi" image="a.webp" imageAlt="A" imageStill="d.svg" />'),
+      /d\.svg is not in/,
+    ],
     ['fields that cannot be read', '---\ntitle: "A\n---\n', /cannot be read/],
     ['no fields', 'Only words\n', /must start with ---/],
   ])('is refused with %s', async (_what, text, message) => {
