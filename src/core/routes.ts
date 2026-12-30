@@ -114,6 +114,13 @@ function virtualModules(site: Site, stage: Stage, features: Feature[], settings:
       `export const sections = {${sections.map((s, i) => `${JSON.stringify(s.name)}: S${i}`).join(', ')}}`,
     ].join('\n'),
   }
+  for (const place of ['head', 'end'] as const) {
+    const files = features.flatMap(f => f.everyPage?.[place] ?? [])
+    modules[`virtual:foundations/${place}`] = [
+      ...files.map((file, i) => `import C${i} from ${JSON.stringify(path(file))}`),
+      `export default [${files.map((_, i) => `C${i}`).join(', ')}]`,
+    ].join('\n')
+  }
   return {
     name: 'foundations',
     resolveId: (id: string) => (id in modules ? `\0${id}` : undefined),
@@ -122,7 +129,7 @@ function virtualModules(site: Site, stage: Stage, features: Feature[], settings:
 }
 
 /** The one small hook that adds pages for features that are on. Astro cannot leave a page out any other way. */
-function featurePages(features: Feature[], env: EnvRules, stage: Stage): AstroIntegration {
+function featurePages(site: Site, features: Feature[], env: EnvRules, stage: Stage): AstroIntegration {
   return {
     name: 'foundations',
     hooks: {
@@ -151,9 +158,13 @@ function featurePages(features: Feature[], env: EnvRules, stage: Stage): AstroIn
         }
       },
       // Says which saved version an address is showing. The Release action reads it on both addresses.
+      // `pwa` tells a phone that installed the site whether to keep its copy. See src/features/pwa/.
       'astro:build:done': ({ dir }) => {
         const commit = process.env.COMMIT_REF ?? process.env.GITHUB_SHA ?? null
-        writeFileSync(new URL('version.json', dir), `${JSON.stringify({ commit, stage })}\n`)
+        writeFileSync(
+          new URL('version.json', dir),
+          `${JSON.stringify({ commit, stage, ...(site.pwa ? { pwa: true } : {}) })}\n`,
+        )
       },
     },
   }
@@ -178,6 +189,14 @@ export async function foundations(config: unknown, extension: SiteExtension = {}
   const folder = (kind: AdapterKind) =>
     fileURLToPath(new URL(`src/adapters/${kind}/${adapterFolder(site, kind)}`, root))
 
+  // Search engines have no use for these: only some people may open them, or only after something else.
+  const hidden = new Set(
+    features
+      .flatMap(f => f.pages ?? [])
+      .filter(p => p.role || p.unlisted)
+      .map(p => p.pattern.replace(/^\/+|\/+$/g, '')),
+  )
+
   const core: AstroUserConfig = {
     site: site.url,
     output: 'static',
@@ -185,9 +204,9 @@ export async function foundations(config: unknown, extension: SiteExtension = {}
     integrations: [
       react(),
       mdx(),
-      sitemap(),
+      sitemap({ filter: page => !hidden.has(new URL(page).pathname.replace(/^\/+|\/+$/g, '')) }),
       ...chosen.flatMap(p => p.integrations?.() ?? []),
-      featurePages(features, env, stage),
+      featurePages(site, features, env, stage),
     ],
     vite: {
       plugins: [virtualModules(site, stage, features, settings)],

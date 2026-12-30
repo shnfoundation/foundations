@@ -1,0 +1,44 @@
+---
+/** Offers to install the site, only where the visitor's device can. */
+import Button from '../../core/ui/components/Button.astro'
+import { words } from '../../core/ui/lib/words.ts'
+---
+
+<div class="install" data-install hidden>
+  <Button>{words.install}</Button>
+</div>
+<p class="install" data-install-iphone hidden>
+  {words.installOnIphone}
+</p>
+
+<script>
+  // Only Chrome and its relatives have this event, so TypeScript does not know it.
+  interface InstallEvent extends Event {
+    prompt(): Promise<unknown>
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/worker.js').catch(() => undefined)
+
+  const box = document.querySelector<HTMLElement>('[data-install]')
+  let ask: InstallEvent | undefined
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault()
+    ask = event as InstallEvent
+    if (box) box.hidden = false
+  })
+  box?.querySelector('button')?.addEventListener('click', () => {
+    box.hidden = true
+    void ask?.prompt()
+  })
+  // Only iPhones and iPads say this, and it is false until the site is opened from the home screen.
+  if ('standalone' in navigator && navigator.standalone === false)
+    document.querySelector('[data-install-iphone]')?.removeAttribute('hidden')
+</script>
+
+<style>
+  .install {
+    max-width: none;
+    padding: 0 1.25rem 2rem;
+    text-align: center;
+  }
+</style>

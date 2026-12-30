@@ -63,7 +63,10 @@ export class SiteCopy {
     mkdirSync(join(this.dir, 'node_modules'))
     for (const name of readdirSync(join(project, 'node_modules')))
       // Vite and Astro keep a cache here. Shared, two builds at once would mix up their content.
-      if (!name.startsWith('.vite') && name !== '.astro')
+      if (name === '@clerk')
+        // It holds .astro files, which Astro only compiles when they are really inside the site.
+        cpSync(join(project, 'node_modules', name), join(this.dir, 'node_modules', name), { recursive: true })
+      else if (!name.startsWith('.vite') && name !== '.astro')
         symlinkSync(join(project, 'node_modules', name), join(this.dir, 'node_modules', name))
     if (keep) return
     this.write('site.config.ts', settings())

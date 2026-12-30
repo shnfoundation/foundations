@@ -32,7 +32,7 @@ The date does not hold a post back. A post with a later date shows as soon as it
 
 `npm run status` shows what is on and which keys are missing. It never shows a key.
 
-When you turn something on in `site.config.ts`, its keys go in your `.env` file on your own computer, and in Netlify under **Environment variables** for the site itself. Use test keys for the test site and real keys only for production. Never put a key in chat, in a pull request or in `site.config.ts`.
+[Turn on extras](turn-on-features.md) has the steps for each one. When you turn something on in `site.config.ts`, its keys go in your `.env` file on your own computer, and in Netlify under **Environment variables** for the site itself. Use test keys for the test site and real keys only for production. Never put a key in chat, in a pull request or in `site.config.ts`.
 
 ## Words from an agent
 

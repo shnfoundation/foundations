@@ -58,12 +58,13 @@ export default { provider: 'PIGEON-MARKER', send: () => Promise.resolve({ sent: 
   )
   site.edit(
     PROVIDERS,
-    'email: {}',
-    `email: { pigeon: () => import('../../adapters/email/pigeon/provider.ts') }`,
+    'email: {',
+    `email: { pigeon: () => import('../../adapters/email/pigeon/provider.ts'),`,
   )
   site.write('src/pages/uses-email.astro', `---\nimport email from '#email'\n---\n<p>{email.provider}</p>\n`)
 }
-const withPigeon = () => settings(`email: 'pigeon',`).replace('email: false,', '')
+const withPigeon = () =>
+  settings(`email: 'pigeon', contact: { email: 'a@example.org' },`).replace('email: false,', '')
 
 describe('a site with every switch off', () => {
   it('builds with no .env file to plain files only', async () => {
@@ -261,8 +262,8 @@ export default ${kind === 'auth' ? 'adapter' : `{ ...adapter, getProfile: s => (
       )
       site.edit(
         PROVIDERS,
-        `${kind}: {}`,
-        `${kind}: { memory: () => import('../../adapters/${kind}/memory/provider.ts') }`,
+        `${kind}: {`,
+        `${kind}: { memory: () => import('../../adapters/${kind}/memory/provider.ts'),`,
       )
     }
     site.write('src/adapters/auth/memory/AccountMenu.astro', '')

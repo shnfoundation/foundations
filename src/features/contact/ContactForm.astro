@@ -1,0 +1,78 @@
+---
+/** Plain HTML, so it works without scripts. Auk has no form fields; the button is Auk's. */
+import Button from '../../core/ui/components/Button.astro'
+import { words } from '../../core/ui/lib/words.ts'
+import { TRAP, type Typed, longest } from './receive.ts'
+
+interface Props {
+  /** The heading. */
+  title?: string
+  /** What was typed before, when something was wrong with it. */
+  typed?: Typed
+}
+
+const { title = words.contactForm, typed } = Astro.props
+---
+
+<form method="post" action="/contact/send">
+  {title && <h2>{title}</h2>}
+  <label>
+    {words.yourName}
+    <input name="name" autocomplete="name" required maxlength={longest.name} value={typed?.name} />
+  </label>
+  <label>
+    {words.yourEmail}
+    <input
+      type="email"
+      name="email"
+      autocomplete="email"
+      required
+      maxlength={longest.email}
+      value={typed?.email}
+    />
+  </label>
+  <label>
+    {words.yourMessage}
+    <textarea name="message" rows="7" required maxlength={longest.message} set:text={typed?.message ?? ''} />
+  </label>
+  <div class="trap" aria-hidden="true">
+    <label>
+      {words.leaveEmpty}
+      <input name={TRAP} tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <Button type="submit">{words.send}</Button>
+</form>
+
+<style>
+  form {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    max-width: 36rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.375rem;
+    width: 100%;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .trap {
+    position: absolute;
+    left: -100vw;
+    visibility: hidden;
+  }
+</style>

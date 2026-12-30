@@ -30,6 +30,6 @@ A change to `site.config.ts` is not a content change. Use another branch name fo
 
 ## Extras
 
-Run `npm run status` to see what is on and what is missing. Before you turn something on, say what it does, what it costs and which account it needs. Keys never go in chat: tell the person to put them in `.env` on their computer and in Netlify's environment variables, then run `npm run status` again. It says whether a key is there without showing it.
+`npm run status` shows what is on and what is missing. To turn something on or off, use the `turn-on-features` skill.
 
 If there is no provider for what they want yet, say so.

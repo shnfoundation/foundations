@@ -7,6 +7,7 @@ export interface AuthHarness {
   adapter: AuthAdapter
   signedOut: () => APIContext
   /** Leave these out only for the `none` version, which has nobody to sign in. */
+  /** Its context must also know `user_1`, and no `user_gone`, for `findPeople`. */
   signedIn?: (userId: string) => APIContext
   /** A visit made while the provider cannot be reached. */
   unreachable?: () => APIContext
@@ -48,6 +49,14 @@ export function authContract(name: string, make: () => AuthHarness): void {
       const h = make()
       if (!h.unreachable) throw new Error('the harness needs unreachable')
       await expect(h.adapter.getSession(h.unreachable())).rejects.toBeInstanceOf(Unavailable)
+    })
+
+    it('finds people by their ID, and leaves out those who are gone', async () => {
+      const h = make()
+      if (!h.signedIn || !h.unreachable) throw new Error('the harness needs signedIn and unreachable')
+      const people = await h.adapter.findPeople(h.signedIn('user_1'), ['user_1', 'user_gone'])
+      expect([...people.keys()]).toEqual(['user_1'])
+      await expect(h.adapter.findPeople(h.unreachable(), ['user_1'])).rejects.toBeInstanceOf(Unavailable)
     })
 
     it('sends people back only to this site after they sign in', () => {

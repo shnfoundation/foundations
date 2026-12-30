@@ -23,6 +23,7 @@ const FOUNDATIONS_WORKFLOWS = [
   'build-notes.yml',
   'shared-ci.yml',
   'shared-content-check.yml',
+  'shared-migrations.yml',
   'shared-release.yml',
   'shared-upgrade.yml',
 ]

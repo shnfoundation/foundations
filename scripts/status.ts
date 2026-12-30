@@ -1,5 +1,5 @@
 // What is on, and what is missing: npm run status
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
 import config from '../site.config.ts'
@@ -11,10 +11,13 @@ import { describeStatus } from './lib/status.ts'
 const root = new URL('../', import.meta.url)
 try {
   const site = checkSite(config)
+  const added = extension.features ?? []
+  chooseFeatures(site, await builtInFeatures(), added)
   const { lines, ready } = await describeStatus(
     site,
-    chooseFeatures(site, await builtInFeatures(), extension.features ?? []).features,
+    added,
     loadEnv('production', fileURLToPath(root), ''),
+    existsSync(new URL('.github/workflows/migrations.yml', root)),
   )
   const { version } = JSON.parse(readFileSync(new URL('foundations.json', root), 'utf8')) as {
     version: string

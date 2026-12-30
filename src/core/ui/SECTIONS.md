@@ -34,9 +34,10 @@ A group of short items, such as programs or services. Put one Card inside for ea
 
 ## Contact
 
-How to reach you: phone, email and address, from the contact details in site.config.ts.
+How to reach you: phone, email and address, from site.config.ts. With email on, also a contact form.
 
 - `title` (optional, string): The heading.
+- `form` (optional, boolean): `false` leaves out the contact form.
 
 ## Figure
 

@@ -9,7 +9,9 @@ export default defineConfig({
           name: 'unit',
           // A provider keeps its test in its own folder, so adding one touches nothing else.
           include: ['tests/**/*.test.ts', 'src/adapters/**/*.test.ts', '.github/*.test.ts'],
-          exclude: ['tests/**/*.builds.test.ts'],
+          exclude: ['tests/**/*.builds.test.ts', '**/*.database.test.ts'],
+          // It reads import.meta.env, which only exists in code that Vite has handled.
+          server: { deps: { inline: ['@clerk/astro'] } },
         },
       },
       {
@@ -20,6 +22,16 @@ export default defineConfig({
           testTimeout: 180_000,
           hookTimeout: 180_000,
           maxWorkers: 2,
+        },
+      },
+      {
+        // Tests against a real Supabase, which they start themselves. They need Docker.
+        test: {
+          name: 'database',
+          include: ['{tests,src/adapters}/**/*.database.test.ts'],
+          testTimeout: 120_000,
+          hookTimeout: 400_000,
+          fileParallelism: false,
         },
       },
     ],

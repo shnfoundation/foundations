@@ -22,7 +22,7 @@ It makes a new branch, so the one you were on is as it was. At the end it says o
 - **The checks failed.** The message shows why. Go back to `main` and nothing has changed.
 - **It needs a person.** You had changed a file that belongs to Foundations, and the new version changes the same lines. Both versions are in the file, between `<<<<<<<` and `>>>>>>>`. Keep the right one, remove those marks, then run `npm install` and `npm run check`, and save.
 
-If it lists new database changes, apply them to your database before you release.
+If it lists new database changes, there is nothing to do by hand once GitHub can reach your database: the release applies them, or the merge does if you have no test site. See [Database changes](turn-on-features.md#database-changes).
 
 ## What belongs to whom
 

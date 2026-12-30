@@ -1,16 +1,17 @@
 ---
-status: approved
+status: in-progress
 type: feature
 priority: Medium
 difficulty: High
 due: none
 part: 2 of 2
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
+branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 7650e4019c0e
+published: e5dccdbcb932
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -101,44 +102,58 @@ Risk:
 ### Lane: setup (owns: package.json, package-lock.json, .env.example, site.config.ts, src/core/config/**, .github/workflows/ci.yml)
 
 1. Add the packages this part needs, the provider names `clerk`, `supabase`, `axiom` and `resend`, and a second CI build with every switch on and stub keys. Why: moves "a switch that is on without its keys fails the build"; the other lanes must not edit these shared files. Verify: CI builds the site both ways, and `auth: 'clerk'` with no keys stops the build and names both missing keys.
+   Blocked: both builds pass here, and a missing key stops the build and names every one. The workflow has not run on GitHub, because nothing is pushed yet.
 
 ### Lane: identity (owns: src/adapters/auth/clerk/**, src/adapters/database/supabase/**, src/features/account/**, src/features/admin/**, supabase/**, tests/identity/**; after: setup)
 
 2. Build the Clerk adapter: session lookup, sign-in and sign-up pages and the account menu. Give protected pages one guard to call. Why: moves "signed-out visitors never see a protected page". Verify: the shared sign-in suite passes, encoded and doubled-slash addresses for `/account` are refused, a public page still builds as static, and the pull request records how much script Clerk adds to it.
-3. Write the Supabase migration for `profiles` (Clerk user ID, role, created date) with its access rules and a `set_role` function only a super admin can use, and generate `supabase/setup.sql` for people who paste it. Name core migrations `<date>_foundations_<name>.sql` so a site's own never clash. Why: moves "a member cannot raise their own role". Verify: `supabase test db` proves that a member reads only their own row, cannot insert or change a role, an admin can list profiles, only a super admin can set roles, and the last super admin cannot be removed.
-4. Build the Supabase adapter on that schema, passing Clerk's token through the client's `accessToken` option and creating the profile on first sign-in. Why: moves "gains sign-in and roles by changing `site.config.ts` and adding keys". Verify: the shared database suite passes against a local Supabase, two first requests at once make one profile, and no service-role key appears in the code or `.env.example`.
-5. Build the account page and the admin page as React components based on Auk's React examples, where a super admin sees people and changes roles, using the three roles `member`, `admin` and `super_admin`. The account page shows a person their own ID with the one line to paste in Supabase that makes them the first super admin. People deleted in Clerk are marked, and a super admin can remove their leftover row. Why: moves "a member cannot open the admin page". Verify: Playwright, with a test session per role, gets the right page or a 403 for each, a fresh site gets its first super admin by the documented line alone, and an unreachable database refuses instead of letting anyone in.
+   Blocked: the shared suite passes, odd spellings of `/account` are refused, and public pages stay static. How much script Clerk adds is not measured: its own script comes from a real Clerk project, which waits for Shawn. The site's own scripts with every switch on are 13,317 bytes compressed.
+3. [x] Write the Supabase migration for `profiles` (Clerk user ID, role, created date) with its access rules and a `set_role` function only a super admin can use, and generate `supabase/setup.sql` for people who paste it. Name core migrations `<date>_foundations_<name>.sql` so a site's own never clash. Why: moves "a member cannot raise their own role". Verify: `supabase test db` proves that a member reads only their own row, cannot insert or change a role, an admin can list profiles, only a super admin can set roles, and the last super admin cannot be removed.
+4. [x] Build the Supabase adapter on that schema, passing Clerk's token through the client's `accessToken` option and creating the profile on first sign-in. Why: moves "gains sign-in and roles by changing `site.config.ts` and adding keys". Verify: the shared database suite passes against a local Supabase, two first requests at once make one profile, and no service-role key appears in the code or `.env.example`.
+5. [x] Build the account page and the admin page as React components based on Auk's React examples, where a super admin sees people and changes roles, using the three roles `member`, `admin` and `super_admin`. The account page shows a person their own ID with the one line to paste in Supabase that makes them the first super admin. People deleted in Clerk are marked, and a super admin can remove their leftover row. Why: moves "a member cannot open the admin page". Verify: Playwright, with a test session per role, gets the right page or a 403 for each, a fresh site gets its first super admin by the documented line alone, and an unreachable database refuses instead of letting anyone in.
 
 ### Lane: extras (owns: src/adapters/logging/axiom/**, src/adapters/email/resend/**, src/features/contact/**, src/features/pwa/**, tests/extras/**; after: setup)
 
-6. Build the logging adapter on Axiom. Keep the error text, status, duration and request ID; remove tokens, passwords, keys and email addresses; send before the function ends; and fall back to the console. Why: moves "a production error can be traced by its request ID". Verify: the shared logging suite passes in production mode, a forced error arrives with its message and request ID and no secret, and a failing Axiom never breaks a page.
-7. Build the email adapter on Resend and the contact form, which is plain HTML and works without JavaScript, with a hidden trap field, size limits and a basic per-visitor limit. With email off, the contact page keeps showing the address and phone from `site.config.ts`, as in part 1. Why: moves "a visitor can reach the organization on every site". Verify: a real form post sends one message to a stub, header injection and oversized posts are refused, and the static version has no form and no server.
-8. Build the phone install option as the `pwa` switch: an app manifest and icons made from the site's name and colours, a service worker, an offline page and an install prompt. Never store signed-in pages or form replies on the device, and when the switch is turned off, ship a small worker that removes the old one. Why: moves "can be installed on a phone and opens without a connection". Verify: Playwright loads a visited page and then the offline page with the network off, `/account` is never in the cache, a new release replaces old pages on the next visit, and with the switch off no manifest or worker is in `dist/` except on a site that had it on.
+6. [x] Build the logging adapter on Axiom. Keep the error text, status, duration and request ID; remove tokens, passwords, keys and email addresses; send before the function ends; and fall back to the console. Why: moves "a production error can be traced by its request ID". Verify: the shared logging suite passes in production mode, a forced error arrives with its message and request ID and no secret, and a failing Axiom never breaks a page.
+7. [x] Build the email adapter on Resend and the contact form, which is plain HTML and works without JavaScript, with a hidden trap field, size limits and a basic per-visitor limit. With email off, the contact page keeps showing the address and phone from `site.config.ts`, as in part 1. Why: moves "a visitor can reach the organization on every site". Verify: a real form post sends one message to a stub, header injection and oversized posts are refused, and the static version has no form and no server.
+8. [x] Build the phone install option as the `pwa` switch: an app manifest and icons made from the site's name and colours, a service worker, an offline page and an install prompt. Never store signed-in pages or form replies on the device, and when the switch is turned off, ship a small worker that removes the old one. Why: moves "can be installed on a phone and opens without a connection". Verify: Playwright loads a visited page and then the offline page with the network off, `/account` is never in the cache, a new release replaces old pages on the next visit, and with the switch off no manifest or worker is in `dist/` except on a site that had it on.
 
 ### Lane: database-releases (owns: .github/workflows/migrations.yml, .github/workflows/release.yml, scripts/migrations/**, tests/migrations/**; after: identity)
 
 9. Check every database change on its pull request, then apply it to staging when it merges. The check builds an empty database from all the changes in order, and refuses an edit to a change that already shipped or one that deletes or renames something the live site uses. Why: moves "a database change is proven on staging before production". Verify: a broken change, an edited old change and a dropped column each fail with a plain message; a good one is on staging after the merge, and running the job again does nothing.
+   Blocked: every case passes here on throwaway Supabase databases: a broken change, an edited one and a dropped column each fail with a plain message, and a good one applies once. Reaching the real staging project on a merge needs the database secrets, which wait for Shawn.
 10. Add the database to the Release action. When a release holds database changes, it confirms they are on staging, shows a dry run, applies them to production, checks the record of applied changes, and only then publishes the site. When it holds none, it skips all of this. Why: moves "a database change is proven on staging before production"; the database goes first so the new site never meets an old one. Verify: a release with a change applies it before the site updates, a failed change stops the release with the old site still working, a release with no change needs no database password, and a missing password stops with its name.
+   Blocked: the real Release script passes all four cases here, against two throwaway databases and a stand-in repository. A real release needs the production branch and the database secrets, which wait for Shawn.
 
 ### Lane: lead (after: setup, identity, extras, database-releases)
 
 11. Add the `turn-on-features` agent skill and its plain guide, teach `scripts/status.ts` about every provider, and update the README, `docs/architecture.md` and the changelog. Why: moves "gives working sign-in and roles with no other code change". Verify: a fresh agent session given only "turn on sign-in" gets a static site to working sign-in and roles, asks for no key in chat, and `status.ts` prints none.
+   Blocked: the skill, guide, status command and docs are written, and `npm run status` lists every key without showing one. The fresh agent session needs Clerk and Supabase keys, which wait for Shawn.
 12. Make two trial sites from the template, one with everything off and one with everything on, and take both through an upgrade to a second test release. Add this part's build notes to `docs/case-study/log.md`. Why: moves the objective's three parts together. Verify: both are live on preview addresses, and the walk in Verification passes on them.
+   Blocked: not started. Two live trial sites need the accounts and keys, and each needs its own repository and Netlify site.
 
 ## Acceptance Criteria
 
-- [ ] That build contains no code from a provider that is off (search `dist/` for Clerk, Supabase and Axiom).
+- [x] That build contains no code from a provider that is off (search `dist/` for Clerk, Supabase and Axiom).
 - [ ] Turning on `auth` and `database` and adding keys gives working sign-in and roles with no other code change.
-- [ ] A switch that is on without its keys fails the build with a plain message that names what is missing.
-- [ ] Signed-out visitors never see a protected page, a member cannot open the admin page, and a member cannot raise their own role even by calling the database directly.
+  Blocked: works here with a real local Supabase and a stand-in for Clerk. It has not been tried with real keys, which wait for Shawn.
+- [x] A switch that is on without its keys fails the build with a plain message that names what is missing.
+- [x] Signed-out visitors never see a protected page, a member cannot open the admin page, and a member cannot raise their own role even by calling the database directly.
 - [ ] With `pwa` on, a site can be installed on a phone and opens without a connection, and no signed-in page is ever stored on the device.
+  Blocked: proven in Chrome on this computer: it reports no reason not to install, opens offline and never stores a signed-in page. Real phones wait for Shawn.
 - [ ] A production error can be traced in the logs by its request ID, with its message and without any secret.
+  Blocked: proven with the real server build and a stand-in for Axiom. Finding one in Axiom itself needs a key, which waits for Shawn.
 - [ ] A visitor can reach the organization on every site: by form when email is on, by listed details when it is off.
+  Blocked: proven with the real server build and a stand-in for Resend. A message arriving in an inbox needs a key, which waits for Shawn.
 - [ ] A database change is proven on staging before production, is applied before the site that needs it, and a failed one leaves the live site working.
+  Blocked: proven here on throwaway databases, including a failed change that leaves the old site up. The real staging and production projects wait for Shawn.
 - [ ] Staging and production share no keys and no data.
-- [ ] React loads only on pages that use an interactive React component, and never on a starter page.
+  Blocked: the release refuses one project for both, and a test site refuses a live Clerk key. The two projects do not exist yet.
+- [x] React loads only on pages that use an interactive React component, and never on a starter page.
 - [ ] Every merged pull request has build notes, and `docs/case-study/log.md` includes them.
+  Blocked: no pull request is open yet. A draft of the build notes is ready.
 - [ ] `npm run check` exits 0, and CI passes with every switch off and with every switch on.
+  Blocked: every part of it passes here with every switch off and on. The command itself stops on formatting in an untracked `.agents/` folder that is not part of this work, and CI has not run because nothing is pushed.
 
 ## Verification
 

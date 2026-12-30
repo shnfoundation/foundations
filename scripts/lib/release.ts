@@ -75,6 +75,16 @@ export function plan(cwd: string, asked?: string): Release | undefined {
   }
 }
 
+/** Whether this release changes the database, or is the first one that uses it. */
+export function needsDatabase(cwd: string, { migrations }: Release): boolean {
+  if (migrations.length) return true
+  // Production starts as a copy of main, so before a first release nobody has made its database ready.
+  if (!git(cwd, 'log', '--first-parent', '--format=%B', 'origin/production').includes(`\n${RELEASE}: `))
+    return true
+  const live = attempt('git', ['show', 'origin/production:site.config.ts'], cwd).out
+  return !/^\s*database:\s*['"]/m.test(live)
+}
+
 /**
  * Saves a version on production whose files are exactly those of `files`, and publishes it.
  * It is a merge, so both branches stay in step, but nothing is mixed: what was tested is what goes live.

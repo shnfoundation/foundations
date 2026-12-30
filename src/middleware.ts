@@ -6,6 +6,19 @@ import { sequence } from 'astro:middleware'
 import { pageRoles } from 'virtual:foundations'
 import { roles } from './adapters/auth/contract.ts'
 
+const withHeader = (response: Response, name: string, value: string): Response => {
+  try {
+    response.headers.set(name, value)
+    return response
+  } catch {
+    // The headers of some responses, such as `Response.redirect()`, cannot be changed. A copy's can.
+    // Only then: Astro keeps cookies on the original, and a copy would lose them.
+    const copy = new Response(response.body, response)
+    copy.headers.set(name, value)
+    return copy
+  }
+}
+
 /** Gives every visit an ID, records how it went, and sends the ID back so a person can quote it. */
 const record: MiddlewareHandler = async (context, next) => {
   const requestId = crypto.randomUUID()
@@ -19,25 +32,23 @@ const record: MiddlewareHandler = async (context, next) => {
   context.locals.requestId = requestId
   try {
     const response = await next()
+    // A page is made while it is read, so an error in one of its parts only shows then.
+    if (response.headers.get('content-type')?.startsWith('text/html')) await response.clone().arrayBuffer()
     logging.log({
       level: response.status >= 500 ? 'error' : 'info',
       message: 'request',
       status: response.status,
       ...entry(),
     })
-    try {
-      response.headers.set('x-request-id', requestId)
-      return response
-    } catch {
-      // The headers of some responses, such as `Response.redirect()`, cannot be changed. A copy's can.
-      // Only then: Astro keeps cookies on the original, and a copy would lose them.
-      const copy = new Response(response.body, response)
-      copy.headers.set('x-request-id', requestId)
-      return copy
-    }
+    return withHeader(response, 'x-request-id', requestId)
   } catch (error) {
     logging.log({ level: 'error', message: 'request failed', error, status: 500, ...entry() })
-    throw error
+    // While you are working on the site, Astro shows where it went wrong.
+    if (import.meta.env.DEV) throw error
+    return new Response(`Something went wrong. If you tell us about it, please mention ${requestId}`, {
+      status: 500,
+      headers: { 'x-request-id': requestId, 'cache-control': 'no-store' },
+    })
   } finally {
     await logging.flush()
   }
@@ -85,7 +96,8 @@ const protect: MiddlewareHandler = async (context, next) => {
     })
     return new Response('This page is not available right now.', { status: 503 })
   }
-  return next()
+  // Never kept on the device, not even by the browser's own memory of pages.
+  return withHeader(await next(), 'cache-control', 'private, no-store')
 }
 
 const onServer = sequence(record, ...(auth.middleware ? [auth.middleware] : []), identify, protect)

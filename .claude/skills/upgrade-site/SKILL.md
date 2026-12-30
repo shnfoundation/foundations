@@ -22,7 +22,7 @@ The steps are in `docs/guides/upgrade.md`. The command does the work. You explai
    - **The checks failed:** read the end of the output and find the cause. If their own page or code uses something that changed, fix that, in their files. If the fault is in Foundations, go back to `main` and offer to report it at github.com/shnfoundation/foundations/issues. Leave out anything private.
    - **A clash:** for each file listed, look at what they had changed and why. Keep what they need and take the rest of the new version. If you cannot tell why they changed it, ask. Then run `npm install` and `npm run check`, and save. Suggest moving their change to `src/site/`, so it does not clash again.
 
-5. **New database changes listed?** Say that a person has to apply them before the release.
+5. **New database changes listed?** Say that the release applies them. If `.github/workflows/migrations.yml` is missing and the site has a database, use step 7 of the `turn-on-features` skill.
 
 6. **Confirm that their files are the same:**
 
