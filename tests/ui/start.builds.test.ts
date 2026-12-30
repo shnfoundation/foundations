@@ -32,7 +32,7 @@ it('changes the home page, and adds a page, from content files alone', async () 
 it('takes a new name, menu, colour and font from site.config.ts and brand.css alone', async () => {
   site = new SiteCopy()
   site.edit('site.config.ts', "label: 'Home'", "label: 'START-HERE'")
-  site.edit('src/site/brand.css', '#0b6070', '#7a1f3d')
+  site.edit('src/site/brand.css', '#1d568a', '#7a1f3d')
   site.edit('src/site/brand.css', "--font-display: 'Inter'", "--font-display: 'Georgia'")
   ok(await site.astro('build'))
   const home = site.read('dist/index.html')

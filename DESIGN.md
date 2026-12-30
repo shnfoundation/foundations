@@ -14,8 +14,8 @@ Each colour has a light and a dark value. Contrast is measured by `npm run test:
 | `--ink-soft`   | `#5a6472` | `#99a2ad` | Quieter text: labels, dates, captions            | 5.85:1          | 7.37:1         |
 | `--paper`      | `#fcfcfd` | `#0d1014` | The page                                         |                 |                |
 | `--paper-sunk` | `#f1f3f5` | `#151a20` | Cards, bands and code                            |                 |                |
-| `--island`     | `#0b6070` | `#6bb9c9` | The brand colour: links, buttons and focus rings | 7.01:1          | 8.54:1         |
-| `--island-bg`  | `#e6f2f6` | `#102a33` | Behind a control the pointer is on               |                 |                |
+| `--island`     | `#1d568a` | `#5991c9` | The brand colour: links, buttons and focus rings | 7.44:1          | 5.73:1         |
+| `--island-bg`  | `#e9f1f9` | `#182837` | Behind a control the pointer is on               |                 |                |
 | `--rule`       | `#dde1e6` | `#262c33` | Thin lines, never text                           |                 |                |
 
 The lowest pair is quieter text on a card in the light theme, at 5.39:1.
