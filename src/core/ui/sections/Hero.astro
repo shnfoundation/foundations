@@ -66,7 +66,7 @@ const {
         image={image}
         alt={imageAlt as string}
         still={imageStill}
-        sizes="(min-width: 60rem) 26rem, 92vw"
+        sizes="(min-width: 60rem) 37.5rem, 92vw"
         first
       />
     </figure>
@@ -135,7 +135,8 @@ const {
 
   @media (min-width: 60rem) {
     .pictured {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+      /* The picture takes the room a wider screen has to spare, past what the headline needs. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, clamp(26.25rem, 100vw - 46rem, 37.5rem));
     }
   }
 
