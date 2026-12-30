@@ -5,27 +5,22 @@ import { defineSite } from './src/core/config/site.ts'
  * Change the values, save, and the whole site follows.
  */
 export default defineSite({
-  name: 'Riverside Neighbors',
-  url: 'https://example.org',
-  description: 'A food pantry, a garden and a Saturday market for everyone in town.',
+  name: 'Foundations',
+  url: 'https://foundations.shninc.dev',
+  description:
+    'A free website for nonprofits and small businesses that you can run by talking to an AI agent.',
   language: 'en',
 
   menu: [
     { label: 'Home', href: '/' },
+    { label: 'Features', href: '/features/' },
+    { label: 'Get started', href: '/install/' },
     { label: 'About', href: '/about/' },
     { label: 'Blog', href: '/blog/' },
     { label: 'Contact', href: '/contact/' },
   ],
 
-  contact: {
-    email: 'hello@example.org',
-    phone: '(555) 010-0100',
-    address: ['123 Main Street', 'Your Town, ST 00000'],
-    hours: [
-      { days: 'Monday to Friday', hours: '9 am to 5 pm' },
-      { days: 'Saturday and Sunday', hours: 'Closed' },
-    ],
-  },
+  contact: {},
 
   // Extras. Each is off, and costs nothing until you turn it on.
   auth: false,

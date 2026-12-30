@@ -26,9 +26,9 @@ The person may never have used GitHub or a terminal. You do the technical work; 
    - a main colour, or their logo
    - start from the sample pages, or blank
 
-3. **Fill in `site.config.ts`** with their answers. Remove any contact detail they did not give, so no sample address stays public. Without a web address, keep `https://example.org` and tell them it must change before launch.
+3. **Clean up, before you change anything.** Run `node scripts/setup-site.ts`. It swaps the pages about Foundations for the sample ones, removes the files that belong only to Foundations (its case study, plans, build notes and the build-story skill) and writes a short README. It is safe to run twice.
 
-4. **Clean up.** Run `node scripts/setup-site.ts`. It removes the files that belong only to Foundations: its case study, plans, build notes and the build-story skill. It also writes a short README. It is safe to run twice.
+4. **Fill in `site.config.ts`** with their answers. Remove any contact detail they did not give, so no sample address stays public. Without a web address, keep `https://example.org` and tell them it must change before launch.
 
 5. **Start.** For blank, save a version first, then run `node scripts/start-blank.ts`. For the sample, the words are about a made-up group, Riverside Neighbors. Replace every one of them. Take out the sample posts and pictures, and write a first post only if they gave you news. Never leave a made-up fact, such as a founding year, on their site.
 
