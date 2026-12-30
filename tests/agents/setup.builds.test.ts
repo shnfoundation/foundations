@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import { SiteCopy, project } from '../foundation/site-copy.ts'
+import { type Result, SiteCopy, project } from '../foundation/site-copy.ts'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -8,6 +8,23 @@ afterEach(() => {
   site.remove()
 })
 const setup = () => site.run(process.execPath, ['scripts/setup-site.ts'])
+const git = async (...args: string[]) => {
+  ok(await site.run('git', ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', ...args]))
+}
+const commit = async () => {
+  await git('add', '-A')
+  await git('commit', '--quiet', '-m', 'saved')
+}
+/** As a new copy arrives. Its `main` stands in for Foundations, and the owner works beside it. */
+const save = async () => {
+  site.edit('foundations.json', 'https://github.com/shnfoundation/foundations.git', '.')
+  await git('init', '--quiet', '-b', 'main')
+  await commit()
+  await git('checkout', '--quiet', '-b', 'mine')
+}
+const ok = (r: Result) => {
+  expect(r.code, r.output).toBe(0)
+}
 
 it('turns a copy into a site of its own, and leaves it passing its checks', async () => {
   site = new SiteCopy({ keep: true })
@@ -22,6 +39,8 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
     'AGENTS.md',
     '# A\n\n## Before\n\nkept\n\n## After a pull request merges\n\nbuild-story\n\n## Last\n\nalso kept\n',
   )
+
+  await save()
 
   const first = await setup()
   expect(first.code, first.output).toBe(0)
@@ -45,6 +64,18 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
     expect(site.read(`.github/workflows/${name}.yml`)).toContain('uses: shnfoundation/foundations/')
   expect(site.read('AGENTS.md')).toBe('# A\n\n## Before\n\nkept\n\n## Last\n\nalso kept\n')
   expect(site.read('README.md')).toContain('# Our website')
+  // The sample organization, not the pages about Foundations.
+  expect(site.read('site.config.ts')).toContain("name: 'Riverside Neighbors'")
+  expect(site.read('src/content/pages/home.mdx')).toContain('food pantry')
+  expect(site.has('src/content/posts/meet-foundations.md')).toBe(false)
+  expect(site.has('src/content/images/market-day.webp')).toBe(true)
+  expect(site.has('src/site/sample')).toBe(false)
+  for (const file of ['pages/features.mdx', 'pages/install.mdx', 'posts/what-is-coming.md'])
+    expect(site.has(`src/content/${file}`), file).toBe(false)
+  const sampled = await site.astro('build')
+  expect(sampled.code, sampled.output).toBe(0)
+  expect(site.builtWith('shninc.dev')).toEqual([])
+  expect(site.builtWith('Foundations is a fast')).toEqual([])
 
   // A second run must not undo what the owner wrote since.
   site.write('README.md', 'mine\n')
@@ -61,6 +92,53 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
     'unit',
   ])
   expect(tests.code, tests.output).toBe(0)
+})
+
+it('changes nothing while Foundations cannot be asked what it shipped', async () => {
+  site = new SiteCopy({ keep: true })
+  site.write('.github/build-notes.mjs', 'x\n')
+  await save()
+  site.edit('foundations.json', '"."', '"./nowhere"')
+  const refused = await setup()
+  expect(refused.code).toBe(1)
+  expect(refused.output).toMatch(/Nothing was changed/)
+  expect(site.read('site.config.ts')).toContain("name: 'Foundations'")
+  expect(site.has('src/content/posts/meet-foundations.md')).toBe(true)
+  expect(site.has('src/site/sample')).toBe(true)
+})
+
+it.each([
+  ['a contact email, saved', 'site.config.ts', 'contact: {}', "contact: { email: 'me@ours.invalid' }", true],
+  ['a new name, not saved', 'site.config.ts', "name: 'Foundations'", "name: 'Ours'", false],
+  ['a page of ours, saved', 'src/content/pages/about.mdx', 'Small organizations', 'Our group', true],
+  ['a post of ours, not saved', 'src/content/posts/meet-foundations.md', '## Why', '## Us', false],
+])('keeps every word after %s', async (_what, file, from, to, saved) => {
+  site = new SiteCopy({ keep: true })
+  site.write('.github/build-notes.mjs', 'x\n')
+  await save()
+  site.edit(file, from, to)
+  if (saved) await commit()
+  const mine = site.read(file)
+  const home = site.read('src/content/pages/home.mdx')
+  const done = await setup()
+  ok(done)
+  expect(done.output).toMatch(/Your words were kept/)
+  expect(site.read(file)).toBe(mine)
+  expect(site.read('src/content/pages/home.mdx')).toBe(home)
+  expect(site.has('src/content/posts/meet-foundations.md')).toBe(true)
+})
+
+it('keeps a post the owner added, and copes with a folder they emptied', async () => {
+  site = new SiteCopy({ keep: true })
+  site.write('.github/build-notes.mjs', 'x\n')
+  await save()
+  site.write('src/content/pages/mine.mdx', '---\ntitle: Mine\ndescription: Mine.\n---\n')
+  await git('rm', '-rq', 'src/content/posts')
+  await commit()
+  ok(await setup())
+  expect(site.has('src/content/pages/mine.mdx')).toBe(true)
+  expect(site.has('src/content/posts/garden-beds.md')).toBe(true)
+  expect(site.has('src/content/pages/features.mdx')).toBe(false)
 })
 
 it('refuses to run in Foundations itself', async () => {

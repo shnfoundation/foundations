@@ -35,6 +35,8 @@ beforeAll(async () => {
       '',
     ),
   )
+  // The page a new site gets. Foundations' own points to GitHub and has no form.
+  site.write('src/content/pages/contact.mdx', site.read('src/site/sample/pages/contact.mdx'))
   site.write(
     'src/pages/boom.astro',
     `---\nexport const prerender = false\nthrow new Error('BOOM for ann@example.org with token=abc123secret')\n---\n`,

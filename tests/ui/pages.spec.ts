@@ -155,3 +155,11 @@ test('the checks notice a heavy script, a picture without words and a coloured h
   expect((await accessibilityProblems(page)).join()).toContain('image-alt')
   expect((await accentProblems(page)).join()).toContain('Bad')
 })
+
+test('the opening picture stands free, with no label or card around it', async ({ page }) => {
+  await page.goto('/')
+  const figure = page.locator('.hero figure')
+  await expect(figure.locator('figcaption')).toHaveCount(0)
+  await expect(figure).toHaveCSS('border-top-width', '0px')
+  await expect(figure).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})

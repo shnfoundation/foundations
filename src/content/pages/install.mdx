@@ -1,0 +1,48 @@
+---
+title: Get started
+description: How to get your own copy of Foundations, put it online and make it yours.
+---
+
+You need a GitHub account and a Netlify account. Both are free to start.
+
+<Text title="1. Put a copy online">
+
+[Deploy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/shnfoundation/foundations). Netlify asks to connect to GitHub and to name your copy, then puts it online at an address that ends in `.netlify.app`.
+
+**Your new copy shows these pages about Foundations until you run setup.** Setup swaps in a sample organization for you to make your own.
+
+</Text>
+
+<Text title="2. Set it up" look="band">
+
+Open your copy in an agent such as Claude Code and say **"Help me set up my site"**. It asks for your organization's name, what you do, your web address, any contact details you want public, your main colour and which pages you want.
+
+</Text>
+
+<Text title="3. Turn on the test site">
+
+This step is worth it: you see every change before anyone else does. Your agent can walk you through it. The [set up guide](https://github.com/shnfoundation/foundations/blob/main/docs/guides/set-up.md) has the steps.
+
+</Text>
+
+<Text title="4. Use your own web address" look="band">
+
+Add your domain in Netlify, then change the address in your settings. The [set up guide](https://github.com/shnfoundation/foundations/blob/main/docs/guides/set-up.md) says what else to change if you have a test site.
+
+</Text>
+
+<Text title="By hand, without an agent">
+
+You need Node 22.23.4 or newer. Clone your copy, then in its folder:
+
+```bash
+node scripts/setup-site.ts
+npm install
+npm run dev
+```
+
+Then open `http://localhost:4321`. Your name, menu and contact details are in `site.config.ts`. With every extra off you need no keys. When you are happy, commit and push your changes: Netlify then puts them online.
+
+</Text>
+
+<CallToAction title="Want every step written out?" buttonLabel="Read the set up guide" buttonHref="https://github.com/shnfoundation/foundations/blob/main/docs/guides/set-up.md" />
