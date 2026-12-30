@@ -1,16 +1,19 @@
 ---
 status: approved
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 repo: shnfoundation/foundations
 priority: Medium
 difficulty: Small
 artifact: ce3d82d3-a58c-4fd4-8ed5-3128785fd2b1
+published: 39da67eeb556
 ---
 
 # Implementation brief: Foundations on foundations.shninc.dev
 
 **View:** [published page](https://claude.ai/artifact/SU7RxCQPJGwZova3GSCfy2)
+
+SHN Inc. is pronounced S-H-N Inc.
 
 **Goal:** Put the Foundations site at `https://foundations.shninc.dev` with the fewest steps, and leave the rest of `shninc.dev` free for later development work.
 
