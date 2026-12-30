@@ -11,8 +11,8 @@
     --ink-soft: light-dark(#5a6472, #99a2ad);
     --paper: light-dark(#fcfcfd, #0d1014);
     --paper-sunk: light-dark(#f1f3f5, #151a20);
-    --island: light-dark(#0b6070, #6bb9c9);
-    --island-bg: light-dark(#e6f2f6, #102a33);
+    --island: light-dark(#1d568a, #5991c9);
+    --island-bg: light-dark(#e9f1f9, #182837);
     --rule: light-dark(#dde1e6, #262c33);
 
     /* Messages: dark text on a pale ground in light, pale text on a dark ground in dark. */
