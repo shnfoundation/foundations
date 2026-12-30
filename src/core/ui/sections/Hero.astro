@@ -115,21 +115,13 @@ const {
     margin-block-start: 2rem;
   }
 
-  figure {
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--paper);
-  }
-
+  /* The picture sits on the page by itself, with no card around it. */
   figure :global(img) {
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 
   figcaption {
-    padding: 0.625rem 1rem;
-    border-block-end: 1px solid var(--rule);
-    background: var(--paper-sunk);
+    margin-block-end: 0.5rem;
     font-size: 0.6875rem;
   }
 
