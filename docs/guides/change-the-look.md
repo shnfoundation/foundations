@@ -37,10 +37,9 @@ Every line must say `ok`. That is 4.5:1, the lowest that people with weaker sigh
 
 This font is for headings. Everything else uses the font of the visitor's own device, so pages load fast.
 
-## Corners and capitals
+## Corners
 
 - `--radius` is the roundness of cards and buttons. `0` is square.
-- `--title-case: none` keeps headings as you type them.
 
 ## Icon
 
