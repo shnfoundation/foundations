@@ -11,7 +11,7 @@ branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 6b44e23cfc3d
+published: 3df75bf1c344
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -166,4 +166,3 @@ Risk:
 - A content security policy that works with Clerk on.
 - A form limit shared across servers; the one in step 7 works per server only.
 - Optional extras as switches: donations, newsletter sign-up, events.
-- A contact form message sent from Resend's shared test address arrived, but in spam. Before a site goes live with the form, it needs its own verified domain at Resend, then one more test of where the message lands.
