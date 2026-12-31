@@ -39,6 +39,10 @@ export async function getPage(id: string): Promise<Page | undefined> {
   return page?.data.draft ? undefined : page
 }
 
+/** The privacy policy and terms, for the pages that exist. The footer and sign-in link to them. */
+export const getLegalPages = async (): Promise<Page[]> =>
+  (await Promise.all(['privacy', 'terms'].map(getPage))).filter(page => page !== undefined)
+
 /** The site has a blog when it has a page named blog. */
 export const hasBlog = async (): Promise<boolean> => Boolean(await getPage('blog'))
 

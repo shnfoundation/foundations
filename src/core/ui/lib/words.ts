@@ -31,6 +31,7 @@ const english = {
   rights: 'All rights reserved.',
   signIn: 'Sign in',
   signUp: 'Create an account',
+  acceptOnSignUp: 'By creating an account you accept these:',
   account: 'Your account',
   accountIntro: 'What this site knows about you.',
   yourId: 'Your ID',

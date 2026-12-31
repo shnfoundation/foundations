@@ -73,6 +73,9 @@ describe('every switch on', () => {
       0,
     )
     console.log(`With every switch on, the home page's own scripts are ${size} bytes compressed`)
+    // What a person accepts by making an account, under Clerk's form, as well as in the footer.
+    for (const page of ['sign-in', 'sign-up'])
+      expect(site.read(`dist/${page}/index.html`).match(/href="\/terms\/"/g)).toHaveLength(2)
     const map = site.read('dist/sitemap-0.xml')
     expect(map).toContain('/about/')
     expect(map).not.toMatch(/account|admin|offline|contact\/sen/)
@@ -87,9 +90,11 @@ describe('every switch off', () => {
     const built = await build()
     expect(built.code, built.output).toBe(0)
     for (const word of [/clerk/i, /supabase/i, /axiom/i, /resend/i]) {
+      // A privacy policy names the services a site uses, in words.
       const left = site
         .built()
-        .filter(f => /\.(?:html|js|css|json)$/.test(f) && word.test(site.read(`dist/${f}`)))
+        .filter(f => f !== 'privacy/index.html' && /\.(?:html|js|css|json)$/.test(f))
+        .filter(f => word.test(site.read(`dist/${f}`)))
       expect(left, String(word)).toEqual([])
     }
     // Astro always writes React's file. No page may load it.

@@ -1,0 +1,19 @@
+---
+/** Under the sign-in forms: what a person accepts by making an account. Nothing when the site has neither page. */
+import { address, getLegalPages } from '../lib/content.ts'
+import { words } from '../lib/words.ts'
+
+const pages = await getLegalPages()
+---
+
+{pages.length > 0 && (
+  <p>
+    {words.acceptOnSignUp}
+    {pages.map((page, i) => (
+      <>
+        {i > 0 && ' \u00b7 '}
+        <a href={address(page)}>{page.data.title}</a>
+      </>
+    ))}
+  </p>
+)}

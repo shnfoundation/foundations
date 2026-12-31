@@ -22,6 +22,8 @@ Open your copy in an agent and say **"Help me set up my site"**. It asks for:
 
 By hand: run `node scripts/setup-site.ts` once, first. It swaps in the sample and removes the files that only Foundations needs. It asks GitHub what Foundations shipped, so it needs to be online, and it keeps anything you have changed. Commit that. Then put your details in `site.config.ts`, and see [Change the look](change-the-look.md). To begin with one empty page instead of the sample, commit again and run `node scripts/start-blank.ts`.
 
+**Privacy and terms.** Foundations' own privacy policy and terms are about Foundations, so setup removes them. Write yours as `src/content/pages/privacy.mdx` and `terms.mdx`, with a lawyer's help if you can. The footer and the sign-in forms link to them by themselves. You need them before you let people make accounts or send you messages.
+
 ## 3. Turn on the test site
 
 This step is worth it: you see every change before anyone else does. If you want one site where every change goes live at once, skip it.
