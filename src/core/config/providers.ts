@@ -17,14 +17,13 @@ type Load = () => Promise<{ default: Provider }>
 
 /**
  * Every provider a site can choose. To add one, make its folder in `src/adapters/<kind>/<name>/`
- * and add one line here:
- *   supabase: () => import('../../adapters/database/supabase/provider.ts'),
+ * and add one line here.
  */
 export const providers = {
-  auth: {},
-  database: {},
-  logging: {},
-  email: {},
+  auth: { clerk: () => import('../../adapters/auth/clerk/provider.ts') },
+  database: { supabase: () => import('../../adapters/database/supabase/provider.ts') },
+  logging: { axiom: () => import('../../adapters/logging/axiom/provider.ts') },
+  email: { resend: () => import('../../adapters/email/resend/provider.ts') },
 } satisfies Record<AdapterKind, Record<string, Load>>
 
 export const adapterKinds = Object.keys(providers) as AdapterKind[]

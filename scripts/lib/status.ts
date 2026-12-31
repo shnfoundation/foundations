@@ -17,6 +17,7 @@ export async function describeStatus(
   site: Site,
   features: Feature[],
   values: Record<string, string | undefined>,
+  hasDatabaseChecks = true,
 ): Promise<{ lines: string[]; ready: boolean }> {
   const lines: string[] = [`Site: ${site.name}, ${site.url}`, '']
   let ready = true
@@ -40,6 +41,11 @@ export async function describeStatus(
     lines.push(`  Added: ${feature.name}`)
     keys(feature.env)
   }
+  if (site.database && !hasDatabaseChecks)
+    lines.push(
+      '',
+      'GitHub does not check or apply database changes yet. See docs/guides/turn-on-features.md, "Database changes".',
+    )
   lines.push(
     '',
     ready ? 'Nothing is missing.' : 'Add the missing keys to your .env file, never to chat or GitHub.',

@@ -1,0 +1,17 @@
+# This only calls the shared version in Foundations, which is kept up to date for you.
+name: Database
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    uses: shnfoundation/foundations/.github/workflows/shared-migrations.yml@production
+    secrets:
+      STAGING_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

@@ -121,6 +121,10 @@ export function checkSite(config: unknown): Site {
         `admin is on, but ${off.join(' and ')} ${off.length > 1 ? 'are' : 'is'} off. Staff screens need both sign-in (auth) and a database, or anyone could open them.`,
       ])
   }
+  if (site.email && !site.contact.email)
+    throw new SettingsError([
+      'email is on, but contact.email is not set. It is the address that messages from the contact form go to.',
+    ])
   return site
 }
 

@@ -13,12 +13,19 @@ export interface Ran {
 }
 
 /** Runs a program without a shell, so a name or a message can never become a command. */
-export function attempt(command: string, args: string[], cwd: string, input?: string): Ran {
+export function attempt(
+  command: string,
+  args: string[],
+  cwd: string,
+  input?: string,
+  env?: Record<string, string>,
+): Ran {
   const r = spawnSync(command, args, {
     cwd,
     encoding: 'utf8',
     maxBuffer: 1 << 28,
     ...(input === undefined ? {} : { input }),
+    ...(env ? { env: { ...process.env, ...env } } : {}),
   })
   return {
     ok: r.status === 0,

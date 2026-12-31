@@ -7,6 +7,13 @@ on:
       what:
         required: true
         type: string
+    secrets:
+      STAGING_DB_PASSWORD:
+        required: false
+      PRODUCTION_DB_PASSWORD:
+        required: false
+      SUPABASE_ACCESS_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -37,6 +44,11 @@ jobs:
           # This job may write, so it takes nothing from a cache that other jobs can fill.
           package-manager-cache: false
       - run: npm ci
+      # A site without a database, and an undo, must not depend on this download.
+      - if: vars.PRODUCTION_PROJECT_ID != '' && inputs.what != 'Undo the last release'
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.117.0
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,3 +62,9 @@ jobs:
           # Only needed when site.config.ts does not have the real address, as in Foundations itself.
           SITE_URL: ${{ vars.SITE_URL }}
           GH_TOKEN: ${{ github.token }}
+          # Only used when a release changes the database.
+          STAGING_PROJECT_ID: ${{ vars.STAGING_PROJECT_ID }}
+          PRODUCTION_PROJECT_ID: ${{ vars.PRODUCTION_PROJECT_ID }}
+          STAGING_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+          PRODUCTION_DB_PASSWORD: ${{ secrets.PRODUCTION_DB_PASSWORD }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

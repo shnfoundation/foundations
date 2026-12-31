@@ -1,0 +1,22 @@
+---
+/** Clerk's own form. After it, people go back to where they were. */
+import { SignIn } from '@clerk/astro/components'
+import { site } from 'virtual:foundations'
+import Layout from '../../../core/ui/Layout.astro'
+import { words } from '../../../core/ui/lib/words.ts'
+
+const after = site.database ? '/account/' : '/'
+---
+
+<Layout title={words.signIn} band={false}>
+  <div class="content">
+    <h1>{words.signIn}</h1>
+    <SignIn
+      routing="hash"
+      signInUrl="/sign-in/"
+      signUpUrl="/sign-up/"
+      fallbackRedirectUrl={after}
+      appearance={{ variables: { colorPrimary: 'var(--island)' } }}
+    />
+  </div>
+</Layout>

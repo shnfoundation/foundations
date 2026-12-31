@@ -1,0 +1,39 @@
+---
+import email from '#email'
+import { site } from 'virtual:foundations'
+import Layout from '../../core/ui/Layout.astro'
+import { words } from '../../core/ui/lib/words.ts'
+import Contact from '../../core/ui/sections/Contact.astro'
+import Notice from '../../core/ui/sections/Notice.astro'
+import ContactForm from './ContactForm.astro'
+import { mayTry } from './limit.ts'
+import { type Received, receive } from './receive.ts'
+
+let result: Received | undefined
+if (Astro.request.method === 'POST') {
+  result = await receive(Astro.request, Astro.clientAddress, {
+    email,
+    to: site.contact.email ?? '',
+    subject: name => `${words.messageFrom} ${name}`,
+    mayTry,
+  })
+  if (result.ok) return Astro.redirect('/contact/sent/', 303)
+  Astro.response.status = result.status
+}
+const problem = result?.ok === false ? result : undefined
+const said = {
+  invalid: words.messageInvalid,
+  tooLong: words.messageTooLong,
+  tooMany: words.messageTooMany,
+  failed: words.messageFailed,
+}
+---
+
+<Layout title={words.contactForm} band={false}>
+  <div class="content">
+    <h1>{words.contactForm}</h1>
+    {problem && <Notice kind="error" text={said[problem.problem]} />}
+    <ContactForm title="" {...(problem ? { typed: problem.typed } : {})} />
+    <Contact form={false} />
+  </div>
+</Layout>

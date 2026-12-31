@@ -60,7 +60,7 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
     'src/content/pages/home.mdx',
   ])
     expect(site.has(kept), kept).toBe(true)
-  for (const name of ['ci', 'release', 'upgrade', 'content-check'])
+  for (const name of ['ci', 'release', 'upgrade', 'content-check', 'migrations'])
     expect(site.read(`.github/workflows/${name}.yml`)).toContain('uses: shnfoundation/foundations/')
   expect(site.read('AGENTS.md')).toBe('# A\n\n## Before\n\nkept\n\n## Last\n\nalso kept\n')
   expect(site.read('README.md')).toContain('# Our website')

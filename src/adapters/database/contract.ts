@@ -17,6 +17,8 @@ export class NotAllowed extends Error {
  */
 export interface DatabaseAdapter {
   readonly provider: string
+  /** What the owner runs in the database, once, to make this person the first super admin. */
+  firstSuperAdmin?: (userId: string) => string
   /** This person's own profile. Makes one, as a member, the first time. */
   getProfile: (session: Session) => Promise<Profile>
   /** Everyone, oldest first. For admins. */

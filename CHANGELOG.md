@@ -6,6 +6,17 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- The switches from part 1 now have something behind them. All are still off until you turn them on. (#10)
+- Sign-in with Clerk, and roles in Supabase: member, admin and super admin (#10)
+- An account page, and staff screens to see people and change roles (#10)
+- A contact form that works without scripts, with email through Resend (#10)
+- Error reports in Axiom, with a number that a visitor can quote. A page that fails now shows that number. (#10)
+- Install on a phone, with pages that open without a connection (#10)
+- Database changes are proven on their pull request, applied to the test database on merge, and to the real one before a release (#10)
+- A site made before this that gets a database needs two files: copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/` (#10)
+- The `turn-on-features` skill and its guide (#10)
+- The short messages when a page fails, needs sign-in or is refused are now in `src/content/words.json`, so a site can translate them (#10)
+- Fixed: a button in a form, such as `<Button type="submit">`, did nothing when pressed (#10)
 - Every pull request now adds a line here, and a check asks for it (#17)
 - Plans for the free version, a site's own workflow, safer updates and more hosts (#16)
 - Foundations' own pages are about Foundations. Setting up a new copy swaps in a sample organization. (#15)

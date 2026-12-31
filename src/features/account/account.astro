@@ -1,0 +1,28 @@
+---
+/** What the site knows about the person who is signed in. src/middleware.ts has already checked who they are. */
+import database from '#database'
+import { site } from 'virtual:foundations'
+import '../../core/ui/auk/box.css'
+import '../../core/ui/auk/button.css'
+import Layout from '../../core/ui/Layout.astro'
+import { roleNames, words } from '../../core/ui/lib/words.ts'
+import Account from './Account.tsx'
+
+const { session } = Astro.locals
+if (!session) return new Response(null, { status: 401 })
+const me = await database.getProfile(session)
+---
+
+<Layout title={words.account} description={words.accountIntro}>
+  <div class="content">
+    <Account
+      client:load
+      userId={me.userId}
+      role={roleNames[me.role]}
+      since={me.createdAt.toLocaleDateString(site.language, { dateStyle: 'long', timeZone: 'UTC' })}
+      setupLine={me.role === 'super_admin' ? undefined : database.firstSuperAdmin?.(me.userId)}
+      peopleLink={site.admin && me.role !== 'member' ? '/admin/' : undefined}
+      words={words}
+    />
+  </div>
+</Layout>

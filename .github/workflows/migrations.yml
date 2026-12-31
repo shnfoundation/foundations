@@ -1,0 +1,17 @@
+# Proves database changes before they are merged, then applies them to the test site's database.
+name: Database
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    uses: ./.github/workflows/shared-migrations.yml
+    secrets:
+      STAGING_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

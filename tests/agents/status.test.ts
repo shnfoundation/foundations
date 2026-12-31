@@ -58,3 +58,28 @@ it('is ready when everything is off', async () => {
   expect(ready).toBe(true)
   expect(lines.filter(l => l.endsWith(': off'))).toHaveLength(6)
 })
+
+it('knows every provider, and says when database changes are not looked after', async () => {
+  const everything: Site = {
+    ...site,
+    auth: 'clerk',
+    database: 'supabase',
+    logging: 'axiom',
+    email: 'resend',
+  }
+  const { lines, ready } = await describeStatus(everything, [], {}, false)
+  expect(ready).toBe(false)
+  for (const name of [
+    'PUBLIC_CLERK_PUBLISHABLE_KEY',
+    'CLERK_SECRET_KEY',
+    'SUPABASE_URL',
+    'SUPABASE_PUBLISHABLE_KEY',
+    'AXIOM_TOKEN',
+    'AXIOM_DATASET',
+    'RESEND_API_KEY',
+    'EMAIL_FROM',
+  ])
+    expect(lines).toContain(`    ${name}: MISSING`)
+  expect(lines.join()).toMatch(/does not check or apply database changes/)
+  expect((await describeStatus(everything, [], {})).lines.join()).not.toMatch(/does not check or apply/)
+})
