@@ -2,6 +2,10 @@
 
 Everything here is off until you want it. Tell your agent "turn on sign-in", or follow these steps.
 
+**A feature needs both its switch and its keys.** Keys alone turn nothing on, and a switch without keys stops the build.
+
+**Which switch?** A site with its own copy of the code changes `site.config.ts`. A site that shares the template's code, such as the template's own live site, is switched on with the `SITE_SWITCHES` variable, **never** by editing the template's `site.config.ts`. The template stays all off, because every new copy starts from it. See [Turn on for one site only](#turn-on-for-one-site-only).
+
 Every extra works the same way:
 
 1. Change its line in `site.config.ts`.
@@ -11,11 +15,33 @@ Every extra works the same way:
 
 The services below have their own prices. Look at them first.
 
+## Turn on for one site only
+
+To turn extras on for one deployed site and leave `site.config.ts` as it is, add the variable `SITE_SWITCHES` in Netlify, under **Environment variables**, with a value for **Production** only. For example:
+
+```
+auth=clerk,database=supabase,admin=true,logging=axiom,email=resend,contact.email=hello@example.org
+```
+
+- The names are `auth`, `database`, `logging`, `email`, `pwa`, `admin` and `contact.email`. What you do not name stays as `site.config.ts` has it.
+- Each extra still needs its keys. A wrong name, a wrong value or a missing key stops the build and says which.
+- `email` needs `contact.email`, here or in `site.config.ts`. It is shown on your contact page.
+- Publish a new deploy after you change it.
+- GitHub does not see this variable. With `database: false` in `site.config.ts`, a release does not apply database changes, so you do, in Supabase's SQL Editor, **before** you release. Choose **Show what would go live** first: it lists new ones.
+  - A new database: run `supabase/setup.sql` once.
+  - Later, for each new file in `supabase/migrations/`, such as `20270101120000_add_nickname.sql`: run the file, then run this line, with the number and the name from the file's name. Without it, a release that applies changes for you later would run the file again and fail.
+
+    ```sql
+    insert into supabase_migrations.schema_migrations (version, name) values ('20270101120000', 'add_nickname');
+    ```
+
 ## Test keys and real keys
 
 Your test site and your real site must not share keys or data. In Netlify, each variable can have one value for **Production** and another for **Branch deploys** and **Deploy Previews**. Put real keys only in Production. A test site that is given a live Clerk key refuses to build.
 
 ## Sign-in and roles
+
+Step by step, from no account to the real site: [Set up Clerk](clerk.md), then [Set up Supabase](supabase.md).
 
 People can sign in, and each has a role: member, admin or super admin. You need an account at [Clerk](https://clerk.com), which signs people in, and at [Supabase](https://supabase.com), which remembers their role.
 
@@ -39,6 +65,8 @@ For the real site, do this again with a second Supabase project and Clerk's prod
 
 ## A contact form
 
+Step by step: [Set up Resend](resend.md).
+
 Messages arrive at `contact.email` in `site.config.ts`. You need an account at [Resend](https://resend.com) and a domain you verified there.
 
 1. Set `email: 'resend'`.
@@ -47,6 +75,8 @@ Messages arrive at `contact.email` in `site.config.ts`. You need an account at [
 Without it, your contact page keeps showing your address and phone.
 
 ## Error reports
+
+Step by step: [Set up Axiom](axiom.md).
 
 When a page fails, the visitor sees a number they can tell you. Search for it in [Axiom](https://axiom.co) to see what went wrong. Passwords, keys and email addresses are taken out first.
 

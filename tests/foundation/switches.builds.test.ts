@@ -108,6 +108,23 @@ describe('a provider', () => {
   })
 })
 
+describe('SITE_SWITCHES', () => {
+  it('turns a switch on for this build alone, and still needs its keys', async () => {
+    const site = copy()
+    addProvider(site, `{ PIGEON_KEY: envField.string({ context: 'server', access: 'secret' }) }`)
+    const build = (env: Record<string, string>) =>
+      site.run(join(site.dir, 'node_modules/.bin/astro'), ['build'], env)
+    const SITE_SWITCHES = 'email=pigeon,contact.email=a@example.org'
+
+    const stopped = await build({ SITE_SWITCHES })
+    expect(stopped.code).not.toBe(0)
+    expect(stopped.output).toMatch(/PIGEON_KEY is missing/)
+
+    ok(await build({ SITE_SWITCHES, PIGEON_KEY: 'coo' }))
+    expect(site.builtWith('PIGEON-MARKER')).toEqual(['uses-email/index.html'])
+  })
+})
+
 describe('a mistake in site.config.ts', () => {
   it.each([
     [

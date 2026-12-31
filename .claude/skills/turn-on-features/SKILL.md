@@ -10,11 +10,17 @@ license: MIT
 
 **Never ask for a key, and never read or print `.env`.** If they paste a key in chat, tell them to replace it. `npm run status` says whether each key is there without showing it.
 
+## Switch and keys
+
+A feature needs both its switch and its keys. Keys alone turn nothing on.
+
+**First find out which switch to use.** A site with its own copy of the code changes `site.config.ts`. A site that shares the template's code (this repository is Foundations itself, `shnfoundation/foundations`) is switched on with the `SITE_SWITCHES` variable in its host's settings, **never** by editing `site.config.ts`: the template stays all off, because every new copy starts from it. If they ask to turn features on there, explain this before you do anything, then follow "Turn on for one site only" in the guide.
+
 ## Steps
 
 1. **See what is there.** `npm run status`.
 2. **Say what it means,** before you change anything: what visitors will see, which accounts it needs, and that those services have their own prices. Staff screens and roles need sign-in and a database together. Ask whether to go on.
-3. **Change the switch** in `site.config.ts`, and nothing else:
+3. **Change the switch** in `site.config.ts`, or in `SITE_SWITCHES` for a site that shares the template's code, and nothing else:
 
    | They want          | Setting                                                               |
    | ------------------ | --------------------------------------------------------------------- |
