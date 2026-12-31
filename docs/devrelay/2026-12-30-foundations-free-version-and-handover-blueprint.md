@@ -34,13 +34,21 @@ Three briefs go with this plan:
 
 What is waiting:
 
-- Sign-in, roles, the database and the `/admin/` page are in [pull request 10](https://github.com/shnfoundation/foundations/pull/10), which is not merged. It also changes `README.md`.
+- **Everything here waits for [pull request 10](https://github.com/shnfoundation/foundations/pull/10).** It adds sign-in, roles, the database and the `/admin/` page, and it changes `README.md`, the setup script and the release workflow.
+
+Build order, once it is merged:
+
+1. A site's own workflow
+2. Safe updates
+3. The other steps of this plan
+4. More hosts
+5. The README words, last
 
 Risks:
 
 - **A site still calls this repository after it moves.** The workflows in `scripts/site-files/workflows/` call the shared ones here, so a moved site would depend on us, and a change we release runs in it at once. Step 6 removes that.
 - **Sign-in accounts are not in the database backup.** Clerk holds them, so a restore can bring back roles that no longer match. Step 4 checks this.
-- **Three changes touch `README.md`:** step 1, pull request 10 and the update brief. Do step 1 last, so its words match what is built.
+- **Three changes touch `README.md`:** step 1, pull request 10 and the update brief. Do step 1 last.
 - **Moving accounts is not proven.** We have not shown that members keep their sign-ins when Netlify, Supabase and Clerk move. Step 5 finds out.
 
 ## Decisions
@@ -89,7 +97,7 @@ Need help installing, or want more? See our services.
 
 ### Before starting
 
-- [ ] Merge pull request 10. Why you: you decide when sign-in is ready. Blocks: steps 4, 5, 7 and 8. Confirm: say "pull request 10 is merged".
+- [ ] Merge pull request 10. Why you: you decide when sign-in is ready. Blocks: steps 1, 2, 3, 4, 5, 6, 7 and 8. Confirm: say "pull request 10 is merged".
 - [ ] Turn on GitHub Sponsors for the organization and create the Zeffy donation page. Why you: both need the organization's bank and tax details. Blocks: steps 1, 2, 3 and 7. Confirm: give both links.
 - [ ] Choose the page that "Need help installing, or want more?" leads to. Why you: it is your services page. Blocks: step 1. Confirm: give the link.
 - [ ] Set up test and real accounts at Netlify, Supabase (a paid plan, for backups) and Clerk for our own test site. Why you: they need your billing details. Blocks: steps 4, 5 and 8. Confirm: say "the test accounts are ready".

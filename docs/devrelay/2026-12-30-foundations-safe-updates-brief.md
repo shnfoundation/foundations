@@ -37,6 +37,10 @@ artifact: c8524d12-3cba-4e04-8d57-abbc57e8772e
 
 **Developer handoff:**
 
+Before starting:
+
+- [ ] Merge [pull request 10](https://github.com/shnfoundation/foundations/pull/10). Nothing here starts before it.
+
 Before merging:
 
 - [ ] Run one update as an owner and say whether the words are plain enough.
@@ -52,6 +56,6 @@ Before merging:
 
 **Verification:** Take a site on an older version with its own changes. Say "update my site", read the report, agree, look at the result and merge. Then add a change that clashes, ask again, and confirm that it stops and the site is unchanged. A second person repeats both.
 
-**Delivery:** One pull request with the skill, command, guides, README words and tests. It can be built before or after the workflow skill.
+**Delivery:** One pull request with the skill, command, guides, README words and tests. Build it after the workflow brief, because both change what `scripts/setup-site.ts` writes.
 
 **Approval:** Awaiting approval. "Approve and create an issue", "Approve only" or "Request changes"?
