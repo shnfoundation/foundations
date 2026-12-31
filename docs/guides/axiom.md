@@ -24,16 +24,16 @@ Do this twice: once for testing, once for the real site, such as `my-site-test` 
 
 ## 3. Turn it on and test
 
-1. Put the test values in the file named `.env` on your computer. Copy `.env.example` to start.
+1. Put the test values in the file named `.env` on your computer. If you have no `.env` yet, copy `.env.example`; if you have one, add to it.
 2. In Netlify, under **Project configuration**, **Environment variables**, add them for **Deploy Previews** and **Branch deploys**. Tick **Contains secret values** for the token.
 3. In `site.config.ts`, set `logging: 'axiom'`. See [Turn on extras](turn-on-features.md).
-4. Run `npm run status`, then `npm run dev`. Open a page that runs on the server: `/account/` with sign-in on, or `/contact/send` with the contact form on.
+4. `npm run` commands need the site [on your computer](set-up.md#working-on-your-own-computer), or your agent can run them. Run `npm run status`, then `npm run dev`. Open a page that runs on the server: `/account/` with sign-in on, or `/contact/send` with the contact form on.
 5. In Axiom, open **Query** (not the dataset's own page), pick the dataset and set the time range to the last hour. There is an entry with that page's path.
-6. Do the same on your test site.
+6. Put the switch live: ask your agent to merge the `site.config.ts` change into `main`. That updates the test site. Add its test keys in Netlify first, or the build stops. Then do the same on your test site.
 
 ## 4. The real site
 
-In Netlify, add the real dataset's values for **Production** only. Publish a new deploy, open one of those pages on the real site and look for it in the real dataset.
+In Netlify, add the real dataset's values for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **Today a release stops here:** see [GitHub's check](clerk.md#githubs-check). Open one of those pages on the real site and look for it in the real dataset.
 
 ## Common traps
 

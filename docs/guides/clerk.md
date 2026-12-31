@@ -22,18 +22,18 @@ In Clerk, open **API keys** and choose **Astro**.
 
 They go in two places:
 
-- **On your computer,** in the file named `.env`. Copy `.env.example` to start. Delete any older lines with the same names.
+- **On your computer,** in the file named `.env`. If you have no `.env` yet, copy `.env.example`; if you have one, add to it. Delete any older lines with the same names.
 - **In Netlify,** under **Project configuration**, **Environment variables**, for **Deploy Previews** and **Branch deploys**. Tick **Contains secret values** for the secret key only.
 
-Now do [the Supabase guide](supabase.md). It connects the two, and has you turn on the switch: `auth: 'clerk'` and `database: 'supabase'`. Add `admin: true` for a page where staff change roles.
+Now do steps 1 to 6 of [the Supabase guide](supabase.md), then come back. It connects the two, and has you turn on the switch: `auth: 'clerk'` and `database: 'supabase'`. Add `admin: true` for a page where staff change roles.
 
 ## 3. Check it
 
-Run `npm run status`, then `npm run dev`. Open `/sign-up/`, make an account and land on **Your account**. Then make yourself super admin, as step 6 of the Supabase guide says. Try the same on your test site.
+`npm run` commands need the site [on your computer](set-up.md#working-on-your-own-computer), or your agent can run them. Run `npm run status`, then `npm run dev`. Open `/sign-up/`, make an account and land on **Your account**. Then make yourself super admin, as step 6 of the Supabase guide says. Put the switch live: ask your agent to merge the `site.config.ts` change into `main`. That updates the test site. Add its test keys in Netlify first, or the build stops. Then try the same on your test site.
 
 ## 4. The real site
 
-1. In the app, click **Go to prod** and choose to copy the development settings.
+1. In the app, click **Go to prod** (or **Create production instance**) and choose to copy the development settings.
 2. Enter your site's domain.
    - If the site is at a subdomain, such as `app.example.org`, choose **secondary application**. Primary puts every DNS record on `example.org` itself.
    - If the site is at `example.org` itself, choose primary.
@@ -42,9 +42,9 @@ Run `npm run status`, then `npm run dev`. Open `/sign-up/`, make an account and 
 5. Add them where your domain's nameservers point. That is not always where you bought the domain. If it is Netlify: leave the project, open **Domains**, choose the domain, then **Add new record**.
    - For a site at `app.example.org`, Clerk may show a name without the `.app` part, such as `clerk`. Enter `clerk.app`.
    - Netlify cannot edit a record. Delete it and add it again.
-6. Back in Clerk, wait until every record says verified.
-7. Turn on the Supabase integration again, with **Production** selected, at [the Supabase setup page](https://dashboard.clerk.com/setup/supabase). Give the new domain to your **real** Supabase project.
-8. In Netlify, add the two live keys for **Production** only. Publish a new deploy.
+6. Back in Clerk, wait until every record says verified. If Clerk then shows **Deploy certificates** on its home page, click it.
+7. Make the real database: steps 1 to 3 of [the Supabase guide](supabase.md#7-the-real-site). Then turn on the Supabase integration again, with **Production** selected, at [the Supabase setup page](https://dashboard.clerk.com/setup/supabase). Give the new domain to your **real** Supabase project.
+8. In Netlify, add the two live keys for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **Today a release stops here:** see [GitHub's check](clerk.md#githubs-check).
 
 Google, GitHub and other sign-in buttons need your own credentials from those companies on the Production side. Email sign-in does not.
 

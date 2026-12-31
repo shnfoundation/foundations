@@ -1,6 +1,6 @@
 # Set up Supabase
 
-Supabase is the database. It remembers each person's role. You need it together with [Clerk](clerk.md), which signs people in. Set up Clerk's test side first: step 3 below needs it.
+Supabase is the database. It remembers each person's role. You need it together with [Clerk](clerk.md), which signs people in. Set up Clerk's test side first: step 4 below needs it.
 
 You make two projects: one for testing, one for the real site. Never share one between them. A project may add a monthly cost, so look at the prices first. The free plan has no automatic backups, and pauses a project that nobody has used for a while.
 
@@ -55,26 +55,27 @@ Running it a second time stops with an "already exists" error and changes nothin
 
 The test project's two values go in two places:
 
-- **On your computer,** in the file named `.env`. Copy `.env.example` to start. It is hidden: in Finder, press **Command + Shift + period**.
+- **On your computer,** in the file named `.env`. If you have no `.env` yet, copy `.env.example`; if you have one, add to it. It is hidden: in Finder, press **Command + Shift + period**.
 - **In Netlify,** under **Project configuration**, **Environment variables**, for **Deploy Previews** and **Branch deploys**.
 
 Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn on extras](turn-on-features.md).
 
 ## 6. Check it
 
-1. Run `npm run status`. It reads `.env` only, not Netlify.
+1. `npm run` commands need the site [on your computer](set-up.md#working-on-your-own-computer), or your agent can run them. Run `npm run status`. It reads `.env` only, not Netlify.
 2. Run `npm run dev`, open `/sign-up/` and make an account. You land on **Your account** with the role **Member**.
 3. On that page, open **Setting up this site?** and copy the line.
 4. In Supabase, check the project name at the top, open **SQL Editor**, paste the line and click **Run**. "Success. No rows returned" is normal.
 5. Reload the page. The role now says **Super admin**.
+6. Put the switch live: ask your agent to merge the `site.config.ts` change into `main`. That updates the test site. Add its test keys in Netlify first, or the build stops. Then sign up there and see the same.
 
 ## 7. The real site
 
 1. Make a second project, such as `my-site-real`, and do steps 3 and 4 on it. In step 4, use the domain from Clerk's **Production** side.
 2. In Netlify, add its two values for **Production** only. Keep `.env` on the test project.
-3. Publish a new deploy, sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
-
-Later database changes: see "Database changes" in [Turn on extras](turn-on-features.md#database-changes).
+3. Before the first release, give GitHub the two project IDs, both database passwords and an access token: [Database changes](turn-on-features.md#database-changes). Without them the release stops with "Nothing was changed".
+4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **Today a release stops here:** see [GitHub's check](clerk.md#githubs-check).
+5. Sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
 
 ## Common traps
 
