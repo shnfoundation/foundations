@@ -34,6 +34,7 @@ Risks:
 
 - **A site still calls this repository after it moves.** The workflows in `scripts/site-files/workflows/` call the shared ones here, so a moved site would depend on us, and a change we release runs in it at once. Step 6 removes that.
 - **Sign-in accounts are not in the database backup.** Clerk holds them, so a restore can bring back roles that no longer match. Step 4 checks this.
+- **Three changes touch `README.md`:** step 1, pull request 10 and the update brief. Do step 1 last, so its words match what is built.
 - **Moving accounts is not proven.** We have not shown that members keep their sign-ins when Netlify, Supabase and Clerk move. Step 5 finds out.
 
 ## Decisions
@@ -50,13 +51,15 @@ Risks:
 ## Files
 
 - README.md (modified) — free version, costs, donations, support and a help link
-- .github/FUNDING.yml (new) — the Sponsor button
+- .github/FUNDING.yml (new) — the Sponsor button, only in this repository
+- scripts/setup-site.ts (modified) — removes the Sponsor button from a new site
 - docs/guides/set-up.md (modified) — costs, backups and the donation request
 - docs/guides/README.md (modified) — links to the new guides
 - docs/guides/back-up-and-restore.md (new) — the restore steps
 - docs/guides/move-your-site.md (new) — moving a site to other accounts
 - docs/guides/checklist.md (new) — what the owner does, in plain words
 - .claude/skills/own-workflow/SKILL.md (new) — sets up a site's own basic workflow
+- foundations.json (modified) — lists the new skill, so updates include it
 - scripts/own-workflow.ts and scripts/site-files/basic-workflow/ (new) — the script the skill runs, and the basic files
 - src/features/admin/ and src/content/words.json (modified) — the request in the admin area
 
@@ -76,7 +79,7 @@ Risks:
 ## Steps
 
 1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." End with a "Need help installing, or want more?" link. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get and how to donate.
-2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link. Why: moves "both ways to donate open the right page". Verify: the repository shows a Sponsor button that lists both, and each opens the right page.
+2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and have `scripts/setup-site.ts` remove it from a new site. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
 3. Add the costs, the donation request and a warning that Supabase's free plan has no backups to `docs/guides/set-up.md`. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows all three, and the backup warning comes before the step that turns on a database.
 4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
 5. Write `docs/guides/move-your-site.md` and try it on our own test site: transfer or rebuild the repository, site, database and sign-in in the new owner's accounts; delete our secrets, deploy keys and webhooks; change every key and password; give it its own workflow with the step 6 skill; then remove our access. Why: moves "a moved site keeps its members and lets nobody from SHN Inc. in". Verify: after the move a member signs in, a release works, the member lists show none of our people, and our old keys are refused.
