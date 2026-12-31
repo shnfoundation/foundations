@@ -32,8 +32,10 @@ Do this once on each new project.
 Or your agent can run it with the Supabase command line, after you have run `supabase login`. `<ref>` is the code after `/project/` in the project's web address:
 
 ```bash
-supabase db query --linked --project-ref <ref> -f supabase/setup.sql
+supabase db query --linked --project-ref <ref> -f supabase/setup.sql --yes
 ```
+
+`--yes` answers the command's question for you, which an agent cannot do itself. Check the project before you let it run.
 
 To check, open **Table Editor**. There is a `profiles` table, marked as having row-level security.
 
