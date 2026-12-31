@@ -66,8 +66,8 @@ describe('the design', () => {
       'ink-soft': ['#5a6472', '#99a2ad'],
       paper: ['#fcfcfd', '#0d1014'],
       'paper-sunk': ['#f1f3f5', '#151a20'],
-      island: ['#0b6070', '#6bb9c9'],
-      'island-bg': ['#e6f2f6', '#102a33'],
+      island: ['#1d568a', '#5991c9'],
+      'island-bg': ['#e9f1f9', '#182837'],
       rule: ['#dde1e6', '#262c33'],
     })
   })

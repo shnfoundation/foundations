@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Stop, attempt, main } from './lib/run.ts'
+import { Stop, attempt, main, run } from './lib/run.ts'
 import { siteInstructions } from './lib/upgrade.ts'
 
 const site = fileURLToPath(new URL('../', import.meta.url))
@@ -27,6 +27,48 @@ const FOUNDATIONS_WORKFLOWS = [
   'shared-upgrade.yml',
 ]
 
+// What Foundations says about itself. Only these are taken out, so a page or a post you added stays.
+const ABOUT_FOUNDATIONS = [
+  ...['404', 'about', 'blog', 'contact', 'features', 'home', 'install', 'tags'].map(n => `pages/${n}.mdx`),
+  ...['draft-example', 'how-we-built-it', 'meet-foundations', 'what-is-coming'].map(n => `posts/${n}.md`),
+]
+
+/** Whether every one of these files still says something Foundations itself once said. */
+function asShipped(files: string[]): boolean {
+  const { repository } = JSON.parse(readFileSync(at('foundations.json'), 'utf8')) as { repository: string }
+  if (!attempt('git', ['fetch', '--quiet', repository, 'main'], site).ok)
+    throw new Stop(
+      `Nothing was changed. To be sure your words are safe, this needs Git and ${repository}. Try again when you are online.`,
+    )
+  return files.every(file => {
+    const now = run('git', ['hash-object', file], site).trim()
+    return run('git', ['log', '--format=', '--raw', '--no-abbrev', 'FETCH_HEAD', '--', file], site).includes(
+      ` ${now} `,
+    )
+  })
+}
+
+/** Puts the sample organization where the pages about Foundations are. All of it, or nothing. */
+function swapInSample(sample: string): void {
+  // Every file the swap would take away or write over. One the owner deleted has nothing to lose.
+  const incoming = ['pages', 'posts', 'images'].flatMap(folder =>
+    readdirSync(at(`${sample}/${folder}`)).map(name => `src/content/${folder}/${name}`),
+  )
+  const touched = [
+    ...new Set(['site.config.ts', ...ABOUT_FOUNDATIONS.map(f => `src/content/${f}`), ...incoming]),
+  ].filter(file => existsSync(at(file)))
+  if (!asShipped(touched)) {
+    console.log(`Your words were kept. The sample organization is in ${sample}, if you want to look.`)
+    return
+  }
+  for (const file of ABOUT_FOUNDATIONS) rmSync(at(`src/content/${file}`), { force: true })
+  for (const folder of ['pages', 'posts', 'images'])
+    cpSync(at(`${sample}/${folder}`), at(`src/content/${folder}`), { recursive: true })
+  cpSync(at(`${sample}/site.config.ts.sample`), at('site.config.ts'))
+  rmSync(at(sample), { recursive: true })
+  console.log('Swapped the pages about Foundations for a sample organization.')
+}
+
 await main(() => {
   const remote = attempt('git', ['remote', 'get-url', 'origin'], site).out.trim()
   if (/[/:]shnfoundation\/foundations(?:\.git)?$/i.test(remote))
@@ -38,6 +80,10 @@ await main(() => {
     console.log('This was already done.')
     return 0
   }
+  // Foundations' own pages are about Foundations. A new site starts from the sample instead.
+  const sample = 'src/site/sample'
+  if (existsSync(at(sample))) swapInSample(sample)
+
   const removed = [...ONLY_FOUNDATIONS, ...FOUNDATIONS_WORKFLOWS.map(w => `.github/workflows/${w}`)].filter(
     name => existsSync(at(name)),
   )

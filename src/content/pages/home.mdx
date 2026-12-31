@@ -1,44 +1,53 @@
 ---
 title: Home
-description: Riverside Neighbors runs a food pantry, a garden and a Saturday market for everyone in town.
+description: Foundations is a free, fast, accessible website for nonprofits and small businesses, run by talking to an AI agent.
 image: main-street.webp
-imageAlt: A row of small houses on a tree-lined street
+imageAlt: 'A blueprint of a city street in white lines: shops with apartments above, a church with a spire on the corner, taller buildings behind, a crossing, street trees, garden beds and two market stalls, with a pencil resting on the plan'
 ---
 
 <Hero
-  eyebrow="Open to everyone / Since 1998"
-  title="Good neighbors make a good town."
-  text="We run a food pantry, a shared garden and a Saturday market. Come for help, or come to help."
-  buttonLabel="See what we do"
-  buttonHref="/about/"
-  secondLabel="Read our news"
-  secondHref="/blog/"
-  image="main-street.webp"
-  imageAlt="A row of small houses on a tree-lined street"
-  imageLabel="Main Street"
+  eyebrow="Free and open source"
+  title="A website your whole team can look after."
+  text="Foundations is a fast, accessible site for nonprofits and small businesses. Tell an AI agent what to change, check it, then put it live."
+  buttonLabel="Get your free copy"
+  buttonHref="/install/"
+  secondLabel="See the features"
+  secondHref="/features/"
+  image="main-street.svg"
+  imageAlt="A blueprint of a city street in white lines: shops with apartments above, a church with a spire on the corner, taller buildings behind, a crossing, street trees, garden beds and two market stalls, with a pencil resting on the plan"
+  imageStill="main-street-still.svg"
 />
 
-<Cards title="What we do">
-  <Card title="Food pantry" href="/contact/" linkLabel="Plan your visit">
-    Fresh food and basics, five days a week. You do not need papers or a referral.
+<Cards title="What you get">
+  <Card title="Say what you want" href="/features/" linkLabel="See all features">
+    "Change our hours to 10 to 4." An agent such as Claude Code makes the change.
   </Card>
-  <Card title="Community garden" href="/blog/garden-beds/" linkLabel="Get a garden bed">
-    Forty raised beds, shared tools and someone to ask when the tomatoes sulk.
+  <Card title="Try it before anyone sees it" href="https://github.com/shnfoundation/foundations/blob/main/docs/guides/test-and-release.md" linkLabel="How releasing works">
+    Set up a test site and changes show there first. The real one changes only when you release it, and one step takes you back.
   </Card>
 </Cards>
 
 <Cards look="rows">
-  <Card title="Saturday market">Local growers and bakers in the square, from April to October.</Card>
-  <Card title="Rides to appointments">Volunteers drive people who have no other way to get there.</Card>
-  <Card title="Homework club">A quiet table, a snack and a helper on weekday afternoons.</Card>
-  <Card title="Tool library">Borrow a drill or a ladder instead of buying one.</Card>
+  <Card title="Free to start">No database and no keys. You need a free GitHub account and a free Netlify account.</Card>
+  <Card title="Easy for everyone">Checked for keyboard use, small screens and readable colours, in light and dark.</Card>
+  <Card title="Light and quick">Small pages that load well on a phone.</Card>
+  <Card title="Yours">Your words, your colours and your own copy of the code.</Card>
 </Cards>
+
+<Text title="How to start" look="band">
+
+1. Put a copy online with Netlify.
+2. Open your copy in an agent and say **"Help me set up my site"**.
+3. Turn on the test site and look at your changes there.
+4. Release it.
+
+</Text>
 
 <LatestPosts count="2" />
 
 <CallToAction
-  title="Can you spare two hours?"
-  text="Most of what we do is done by people who live nearby. We will show you how."
-  buttonLabel="Volunteer with us"
-  buttonHref="/contact/"
+  title="Ready to try it?"
+  text="Get your own copy, with or without an agent."
+  buttonLabel="Get started"
+  buttonHref="/install/"
 />

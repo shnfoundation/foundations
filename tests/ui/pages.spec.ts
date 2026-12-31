@@ -126,6 +126,19 @@ test('every page is light', async ({ page }) => {
   console.log(`Heaviest page: ${most('css')} KB of styles, ${most('js')} KB of scripts`)
 })
 
+test('a moving picture is swapped for its still one when someone asks for less motion', async ({ page }) => {
+  const shown = async (reducedMotion: 'reduce' | 'no-preference') => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/test-sections/')
+    return page.locator('.hero img').evaluate(async (img: HTMLImageElement) => {
+      await img.decode()
+      return new URL(img.currentSrc).pathname
+    })
+  }
+  expect(await shown('no-preference')).toMatch(/\.webp$/)
+  expect(await shown('reduce')).toBe('/favicon.svg')
+})
+
 // The checks above are only worth something if they can fail.
 test('the checks notice a heavy script, a picture without words and a coloured heading', async ({ page }) => {
   const noise = Array.from({ length: 50_000 }, () => Math.random().toString(36)[2] ?? 'x').join('')
@@ -141,4 +154,12 @@ test('the checks notice a heavy script, a picture without words and a coloured h
   expect((await weigh(page, '/test-sections/')).js).toBeGreaterThan(limits.js)
   expect((await accessibilityProblems(page)).join()).toContain('image-alt')
   expect((await accentProblems(page)).join()).toContain('Bad')
+})
+
+test('the opening picture stands free, with no label or card around it', async ({ page }) => {
+  await page.goto('/')
+  const figure = page.locator('.hero figure')
+  await expect(figure.locator('figcaption')).toHaveCount(0)
+  await expect(figure).toHaveCSS('border-top-width', '0px')
+  await expect(figure).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })

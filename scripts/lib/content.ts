@@ -102,7 +102,8 @@ function imageProblems(nodes: Node[], site: string): string[] {
       problems.push('a picture has no description. Add alt="what it shows"')
     if (sections.has(name) && image && !attribute(node, 'imageAlt')?.trim())
       problems.push(`the picture in ${name} has no description. Add imageAlt="what it shows"`)
-    if (image) problems.push(...missingImage(site, image))
+    for (const file of [image, attribute(node, 'imageStill')])
+      if (file) problems.push(...missingImage(site, file))
   }
   return problems
 }

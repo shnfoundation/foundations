@@ -22,6 +22,8 @@ interface Props {
   image?: string
   /** What the picture shows. Needed with a picture. */
   imageAlt?: string
+  /** For a picture that moves: the file name of a still one, for people who ask for less motion. */
+  imageStill?: string
   /** A few words above the picture. */
   imageLabel?: string
 }
@@ -36,6 +38,7 @@ const {
   secondHref,
   image,
   imageAlt,
+  imageStill,
   imageLabel,
 } = Astro.props
 ---
@@ -59,7 +62,13 @@ const {
   {image && (
     <figure>
       {imageLabel && <figcaption class="label">{imageLabel}</figcaption>}
-      <Picture image={image} alt={imageAlt as string} sizes="(min-width: 60rem) 26rem, 92vw" first />
+      <Picture
+        image={image}
+        alt={imageAlt as string}
+        still={imageStill}
+        sizes="(min-width: 82.5rem) 37.5rem, (min-width: 71.25rem) calc(100vw - 45rem), (min-width: 60rem) 26.25rem, 92vw"
+        first
+      />
     </figure>
   )}
 </section>
@@ -85,7 +94,6 @@ const {
     font-size: var(--size);
     letter-spacing: -0.035em;
     line-height: 1.02;
-    text-transform: none;
   }
 
   .words > .label {
@@ -107,27 +115,20 @@ const {
     margin-block-start: 2rem;
   }
 
-  figure {
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--paper);
-  }
-
+  /* The picture sits on the page by itself, with no card around it. */
   figure :global(img) {
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 
   figcaption {
-    padding: 0.625rem 1rem;
-    border-block-end: 1px solid var(--rule);
-    background: var(--paper-sunk);
+    margin-block-end: 0.5rem;
     font-size: 0.6875rem;
   }
 
   @media (min-width: 60rem) {
     .pictured {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+      /* The picture takes the room a wider screen has to spare, past what the headline needs. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, clamp(26.25rem, 100% - 42.5rem, 37.5rem));
     }
   }
 

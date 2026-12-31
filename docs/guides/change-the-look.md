@@ -7,7 +7,7 @@ Everything you would change is in `src/site/brand.css`. `DESIGN.md` explains wha
 Each line has two colours: the first for the light theme, the second for the dark one.
 
 ```css
---island: light-dark(#0b6070, #6bb9c9);
+--island: light-dark(#1d568a, #5991c9);
 ```
 
 `--island` is your brand colour. It marks what people can use: links, buttons and the outline around a chosen control. Start there. In most cases it is the only one you need, with its pale version, `--island-bg`.
@@ -37,10 +37,9 @@ Every line must say `ok`. That is 4.5:1, the lowest that people with weaker sigh
 
 This font is for headings. Everything else uses the font of the visitor's own device, so pages load fast.
 
-## Corners and capitals
+## Corners
 
 - `--radius` is the roundness of cards and buttons. `0` is square.
-- `--title-case: none` keeps headings as you type them.
 
 ## Icon
 
