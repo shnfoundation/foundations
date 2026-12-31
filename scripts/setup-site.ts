@@ -35,6 +35,9 @@ const ABOUT_FOUNDATIONS = [
   ...['draft-example', 'how-we-built-it', 'meet-foundations', 'what-is-coming'].map(n => `posts/${n}.md`),
 ]
 
+// The legal pages are Foundations' own promises. They go even when other words are kept.
+const LEGAL = ['privacy', 'terms'].map(n => `src/content/pages/${n}.mdx`)
+
 /** Whether every one of these files still says something Foundations itself once said. */
 function asShipped(files: string[]): boolean {
   const { repository } = JSON.parse(readFileSync(at('foundations.json'), 'utf8')) as { repository: string }
@@ -85,6 +88,8 @@ await main(() => {
   // Foundations' own pages are about Foundations. A new site starts from the sample instead.
   const sample = 'src/site/sample'
   if (existsSync(at(sample))) swapInSample(sample)
+  // One the owner has rewritten is theirs, and stays.
+  for (const file of LEGAL.filter(f => existsSync(at(f)) && asShipped([f]))) rmSync(at(file))
 
   const removed = [...ONLY_FOUNDATIONS, ...FOUNDATIONS_WORKFLOWS.map(w => `.github/workflows/${w}`)].filter(
     name => existsSync(at(name)),

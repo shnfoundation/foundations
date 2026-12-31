@@ -2,6 +2,7 @@
 /** Clerk's own form. After it, people go back to where they were. */
 import { SignUp } from '@clerk/astro/components'
 import { site } from 'virtual:foundations'
+import LegalNote from '../../../core/ui/components/LegalNote.astro'
 import Layout from '../../../core/ui/Layout.astro'
 import { words } from '../../../core/ui/lib/words.ts'
 
@@ -17,5 +18,6 @@ const after = site.database ? '/account/' : '/'
       fallbackRedirectUrl={after}
       appearance={{ variables: { colorPrimary: 'var(--island)' } }}
     />
+    <LegalNote />
   </div>
 </Layout>
