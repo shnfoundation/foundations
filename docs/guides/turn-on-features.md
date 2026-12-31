@@ -2,6 +2,10 @@
 
 Everything here is off until you want it. Tell your agent "turn on sign-in", or follow these steps.
 
+**A feature needs both its switch and its keys.** Keys alone turn nothing on, and a switch without keys stops the build.
+
+**Which switch?** A site with its own copy of the code changes `site.config.ts`. A site that shares the template's code, such as the template's own live site, is switched on with the `SITE_SWITCHES` variable, **never** by editing the template's `site.config.ts`. The template stays all off, because every new copy starts from it. See [Turn on for one site only](#turn-on-for-one-site-only).
+
 Every extra works the same way:
 
 1. Change its line in `site.config.ts`.
@@ -10,6 +14,26 @@ Every extra works the same way:
 4. Put the same keys in Netlify, under **Environment variables**. A build without them stops and names them.
 
 The services below have their own prices. Look at them first.
+
+## Turn on for one site only
+
+To turn extras on for one deployed site and leave `site.config.ts` as it is, add the variable `SITE_SWITCHES` in Netlify, under **Environment variables**, with a value for **Production** only. For example:
+
+```
+auth=clerk,database=supabase,admin=true,logging=axiom,email=resend,contact.email=hello@example.org
+```
+
+- The names are `auth`, `database`, `logging`, `email`, `pwa`, `admin` and `contact.email`. What you do not name stays as `site.config.ts` has it.
+- Each extra still needs its keys. A wrong name, a wrong value or a missing key stops the build and says which.
+- `email` needs `contact.email`, here or in `site.config.ts`. It is shown on your contact page.
+- Publish a new deploy after you change it.
+- GitHub does not see this variable. With `database: false` in `site.config.ts`, a release does not apply database changes, so you do, in Supabase's SQL Editor, **before** you release. Choose **Show what would go live** first: it lists new ones.
+  - A new database: run `supabase/setup.sql` once.
+  - Later, for each new file in `supabase/migrations/`, such as `20270101120000_add_nickname.sql`: run the file, then run this line, with the number and the name from the file's name. Without it, a release that applies changes for you later would run the file again and fail.
+
+    ```sql
+    insert into supabase_migrations.schema_migrations (version, name) values ('20270101120000', 'add_nickname');
+    ```
 
 ## Test keys and real keys
 

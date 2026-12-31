@@ -21,7 +21,7 @@ A site is static: every page is made ahead of time. A page runs on a server only
 
 ## How a switch works
 
-`site.config.ts` says `database: 'convex'`. While the site is built, `src/core/routes.ts` points the name `#database` at `src/adapters/database/convex/`. When it says `false`, `#database` is `src/adapters/database/none/`, which refuses every call. Code imports `#auth`, `#database`, `#logging` or `#email` and never a provider, so what is off is not in the build at all.
+`site.config.ts` says `database: 'convex'`. While the site is built, `src/core/routes.ts` points the name `#database` at `src/adapters/database/convex/`. When it says `false`, `#database` is `src/adapters/database/none/`, which refuses every call. Code imports `#auth`, `#database`, `#logging` or `#email` and never a provider, so what is off is not in the build at all. A host's `SITE_SWITCHES` variable can lay other switches over the file for one deployed copy (`readSite` in `src/core/config/env.ts`). Only the build and `npm run status` read it; the GitHub scripts do not.
 
 Three rules follow:
 

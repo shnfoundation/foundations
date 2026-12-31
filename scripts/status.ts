@@ -3,20 +3,22 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
 import config from '../site.config.ts'
-import { SettingsError, checkSite } from '../src/core/config/site.ts'
+import { readSite } from '../src/core/config/env.ts'
+import { SettingsError } from '../src/core/config/site.ts'
 import { builtInFeatures, chooseFeatures } from '../src/core/routes.ts'
 import extension from '../src/site/astro.ts'
 import { describeStatus } from './lib/status.ts'
 
 const root = new URL('../', import.meta.url)
 try {
-  const site = checkSite(config)
+  const values = loadEnv('production', fileURLToPath(root), '')
+  const site = readSite(config, values)
   const added = extension.features ?? []
   chooseFeatures(site, await builtInFeatures(), added)
   const { lines, ready } = await describeStatus(
     site,
     added,
-    loadEnv('production', fileURLToPath(root), ''),
+    values,
     existsSync(new URL('.github/workflows/migrations.yml', root)),
   )
   const { version } = JSON.parse(readFileSync(new URL('foundations.json', root), 'utf8')) as {

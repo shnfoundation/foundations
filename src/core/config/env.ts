@@ -1,5 +1,6 @@
-import type { EnvRules } from './providers.ts'
-import { SettingsError } from './site.ts'
+import { z } from 'astro/zod'
+import { type EnvRules, adapterKinds, providers } from './providers.ts'
+import { type Site, SettingsError, checkSite } from './site.ts'
 
 type Values = Record<string, string | undefined>
 
@@ -53,4 +54,42 @@ export function readStage(values: Values): Stage {
   }
   if (values.CONTEXT) return values.CONTEXT === 'production' ? 'production' : 'staging'
   return 'local'
+}
+
+const SWITCHES = 'SITE_SWITCHES'
+
+/**
+ * Checks `site.config.ts` with the host's `SITE_SWITCHES` laid over it, so one deployed copy can turn
+ * extras on while the file stays as it is. Such as `auth=clerk,database=supabase,admin=true`.
+ * Keys are still needed for whatever is on: `checkEnv` sees to that.
+ */
+export function readSite(config: unknown, values: Values): Site {
+  const set = values[SWITCHES]?.trim()
+  if (!set) return checkSite(config)
+  const own = config as Record<string, unknown>
+  const changed: Record<string, unknown> = { ...own }
+  const problems: string[] = []
+  const allowed = [...adapterKinds, 'pwa', 'admin', 'contact.email']
+  for (const part of set.split(',').map(p => p.trim())) {
+    if (!part) continue
+    const [name = '', ...rest] = part.split('=')
+    const key = name.trim()
+    const value = rest.join('=').trim()
+    if (!allowed.includes(key) || !value) {
+      problems.push(`"${part}" must be name=value, and the name one of ${allowed.join(', ')}`)
+      continue
+    }
+    if (key === 'contact.email') {
+      if (z.email().safeParse(value).success)
+        changed.contact = { ...(own.contact as object | undefined), email: value }
+      else problems.push('contact.email is not an email address')
+      continue
+    }
+    const kind = adapterKinds.find(k => k === key)
+    const choices = ['false', ...(kind ? Object.keys(providers[kind]) : ['true'])]
+    if (choices.includes(value)) changed[key] = value === 'false' ? false : value === 'true' ? true : value
+    else problems.push(`${key} is "${value}", but it must be ${choices.join(' or ')}`)
+  }
+  if (problems.length) throw new SettingsError(problems, SWITCHES)
+  return checkSite(changed, `site.config.ts and ${SWITCHES}`)
 }
