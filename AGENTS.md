@@ -4,14 +4,15 @@ This is a website built with Foundations, or Foundations itself. `foundations.js
 
 ## Find the right skill
 
-| They want to                                                 | Skill              |
-| ------------------------------------------------------------ | ------------------ |
-| Set up a new copy                                            | `site-setup`       |
-| Change colours, font or icon                                 | `customize-design` |
-| Make or change a page                                        | `build-pages`      |
-| Change hours, menu or words, write a post, turn something on | `manage-site`      |
-| Put changes live, or go back                                 | `release-site`     |
-| Get a newer version                                          | `upgrade-site`     |
+| They want to                                            | Skill              |
+| ------------------------------------------------------- | ------------------ |
+| Set up a new copy                                       | `site-setup`       |
+| Change colours, font or icon                            | `customize-design` |
+| Make or change a page                                   | `build-pages`      |
+| Change hours, menu or words, or write a post            | `manage-site`      |
+| Turn sign-in, a contact form or another extra on or off | `turn-on-features` |
+| Put changes live, or go back                            | `release-site`     |
+| Get a newer version                                     | `upgrade-site`     |
 
 The skills are in `.claude/skills/`. The same steps for people are in `docs/guides/`.
 
@@ -26,11 +27,12 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 ## In the code
 
 - Read `docs/architecture.md` first.
-- `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects Foundations' own content, so it fails in a site.
-- After a change to a section, run `npm run sections`. After a change to `src/content.config.ts`, run `npm run content:check -- --update-spec`.
+- `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects Foundations' own content, so it fails in a site. After a change to sign-in, the database or its releases, run `npm run test:database`. It needs Docker and the Supabase command line.
+- After a change to a section, run `npm run sections`. After a new file in `supabase/migrations/`, run `node scripts/setup-sql.ts`. After a change to `src/content.config.ts`, run `npm run content:check -- --update-spec`.
 - TypeScript is strict. No `any`.
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
 - Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.
+- In Foundations itself, every pull request adds a line in plain words under **Unreleased** in `CHANGELOG.md`, newest first, ending with its number, such as `(#12)`. A check asks for it. Add the line before the last push, once the pull request has its number.
 - In Foundations itself, write the company name as "SHN Inc." (pronounced S-H-N Inc.); keep domains, repository names and identifiers as they are.
 
 ## After a pull request merges

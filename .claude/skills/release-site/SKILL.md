@@ -24,7 +24,7 @@ license: MIT
 
 3. **Stop if it stopped.** Give the reason in plain words. Do not look for a way around it: wait for the test site, or help fix the check.
 
-4. **Database changes listed?** They must be applied to the real database first, by a person. Wait until they say it is done.
+4. **Database changes listed?** The release applies them before the site. Say so in your question: an undo brings the old site back, and leaves the database as it is. If it names a missing password, "Database changes" in `docs/guides/turn-on-features.md` says where a person adds it.
 
 5. **Ask.** Give the test site's address and the list in plain words: "These three things will go live: ... Shall I release it?"
 

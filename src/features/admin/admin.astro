@@ -1,0 +1,51 @@
+---
+/** Who has an account and what they may do. src/middleware.ts lets in only admins, and the database checks again. */
+import auth from '#auth'
+import database from '#database'
+import logging from '#logging'
+import '../../core/ui/auk/alert.css'
+import '../../core/ui/auk/button.css'
+import Layout from '../../core/ui/Layout.astro'
+import { roleNames, words } from '../../core/ui/lib/words.ts'
+import People from './People.tsx'
+
+const { session, requestId } = Astro.locals
+if (!session) return new Response(null, { status: 401 })
+const profiles = await database.listProfiles(session)
+
+// Names stay with the sign-in provider. Without them the page still works.
+const found = await auth
+  .findPeople(
+    Astro,
+    profiles.map(p => p.userId),
+  )
+  .catch((error: unknown) => {
+    logging.log({
+      level: 'error',
+      message: 'could not get names',
+      error,
+      ...(requestId ? { requestId } : {}),
+    })
+    return null
+  })
+const people = profiles.map(({ userId, role }) => ({
+  userId,
+  role,
+  ...found?.get(userId),
+  gone: found ? !found.has(userId) : false,
+}))
+---
+
+<Layout title={words.people} description={words.peopleIntro}>
+  <div class="content">
+    {!found && <p>{words.namesMissing}</p>}
+    <People
+      client:load
+      me={session.userId}
+      mayChange={profiles.some(p => p.userId === session.userId && p.role === 'super_admin')}
+      start={people}
+      roleNames={roleNames}
+      words={words}
+    />
+  </div>
+</Layout>

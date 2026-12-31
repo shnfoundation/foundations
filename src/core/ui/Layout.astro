@@ -1,6 +1,8 @@
 ---
 /** Every page's frame: head, skip link, header, title band, content and footer. */
 import { site, stage } from 'virtual:foundations'
+import endParts from 'virtual:foundations/end'
+import headParts from 'virtual:foundations/head'
 import brand from '../../site/brand.css?raw'
 import '../../site/brand.css'
 import './auk/roles.css'
@@ -68,6 +70,9 @@ const fonts = Object.entries(
     <meta property="og:url" content={canonical} />
     {preview && <meta property="og:image" content={preview} />}
     <meta name="twitter:card" content={preview ? 'summary_large_image' : 'summary'} />
+    {headParts.map(Part => (
+      <Part />
+    ))}
     <slot name="head" />
   </head>
   <body>
@@ -86,6 +91,9 @@ const fonts = Object.entries(
         </div>
       )}
       <slot />
+      {endParts.map(Part => (
+        <Part />
+      ))}
     </main>
     <SiteFooter />
   </body>

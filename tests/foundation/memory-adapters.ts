@@ -22,6 +22,10 @@ export function memoryAuth(): AuthHarness {
         if (userId === 'down') return Promise.reject(new Unavailable('Sign-in'))
         return Promise.resolve(userId ? { userId, getToken: () => Promise.resolve(`token:${userId}`) } : null)
       },
+      findPeople: ({ request }, ids) =>
+        request.headers.get('user') === 'down'
+          ? Promise.reject(new Unavailable('Sign-in'))
+          : Promise.resolve(new Map(ids.filter(id => id !== 'user_gone').map(id => [id, { name: id }]))),
       signInUrl: to => `/sign-in?to=${encodeURIComponent(/^\/(?![/\\])/.test(to) ? to : '/')}`,
     },
     signedOut: () => visit(null),

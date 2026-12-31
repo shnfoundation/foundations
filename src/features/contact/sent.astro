@@ -1,0 +1,14 @@
+---
+import Layout from '../../core/ui/Layout.astro'
+import { words } from '../../core/ui/lib/words.ts'
+---
+
+<Layout title={words.messageSentTitle} band={false}>
+  <div class="content">
+    <h1>{words.messageSentTitle}</h1>
+    <p>{words.messageSent}</p>
+    <p>
+      <a href="/">{words.home}</a>
+    </p>
+  </div>
+</Layout>

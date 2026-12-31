@@ -20,7 +20,27 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Includes a build with every switch on and stand-in keys, and one with every switch off.
       - run: npm run test:builds
+
+  # Starts real databases, so it needs Docker, which GitHub's computers have.
+  database:
+    name: Sign-in, roles and database releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.117.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:database

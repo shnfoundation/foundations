@@ -1,14 +1,18 @@
 ---
-/** How to reach you: phone, email and address, from the contact details in site.config.ts. */
+/** How to reach you: phone, email and address, from site.config.ts. With email on, also a contact form. */
 import { site } from 'virtual:foundations'
+import { sections as added } from 'virtual:foundations/sections'
 import { words } from '../lib/words.ts'
 
 interface Props {
   /** The heading. */
   title?: string
+  /** `false` leaves out the contact form. */
+  form?: boolean
 }
 
-const { title } = Astro.props
+const { title, form = true } = Astro.props
+const Form = form && added.ContactForm
 const { email, phone, address } = site.contact
 ---
 
@@ -43,6 +47,11 @@ const { email, phone, address } = site.contact
         </div>
       )}
     </dl>
+  </section>
+)}
+{Form && (
+  <section class="section">
+    <Form />
   </section>
 )}
 

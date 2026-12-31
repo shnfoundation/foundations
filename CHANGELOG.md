@@ -1,6 +1,34 @@
 # Changelog
 
-What changed in each version, newest first. A version is a tag such as `v1.0.0`.
+What changed, newest first. Every pull request adds a line under Unreleased. When a version is made, those lines move under its number. A version is a tag such as `v1.0.0`.
+
+## Unreleased
+
+Merged since part 1 (#5).
+
+- Node 22.23.4 or newer is enough: `.nvmrc` is gone, so a version switcher no longer asks you to install that exact version (#18)
+- The switches from part 1 now have something behind them. All are still off until you turn them on. (#10)
+- Sign-in with Clerk, and roles in Supabase: member, admin and super admin (#10)
+- An account page, and staff screens to see people and change roles (#10)
+- A contact form that works without scripts, with email through Resend (#10)
+- Error reports in Axiom, with a number that a visitor can quote. A page that fails now shows that number. (#10)
+- Install on a phone, with pages that open without a connection (#10)
+- Database changes are proven on their pull request, applied to the test database on merge, and to the real one before a release (#10)
+- A site made before this that gets a database needs two files: copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/` (#10)
+- The `turn-on-features` skill and its guide (#10)
+- The short messages when a page fails, needs sign-in or is refused are now in `src/content/words.json`, so a site can translate them (#10)
+- Fixed: a button in a form, such as `<Button type="submit">`, did nothing when pressed (#10)
+- Every pull request now adds a line here, and a check asks for it (#17)
+- Plans for the free version, a site's own workflow, safer updates and more hosts (#16)
+- Foundations' own pages are about Foundations. Setting up a new copy swaps in a sample organization. (#15)
+- The home page picture has no label or card around it (#15)
+- The `Hero` picture is larger on wide screens (#14)
+- The brand colour is now the blue of the home page blueprint, also in the icon (#13)
+- Headings and labels show as they are typed, no longer in capitals (#12)
+- A picture in a `Hero` can move, with a still one for people who ask for less motion. The home page has a blueprint that draws itself. (#11)
+- The plan for foundations.shninc.dev, and how to write and say SHN Inc. (#9)
+- Claude reviews pull requests, and answers when it is mentioned on GitHub (#8)
+- The build story covers pull requests 3, 4 and 5 (#7)
 
 ## 1.0.0, not released yet
 
@@ -8,8 +36,6 @@ The first version. It replaces the `astro-basics` template, and starts fresh.
 
 - A static site with no database and no keys: home, about, contact, blog, topics, RSS feed, sitemap and a page for wrong addresses
 - 14 page sections that need no code
-- A picture in a `Hero` can move, with a still one for people who ask for less motion. The home page has a blueprint that draws itself.
-- Foundations' own pages are about Foundations. Setting up a new copy swaps in a sample organization.
 - One settings file, `site.config.ts`, and one file for colours and font, `src/site/brand.css`
 - Light and dark themes
 - Switches for sign-in, a database, error reports, email, phone install and staff screens. All are off, and the first providers come in the next version.

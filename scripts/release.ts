@@ -4,8 +4,18 @@
 //   node scripts/release.ts undo      puts the release before it back
 import { fileURLToPath } from 'node:url'
 import config from '../site.config.ts'
-import { addresses, checksProblem, plan, release, showing, undo, waitFor } from './lib/release.ts'
+import {
+  addresses,
+  checksProblem,
+  needsDatabase,
+  plan,
+  release,
+  showing,
+  undo,
+  waitFor,
+} from './lib/release.ts'
 import { Stop, main, run, summary } from './lib/run.ts'
+import { apply, target, waiting } from './migrations/apply.ts'
 
 const site = fileURLToPath(new URL('../', import.meta.url))
 const say = (text: string) => {
@@ -39,10 +49,22 @@ await main(async () => {
     return 0
   }
   say(`**This will go live**\n\n${next.ships.map(s => `- ${s}`).join('\n')}\n`)
-  if (next.migrations.length)
-    say(`**Database changes to apply first**\n\n${next.migrations.map(m => `- ${m}`).join('\n')}\n`)
 
   const problems: string[] = []
+  // Only when this release changes the database. Any other release needs no database password.
+  const database =
+    Boolean(config.database) && needsDatabase(site, next) ? target('production', process.env) : undefined
+  if (database) {
+    const untested = waiting(site, target('staging', process.env))
+    if (untested.length)
+      problems.push(`The test database does not have these changes yet: ${untested.join(', ')}`)
+    const changes = waiting(site, database)
+    say(
+      changes.length
+        ? `**Database changes to apply first**\n\n${changes.map(m => `- ${m}`).join('\n')}\n`
+        : 'The real database already has every change.',
+    )
+  }
   if ((await showing(staging)) !== next.sha)
     problems.push(
       `The test site, ${staging}, does not show this version yet. Wait for it, look at it, then release again.`,
@@ -61,6 +83,11 @@ await main(async () => {
   if (what === 'show') {
     say(`It is on the test site and its checks passed: ${staging}`)
     return 0
+  }
+  // The database goes first, so the new site never meets an old one. If this fails, the old site stays.
+  if (database) {
+    const applied = apply(site, database)
+    if (applied.length) say(`The real database now has: ${applied.join(', ')}`)
   }
   return confirm(release(site, next, day))
 })

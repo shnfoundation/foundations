@@ -21,7 +21,7 @@ It stops, and says why, when:
 
 When it is done, it has seen the new version on the real site.
 
-If it lists database changes, apply those to the real database first.
+If the release changes the database, it checks that the test database has the change, applies it to the real one, and only then publishes the site. If that fails, the old site stays. [Turn on extras](turn-on-features.md#database-changes) says how to set it up.
 
 ## Go back
 

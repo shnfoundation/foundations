@@ -14,7 +14,7 @@ const { variant = 'primary', ...rest } = Astro.props
 ---
 
 {rest.href === undefined ? (
-  <button class="auk-button" type="button" data-variant={variant} {...rest}>
+  <button class="auk-button" data-variant={variant} {...{ type: 'button', ...rest }}>
     <slot />
   </button>
 ) : (

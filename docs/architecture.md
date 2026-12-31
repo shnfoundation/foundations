@@ -4,17 +4,18 @@ A site is static: every page is made ahead of time. A page runs on a server only
 
 ## Where things are
 
-| Folder               | What                                                                 | Whose       |
-| -------------------- | -------------------------------------------------------------------- | ----------- |
-| `site.config.ts`     | Name, address, menu, contact details, switches                       | Site        |
-| `src/site/`          | Colours, font, and additions to Astro in `astro.ts`                  | Site        |
-| `src/content/`       | Pages, posts, pictures and small words                               | Site        |
-| `src/pages/`         | The addresses. Short files that call `src/core/ui/views/`            | Site        |
-| `src/core/config/`   | Checks the settings and keys, and lists the providers                | Foundations |
-| `src/core/routes.ts` | Turns the settings into an Astro configuration                       | Foundations |
-| `src/core/ui/`       | Layout, components, page sections and styles                         | Foundations |
-| `src/adapters/`      | One folder for each kind of service, and in it one for each provider | Foundations |
-| `src/features/`      | Built-in features. Each is a folder with a `feature.ts`              | Foundations |
+| Folder               | What                                                                    | Whose                |
+| -------------------- | ----------------------------------------------------------------------- | -------------------- |
+| `site.config.ts`     | Name, address, menu, contact details, switches                          | Site                 |
+| `src/site/`          | Colours, font, and additions to Astro in `astro.ts`                     | Site                 |
+| `src/content/`       | Pages, posts, pictures and small words                                  | Site                 |
+| `src/pages/`         | The addresses. Short files that call `src/core/ui/views/`               | Site                 |
+| `src/core/config/`   | Checks the settings and keys, and lists the providers                   | Foundations          |
+| `src/core/routes.ts` | Turns the settings into an Astro configuration                          | Foundations          |
+| `src/core/ui/`       | Layout, components, page sections and styles                            | Foundations          |
+| `src/adapters/`      | One folder for each kind of service, and in it one for each provider    | Foundations          |
+| `supabase/`          | Database changes, their tests, and `setup.sql`, one file made from them | Foundations and site |
+| `src/features/`      | Built-in features. Each is a folder with a `feature.ts`                 | Foundations          |
 
 `foundations.json` is the exact list of what an upgrade may change.
 
@@ -25,7 +26,7 @@ A site is static: every page is made ahead of time. A page runs on a server only
 Three rules follow:
 
 - **`Unavailable` is not "no".** A provider throws it when it cannot answer. A protected page then refuses.
-- **The database decides who may do what.** It checks the person's token itself. A page that hides a button is not protection.
+- **The database decides who may do what.** It checks the person's token itself. A page that hides a button is not protection. The site holds no key that may do everything.
 - **`session.getToken()`** gives a fresh token for each call. Do not keep it.
 
 ## Add a provider
@@ -42,11 +43,14 @@ A provider is a folder and one line. Say you add `convex` to `database`:
 
    ```ts
    database: {
+     supabase: () => import('../../adapters/database/supabase/provider.ts'),
      convex: () => import('../../adapters/database/convex/provider.ts'),
    },
    ```
 
 4. Run `npm run check`.
+
+The real ones are the best examples: `auth/clerk`, `database/supabase`, `logging/axiom` and `email/resend`.
 
 Now `database: 'convex'` is allowed in `site.config.ts`, the build stops if a key is missing, and `npm run status` lists its keys. If it needs a package, that goes in `package.json`, which is the only other file it touches.
 
@@ -154,7 +158,7 @@ export default defineFeature({
 - **Built in:** `src/features/<name>/feature.ts`. It is found by its folder. `needs: ['email']` leaves it out while email is off.
 - **From a package, or only for one site:** add it to `features` in `src/site/astro.ts`. To remove it, take that line out.
 
-`src/core/features.ts` lists everything a feature can have. A page with a `role` needs sign-in and a database, and the build stops without them. `src/middleware.ts` checks the role on every visit. An endpoint has no such check, so it checks who is asking itself.
+`src/core/features.ts` lists everything a feature can have. A page with a `role` needs sign-in and a database, and the build stops without them. `src/middleware.ts` checks the role on every visit. An endpoint has no such check, so it checks who is asking itself. `unlisted: true` keeps a page out of the sitemap, and `everyPage` adds something small to every page.
 
 ## Add a React component to a page
 
@@ -219,11 +223,25 @@ The first React component on a page adds React itself, about 65 KB compressed. T
 
 `main` is the test site and `production` is the real one. `src/core/config/env.ts` works out which is being built from what Netlify says. Only production is open to search engines, and every other one shows a label. Every build writes `version.json` with its commit, so the Release action can see what an address is really showing. See [Test and release](guides/test-and-release.md).
 
+## Sign-in and roles
+
+Clerk says who someone is. Supabase checks Clerk's token itself, and holds one row for each person with their ID and role. No name or email address is copied, so the staff page asks Clerk for them. The first visit makes the row, always as a member. Only `set_role` changes a role, only a super admin may call it, and it never removes the last one.
+
+With sign-in on, every page loads Clerk's script. A page with a role is never stored by a browser or by an installed copy.
+
+## An installed copy
+
+`src/features/pwa/worker.js` runs on the visitor's device. It asks the network first, so a release shows on the next visit, and keeps only pages that were built ahead of time: every answer from the server carries `x-request-id`, and those are never kept. On each visit it reads `version.json`. When that no longer says `pwa`, the worker removes itself and everything it saved, so nothing has to stay in the build.
+
+## Database changes
+
+`supabase/migrations/` is the only place for them. Foundations' own are named `<date>_foundations_<name>.sql`. `scripts/migrate.ts` is the check on a pull request: it applies everything to an empty database, runs the tests in `supabase/tests/`, and refuses an edit to a change that was applied, or the loss of something the live site names. `scripts/release.ts` applies changes to the real database before it publishes. An undo leaves the database alone, which is safe only because changes add and do not remove.
+
 ## Make a version of Foundations
 
 Once, before the first: in GitHub's **Settings**, **Secrets and variables**, **Actions**, add a variable named `SITE_URL` with the `.netlify.app` address of Foundations' own Netlify project. `site.config.ts` keeps `https://example.org`, because every new site starts as a copy of it.
 
-1. Put what changed in `CHANGELOG.md`, and the same version in `foundations.json` and `package.json`.
+1. In `CHANGELOG.md`, move the lines under **Unreleased** to a heading with the new version, and leave **Unreleased** empty for what comes next. Put the same version in `foundations.json` and `package.json`.
 2. Merge it, then release it, so `production` has the workflows that sites call.
 3. Make the tag, such as `v1.1.0`, on that commit. Sites find versions by their tags.
 

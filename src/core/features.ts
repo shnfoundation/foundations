@@ -12,6 +12,8 @@ export interface FeaturePage {
   server?: boolean
   /** Only people with this role or a higher one may open it. Needs sign-in and a database. */
   role?: Role
+  /** Left out of the sitemap, for a page that only makes sense after something else, such as a thank-you page. */
+  unlisted?: boolean
 }
 
 export interface FeatureSection {
@@ -38,6 +40,8 @@ export interface Feature {
   /** Keys this feature needs, as rules for Astro's env.schema. */
   env?: EnvRules
   menu?: MenuItem[]
+  /** Something small for every page: an Astro file for the end of its head, and one for the end of its content, above the footer. */
+  everyPage?: { head?: string | URL; end?: string | URL }
   sections?: FeatureSection[]
   /** Folders of database changes this feature brings. */
   migrations?: (string | URL)[]
