@@ -75,7 +75,8 @@ describe('every switch on', () => {
     console.log(`With every switch on, the home page's own scripts are ${size} bytes compressed`)
     // What a person accepts by making an account, under Clerk's form, as well as in the footer.
     for (const page of ['sign-in', 'sign-up'])
-      expect(site.read(`dist/${page}/index.html`).match(/href="\/terms\/"/g)).toHaveLength(2)
+      for (const legal of ['privacy', 'terms'])
+        expect(site.read(`dist/${page}/index.html`).split(`href="/${legal}/"`)).toHaveLength(3)
     const map = site.read('dist/sitemap-0.xml')
     expect(map).toContain('/about/')
     expect(map).not.toMatch(/account|admin|offline|contact\/sen/)
