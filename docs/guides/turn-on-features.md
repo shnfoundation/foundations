@@ -41,6 +41,8 @@ Your test site and your real site must not share keys or data. In Netlify, each 
 
 ## Sign-in and roles
 
+Step by step, from no account to the real site: [Set up Clerk](clerk.md), then [Set up Supabase](supabase.md).
+
 People can sign in, and each has a role: member, admin or super admin. You need an account at [Clerk](https://clerk.com), which signs people in, and at [Supabase](https://supabase.com), which remembers their role.
 
 1. Make a project in each.
@@ -63,6 +65,8 @@ For the real site, do this again with a second Supabase project and Clerk's prod
 
 ## A contact form
 
+Step by step: [Set up Resend](resend.md).
+
 Messages arrive at `contact.email` in `site.config.ts`. You need an account at [Resend](https://resend.com) and a domain you verified there.
 
 1. Set `email: 'resend'`.
@@ -71,6 +75,8 @@ Messages arrive at `contact.email` in `site.config.ts`. You need an account at [
 Without it, your contact page keeps showing your address and phone.
 
 ## Error reports
+
+Step by step: [Set up Axiom](axiom.md).
 
 When a page fails, the visitor sees a number they can tell you. Search for it in [Axiom](https://axiom.co) to see what went wrong. Passwords, keys and email addresses are taken out first.
 

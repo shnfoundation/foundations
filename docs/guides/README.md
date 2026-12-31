@@ -12,6 +12,13 @@ You can run your whole site by telling an agent, such as Claude Code, what you w
 | Put changes on the real site                | "Release the site"                        | [Test and release](test-and-release.md) |
 | Get the newest version of Foundations       | "Update my site"                          | [Upgrade](upgrade.md)                   |
 
+Each service an extra uses has its own guide, from no account to working on the real site:
+
+- [Clerk](clerk.md), for sign-in
+- [Supabase](supabase.md), for the database and roles
+- [Resend](resend.md), for the contact form
+- [Axiom](axiom.md), for error reports
+
 Some words you will see:
 
 - **GitHub** keeps every version of your site, so nothing is ever lost.
