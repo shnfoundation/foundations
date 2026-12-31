@@ -1,0 +1,89 @@
+# Set up Supabase
+
+Supabase is the database. It remembers each person's role. You need it together with [Clerk](clerk.md), which signs people in. Set up Clerk's test side first: step 3 below needs it.
+
+You make two projects: one for testing, one for the real site. Never share one between them. A project may add a monthly cost, so look at the prices first. The free plan has no automatic backups, and pauses a project that nobody has used for a while.
+
+## 1. Make an account
+
+Sign up at [supabase.com](https://supabase.com).
+
+## 2. Make the test project
+
+1. Click **New project**.
+2. Name it for what it is, such as `my-site-test`.
+3. Make a database password, and save it in your password manager. You need it later. On a Mac, this makes one and copies it without showing it:
+
+   ```bash
+   openssl rand -hex 24 | pbcopy
+   ```
+
+4. Keep the region Supabase recommends, or pick the one nearest your visitors.
+5. Leave the Data API on. The site cannot work without it. Turn on row-level security for new tables: each new table then stays locked until a rule opens it.
+6. Click **Create new project** and wait a minute or two.
+
+## 3. Set up the database
+
+Do this once on each new project.
+
+1. Open **SQL Editor**.
+2. Paste everything in `supabase/setup.sql` and click **Run**.
+
+Or your agent can run it with the Supabase command line, after you have run `supabase login`. `<ref>` is the code after `/project/` in the project's web address:
+
+```bash
+supabase db query --linked --project-ref <ref> -f supabase/setup.sql
+```
+
+To check, open **Table Editor**. There is a `profiles` table, marked as having row-level security.
+
+Running it a second time stops with an "already exists" error and changes nothing.
+
+## 4. Let Clerk's sign-ins in
+
+1. In Clerk, open [the Supabase setup page](https://dashboard.clerk.com/setup/supabase), choose **Activate Supabase integration**, and copy the domain it shows.
+2. In Supabase, open **Authentication**, **Sign In / Providers**, **Third-Party Auth**, add **Clerk**, and paste the domain.
+
+## 5. Put the keys in
+
+| Key                        | Where it is in Supabase                                              |
+| -------------------------- | -------------------------------------------------------------------- |
+| `SUPABASE_URL`             | **Project Settings**, **Data API**. Stop at `.co`: no `/rest/v1`     |
+| `SUPABASE_PUBLISHABLE_KEY` | **Project Settings**, **API Keys**. It starts with `sb_publishable_` |
+
+**Never use the secret key**, the one that starts `sb_secret_`. It can do anything. The site refuses it.
+
+The test project's two values go in two places:
+
+- **On your computer,** in the file named `.env`. Copy `.env.example` to start. It is hidden: in Finder, press **Command + Shift + period**.
+- **In Netlify,** under **Project configuration**, **Environment variables**, for **Deploy Previews** and **Branch deploys**.
+
+Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn on extras](turn-on-features.md).
+
+## 6. Check it
+
+1. Run `npm run status`. It reads `.env` only, not Netlify.
+2. Run `npm run dev`, open `/sign-up/` and make an account. You land on **Your account** with the role **Member**.
+3. On that page, open **Setting up this site?** and copy the line.
+4. In Supabase, check the project name at the top, open **SQL Editor**, paste the line and click **Run**. "Success. No rows returned" is normal.
+5. Reload the page. The role now says **Super admin**.
+
+## 7. The real site
+
+1. Make a second project, such as `my-site-real`, and do steps 3 and 4 on it. In step 4, use the domain from Clerk's **Production** side.
+2. In Netlify, add its two values for **Production** only. Keep `.env` on the test project.
+3. Publish a new deploy, sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
+
+Later database changes: see "Database changes" in [Turn on extras](turn-on-features.md#database-changes).
+
+## Common traps
+
+| What happens                                 | Why, and what to do                                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| The keys are in, and nothing changed         | A feature also needs its switch in the settings.                                                     |
+| The build says `SUPABASE_URL` is missing     | Netlify has no value for that kind of deploy. Production and test deploys each need their own.       |
+| Netlify still behaves as before              | A new value is used from the next deploy on. Publish one.                                            |
+| Sign-in works, but the account page does not | The Clerk domain in step 4 is missing or is the other side's, or step 3 was not run on this project. |
+| GitHub's check fails after you turn it on    | A known problem: see [the note in the Clerk guide](clerk.md#githubs-check).                          |
+
+If a database password or token leaks, change it in Supabase at once.
