@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 22
           cache: npm
       - run: npm ci
       - id: look
@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 22
           # This job holds a password, so it takes nothing from a cache that other jobs can fill.
           package-manager-cache: false
       - run: npm ci

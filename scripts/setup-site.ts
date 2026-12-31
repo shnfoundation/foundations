@@ -14,6 +14,7 @@ const ONLY_FOUNDATIONS = [
   'docs/devrelay',
   '.claude/skills/build-story',
   '.github/build-notes.test.ts',
+  '.github/node-version.test.ts',
   '.github/pull_request_template.md',
   '.github/dependabot.yml',
   'CHANGELOG.md',

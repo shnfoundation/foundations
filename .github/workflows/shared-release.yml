@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 22
           # This job may write, so it takes nothing from a cache that other jobs can fill.
           package-manager-cache: false
       - run: npm ci
