@@ -23,7 +23,13 @@ auth=clerk,database=supabase,admin=true,logging=axiom,email=resend,contact.email
 - Each extra still needs its keys. A wrong name, a wrong value or a missing key stops the build and says which.
 - `email` needs `contact.email`, here or in `site.config.ts`. It is shown on your contact page.
 - Publish a new deploy after you change it.
-- GitHub does not see this variable. With `database: false` in `site.config.ts`, a release does not apply database changes: run `supabase/setup.sql` or the new files in `supabase/migrations/` yourself, in Supabase's SQL Editor, **before** you release. The release lists new ones.
+- GitHub does not see this variable. With `database: false` in `site.config.ts`, a release does not apply database changes, so you do, in Supabase's SQL Editor, **before** you release. Choose **Show what would go live** first: it lists new ones.
+  - A new database: run `supabase/setup.sql` once.
+  - Later, for each new file in `supabase/migrations/`, such as `20270101120000_add_nickname.sql`: run the file, then run this line, with the number and the name from the file's name. Without it, a release that applies changes for you later would run the file again and fail.
+
+    ```sql
+    insert into supabase_migrations.schema_migrations (version, name) values ('20270101120000', 'add_nickname');
+    ```
 
 ## Test keys and real keys
 

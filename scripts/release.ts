@@ -54,7 +54,7 @@ await main(async () => {
   // This runs on GitHub, which does not see the host's SITE_SWITCHES.
   if (!config.database && next.migrations.length)
     say(
-      `**Database changes that are not applied for you**\n\n${next.migrations.map(m => `- ${m}`).join('\n')}\n\nIf your database is switched on with SITE_SWITCHES, run these by hand in your real database before you release.\n`,
+      `**Database changes that are not applied for you**\n\n${next.migrations.map(m => `- ${m}`).join('\n')}\n\nIf your database is switched on with SITE_SWITCHES, run these by hand in your real database before you release, and record each one. See docs/guides/turn-on-features.md, "Turn on for one site only".\n`,
     )
   // Only when this release changes the database. Any other release needs no database password.
   const database =
