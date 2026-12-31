@@ -26,6 +26,12 @@ What is here already:
 - Skills that set up a site and change its menu, hours, words and look from a plain request (`.claude/skills/`).
 - Guides with the same steps for people (`docs/guides/`).
 
+Three briefs go with this plan:
+
+- [A site's own workflow](https://github.com/shnfoundation/foundations/blob/main/docs/devrelay/2026-12-30-foundations-own-workflow-brief.md), which is step 6
+- [Safe updates](https://github.com/shnfoundation/foundations/blob/main/docs/devrelay/2026-12-30-foundations-safe-updates-brief.md)
+- [More hosts](https://github.com/shnfoundation/foundations/blob/main/docs/devrelay/2026-12-30-foundations-more-hosts-brief.md)
+
 What is waiting:
 
 - Sign-in, roles, the database and the `/admin/` page are in [pull request 10](https://github.com/shnfoundation/foundations/pull/10), which is not merged. It also changes `README.md`.
@@ -43,16 +49,32 @@ Risks:
 - **We ask for donations and never require one.** Nothing is locked or held back without it.
 - **People can give on GitHub or on Zeffy.** GitHub's Sponsor button can list both.
 - **The free version has no support.** Anyone may open an issue. We decide which ones we address, and promise no reply, fix or date. Custom fixes are paid work.
-- **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases, and guides them step by step. It has its own brief. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
+- **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases, and guides them step by step. Every new site gets it during setup, unless its owner opts out. It has its own brief. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
 - **Updates are optional and come from Foundations.** They are separate from the workflow. Nothing updates by itself. An owner asks the `upgrade-site` skill, which checks the new version first, tries it on a throwaway copy, and updates only if both pass. That change has its own brief. An upgrade never touches `.github/workflows/`.
 - **Owners can hide the donation request** in the admin area.
 - **No tax claims.** The donation request does not say gifts are tax-deductible until an accountant confirms what we may say.
+
+## README words
+
+A draft to build from. The final words for the README, the guides and the admin area are settled before release.
+
+```text
+Foundations is free and open source. Anyone can use it.
+
+Hosting and services are yours. Many have free plans. A site people rely on may need paid ones, which you pay to those companies directly.
+
+If you use Foundations, please donate to support it.
+
+Support is not included. You can open an issue, but we decide which ones we address and can't promise a reply or a fix. Custom fixes are paid work.
+
+Need help installing, or want more? See our services.
+```
 
 ## Files
 
 - README.md (modified) — free version, costs, donations, support and a help link
 - .github/FUNDING.yml (new) — the Sponsor button, only in this repository
-- scripts/setup-site.ts (modified) — removes the Sponsor button from a new site
+- scripts/setup-site.ts (modified) — removes the Sponsor button from a new site, and gives it its own workflow unless the owner opts out
 - docs/guides/set-up.md (modified) — costs, backups and the donation request
 - docs/guides/README.md (modified) — links to the new guides
 - docs/guides/back-up-and-restore.md (new) — the restore steps
@@ -74,11 +96,11 @@ Risks:
 
 ### Before merging
 
-- [ ] Read the donation and support words in the README. Why you: they are public promises made in your name. Confirm: say "the words are right".
+- [ ] Settle the final words for the README, the guides and the donation request before release. Why you: they are public promises made in your name. Confirm: say "the words are right".
 
 ## Steps
 
-1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." End with a "Need help installing, or want more?" link. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get and how to donate.
+1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." End with a "Need help installing, or want more?" link. Start from README words above. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get and how to donate.
 2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and have `scripts/setup-site.ts` remove it from a new site. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
 3. Add the costs, the donation request and a warning that Supabase's free plan has no backups to `docs/guides/set-up.md`. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows all three, and the backup warning comes before the step that turns on a database.
 4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
