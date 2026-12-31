@@ -6,6 +6,17 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- The switches from part 1 now have something behind them. All are still off until you turn them on. (#10)
+- Sign-in with Clerk, and roles in Supabase: member, admin and super admin (#10)
+- An account page, and staff screens to see people and change roles (#10)
+- A contact form that works without scripts, with email through Resend (#10)
+- Error reports in Axiom, with a number that a visitor can quote. A page that fails now shows that number. (#10)
+- Install on a phone, with pages that open without a connection (#10)
+- Database changes are proven on their pull request, applied to the test database on merge, and to the real one before a release (#10)
+- A site made before this that gets a database needs two files: copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/` (#10)
+- The `turn-on-features` skill and its guide (#10)
+- The short messages when a page fails, needs sign-in or is refused are now in `src/content/words.json`, so a site can translate them (#10)
+- Fixed: a button in a form, such as `<Button type="submit">`, did nothing when pressed (#10)
 - Every pull request now adds a line here, and a check asks for it (#17)
 - Plans for the free version, a site's own workflow, safer updates and more hosts (#16)
 - Foundations' own pages are about Foundations. Setting up a new copy swaps in a sample organization. (#15)
@@ -17,22 +28,6 @@ Merged since part 1 (#5).
 - The plan for foundations.shninc.dev, and how to write and say SHN Inc. (#9)
 - Claude reviews pull requests, and answers when it is mentioned on GitHub (#8)
 - The build story covers pull requests 3, 4 and 5 (#7)
-
-## 1.1.0, not released yet
-
-The extras that 1.0.0 had switches for. All are still off until you turn them on.
-
-- Sign-in with Clerk, and roles in Supabase: member, admin and super admin
-- An account page, and staff screens to see people and change roles
-- A contact form that works without scripts, with email through Resend
-- Error reports in Axiom, with a number that a visitor can quote. A page that fails now shows that number.
-- Install on a phone, with pages that open without a connection
-- Database changes are proven on their pull request, applied to the test database on merge, and to the real one before a release
-- The `turn-on-features` skill and its guide
-- The short messages when a page fails, needs sign-in or is refused are now in `src/content/words.json`, so a site can translate them
-- Fixed: a button in a form, such as `<Button type="submit">`, did nothing when pressed
-
-If your site was made with 1.0.0 and gets a database, copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/`.
 
 ## 1.0.0, not released yet
 
