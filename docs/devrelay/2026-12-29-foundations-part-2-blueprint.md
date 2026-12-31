@@ -6,12 +6,12 @@ difficulty: High
 due: none
 part: 2 of 2
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 branch: claude/heuristic-panini-5c452d
 repo: shnfoundation/foundations
 issue: https://github.com/shnfoundation/foundations/issues/2
 artifact: c2568728-8bfb-432f-a2a4-aa03e90e282a
-published: 50ac5a38e063
+published: e42b0e3216e7
 ---
 
 # Blueprint: Foundations part 2, sign-in, data and extras when a site needs them
@@ -86,7 +86,8 @@ Risk:
 ### Before starting
 
 - [x] Create test projects in Clerk and Supabase, connect them with Clerk's Supabase setup page, and put the keys in your local `.env`. Why you: the accounts are yours. Blocks: step 2. Confirm: say "Clerk and Supabase are connected".
-- [ ] Create a test Axiom dataset and a Resend key with a verified sending address, and put them in your local `.env`. Why you: the accounts are yours. Blocks: step 12. Confirm: say "Axiom and email are set".
+- [x] Create a test Axiom dataset and a Resend key with a verified sending address, and put them in your local `.env`. Why you: the accounts are yours. Blocks: step 12. Confirm: say "Axiom and email are set".
+  Done on the user's report of 2026-12-31, not re-tested: Axiom is set, and a test email arrived and its sender was verified on 2026-12-30. The sender in the local `.env` may still be the default one.
 - [ ] Create separate Supabase projects for staging and production, and add both database passwords and a Supabase access token as GitHub secrets. Check the cost of a second project on your plan first. Why you: the account and its passwords are yours. Blocks: step 9. Confirm: say "the database secrets are set".
 
 ### Before merging
