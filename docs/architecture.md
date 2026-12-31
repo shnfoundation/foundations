@@ -223,7 +223,7 @@ The first React component on a page adds React itself, about 65 KB compressed. T
 
 Once, before the first: in GitHub's **Settings**, **Secrets and variables**, **Actions**, add a variable named `SITE_URL` with the `.netlify.app` address of Foundations' own Netlify project. `site.config.ts` keeps `https://example.org`, because every new site starts as a copy of it.
 
-1. Put what changed in `CHANGELOG.md`, and the same version in `foundations.json` and `package.json`.
+1. In `CHANGELOG.md`, move the lines under **Unreleased** to a heading with the new version, and leave **Unreleased** empty for what comes next. Put the same version in `foundations.json` and `package.json`.
 2. Merge it, then release it, so `production` has the workflows that sites call.
 3. Make the tag, such as `v1.1.0`, on that commit. Sites find versions by their tags.
 
