@@ -2,6 +2,10 @@
 
 Everything here is off until you want it. Tell your agent "turn on sign-in", or follow these steps.
 
+**A feature needs both its switch and its keys.** Keys alone turn nothing on, and a switch without keys stops the build.
+
+**Which switch?** A site with its own copy of the code changes `site.config.ts`. A site that shares the template's code, such as the template's own live site, is switched on with the `SITE_SWITCHES` variable, **never** by editing the template's `site.config.ts`. The template stays all off, because every new copy starts from it. See [Turn on for one site only](#turn-on-for-one-site-only).
+
 Every extra works the same way:
 
 1. Change its line in `site.config.ts`.
