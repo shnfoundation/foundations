@@ -2,6 +2,8 @@
 
 Refs #
 
+<!-- Add a line under Unreleased in CHANGELOG.md too. A check asks for it. -->
+
 ## Build notes
 
 <!--
