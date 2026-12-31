@@ -7,7 +7,7 @@ import type { AstroIntegration, AstroUserConfig } from 'astro'
 import { mergeConfig } from 'astro/config'
 import { loadEnv } from 'vite'
 import { roles } from '../adapters/auth/contract.ts'
-import { type Stage, checkEnv, isPlaceholder, readStage } from './config/env.ts'
+import { type Stage, checkEnv, isPlaceholder, readSite, readStage } from './config/env.ts'
 import {
   type AdapterKind,
   type EnvRules,
@@ -15,7 +15,7 @@ import {
   adapterKinds,
   providers,
 } from './config/providers.ts'
-import { type Site, SettingsError, adapterFolder, checkSite, isOn } from './config/site.ts'
+import { type Site, SettingsError, adapterFolder, isOn } from './config/site.ts'
 import type { Feature } from './features.ts'
 
 /** What `src/site/astro.ts` may hold: any Astro setting, and features from other packages. */
@@ -175,7 +175,7 @@ export const needsServer = (features: Feature[]): boolean =>
 
 /** Turns the settings file and the site's own additions into an Astro configuration. */
 export async function foundations(config: unknown, extension: SiteExtension = {}): Promise<AstroUserConfig> {
-  const site = checkSite(config)
+  const site = readSite(config, loadEnv('production', fileURLToPath(root), ''))
   const { features: added = [], ...own } = extension
   const { features, settings } = chooseFeatures(site, await builtInFeatures(), added)
   const stage = readStage(process.env)

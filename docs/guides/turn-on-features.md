@@ -11,6 +11,20 @@ Every extra works the same way:
 
 The services below have their own prices. Look at them first.
 
+## Turn on for one site only
+
+To turn extras on for one deployed site and leave `site.config.ts` as it is, add the variable `SITE_SWITCHES` in Netlify, under **Environment variables**, with a value for **Production** only. For example:
+
+```
+auth=clerk,database=supabase,admin=true,logging=axiom,email=resend,contact.email=hello@example.org
+```
+
+- The names are `auth`, `database`, `logging`, `email`, `pwa`, `admin` and `contact.email`. What you do not name stays as `site.config.ts` has it.
+- Each extra still needs its keys. A wrong name, a wrong value or a missing key stops the build and says which.
+- `email` needs `contact.email`, here or in `site.config.ts`. It is shown on your contact page.
+- Publish a new deploy after you change it.
+- GitHub does not see this variable. With `database: false` in `site.config.ts`, a release does not apply database changes: run `supabase/setup.sql` or the new files in `supabase/migrations/` yourself, in Supabase's SQL Editor, **before** you release. The release lists new ones.
+
 ## Test keys and real keys
 
 Your test site and your real site must not share keys or data. In Netlify, each variable can have one value for **Production** and another for **Branch deploys** and **Deploy Previews**. Put real keys only in Production. A test site that is given a live Clerk key refuses to build.
