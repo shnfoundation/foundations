@@ -32,7 +32,7 @@ What is waiting:
 
 Risks:
 
-- **A site still calls this repository after it moves.** The workflows in `scripts/site-files/workflows/` call the shared ones here, so a moved site would depend on us. Step 6 removes that.
+- **A site still calls this repository after it moves.** The workflows in `scripts/site-files/workflows/` call the shared ones here, so a moved site would depend on us, and a change we release runs in it at once. Step 6 removes that.
 - **Sign-in accounts are not in the database backup.** Clerk holds them, so a restore can bring back roles that no longer match. Step 4 checks this.
 - **Moving accounts is not proven.** We have not shown that members keep their sign-ins when Netlify, Supabase and Clerk move. Step 5 finds out.
 
@@ -42,7 +42,9 @@ Risks:
 - **We ask for donations and never require one.** Nothing is locked or held back without it.
 - **People can give on GitHub or on Zeffy.** GitHub's Sponsor button can list both.
 - **The free version has no support.** Anyone may open an issue. We decide which ones we address, and promise no reply, fix or date. Custom fixes are paid work.
-- **A site that leaves gets its own copy** of everything it runs on, and calls nothing of ours. Its owner then takes updates themselves.
+- **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
+- **Upgrading is separate from the workflow.** An owner upgrades when they want to, by asking the `upgrade-site` skill or running `npm run upgrade`. An upgrade never touches `.github/workflows/`.
+- **Owners can hide the donation request** in the admin area.
 - **No tax claims.** The donation request does not say gifts are tax-deductible until an accountant confirms what we may say.
 
 ## Files
@@ -54,7 +56,8 @@ Risks:
 - docs/guides/back-up-and-restore.md (new) — the restore steps
 - docs/guides/move-your-site.md (new) — moving a site to other accounts
 - docs/guides/checklist.md (new) — what the owner does, in plain words
-- scripts/ and scripts/site-files/workflows/ (modified) — a way to give a site its own workflows
+- .claude/skills/own-workflow/SKILL.md (new) — sets up a site's own basic workflow
+- scripts/own-workflow.ts and scripts/site-files/basic-workflow/ (new) — the script the skill runs, and the basic files
 - src/features/admin/ and src/content/words.json (modified) — the request in the admin area
 
 ## Developer Handoff
@@ -76,8 +79,8 @@ Risks:
 2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link. Why: moves "both ways to donate open the right page". Verify: the repository shows a Sponsor button that lists both, and each opens the right page.
 3. Add the costs, the donation request and a warning that Supabase's free plan has no backups to `docs/guides/set-up.md`. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows all three, and the backup warning comes before the step that turns on a database.
 4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
-5. Write `docs/guides/move-your-site.md` and try it on our own test site: transfer or rebuild the repository, site, database and sign-in in the new owner's accounts; delete our secrets, deploy keys and webhooks; change every key and password; then remove our access. Why: moves "a moved site keeps its members and lets nobody from SHN Inc. in". Verify: after the move a member signs in, a release works, the member lists show none of our people, and our old keys are refused.
-6. Add a way to give a site its own copies of the shared workflows, and make an upgrade keep them. Why: moves "a moved site calls nothing in this repository"; an upgrade could put the calls back. Verify: on a moved site, a search of `.github/workflows/` finds no `shnfoundation/foundations`, both before and after `npm run upgrade`, and its checks and release still run.
+5. Write `docs/guides/move-your-site.md` and try it on our own test site: transfer or rebuild the repository, site, database and sign-in in the new owner's accounts; delete our secrets, deploy keys and webhooks; change every key and password; give it its own workflow with the step 6 skill; then remove our access. Why: moves "a moved site keeps its members and lets nobody from SHN Inc. in". Verify: after the move a member signs in, a release works, the member lists show none of our people, and our old keys are refused.
+6. Add an `own-workflow` skill, with a script it runs, that writes a basic workflow into the owner's repository: one file that checks every change, and one that releases to the real site or undoes a release. It first checks that the agent may change workflow files, removes the files that call this repository, and opens a pull request for the owner to read. Why: moves "a site with its own workflow calls nothing in this repository"; it lets an owner run without us. Verify: on our test site, after the skill runs, a search of `.github/workflows/` finds no `shnfoundation/foundations`, a broken change fails its check, a release and an undo both work, and `npm run upgrade` still brings a newer version and leaves the workflow files as they were.
 7. Add the donation request to the admin area, with its words in `src/content/words.json` and a setting that hides it. Why: moves "an admin sees the donation request and can hide it". Verify: an admin sees it, a member cannot open the page, and hiding it removes it after the next build.
 8. Write `docs/guides/checklist.md`, then set up our own test site twice by hand from the guides and record how long each setup took. Why: moves "someone who is not a developer finishes unaided"; the times show what a setup really takes. Verify: in both its test and real versions an admin signs in and changes a role, an ordinary user is refused `/admin/`, a release with a database change reaches the real database, and both times are written down.
 
@@ -87,7 +90,7 @@ Risks:
 - [ ] Both ways to donate open the right page from the repository.
 - [ ] Restoring yesterday's backup by the written steps brings back its records and roles, and people can still sign in.
 - [ ] A moved site keeps its members' sign-ins and lets nobody from SHN Inc. in.
-- [ ] A moved site calls nothing in this repository, also after an upgrade.
+- [ ] A site with its own workflow calls nothing in this repository, can still release and undo, and can still upgrade when its owner asks.
 - [ ] An admin sees the donation request in the admin area and can hide it.
 - [ ] Someone who is not a developer finishes the checklist unaided.
 - [ ] `npm run check`, `npm run test:ui` and `npm run test:builds` exit 0.
