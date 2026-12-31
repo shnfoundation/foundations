@@ -92,3 +92,10 @@ test('a video loads nothing from YouTube until someone plays it', async ({ page 
   await expect(page.locator('iframe[title="A test video"]')).toBeVisible()
   expect(asked[0]).toContain('youtube-nocookie.com/embed/M7lc1UVf-VE')
 })
+
+test('the footer links to the privacy policy and terms', async ({ page }) => {
+  await page.goto('/')
+  for (const path of ['/privacy/', '/terms/'])
+    if ((await page.request.get(path)).ok())
+      await expect(page.locator(`footer a[href="${path}"]`)).toBeVisible()
+})

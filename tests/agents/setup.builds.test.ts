@@ -70,7 +70,13 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
   expect(site.has('src/content/posts/meet-foundations.md')).toBe(false)
   expect(site.has('src/content/images/market-day.webp')).toBe(true)
   expect(site.has('src/site/sample')).toBe(false)
-  for (const file of ['pages/features.mdx', 'pages/install.mdx', 'posts/what-is-coming.md'])
+  for (const file of [
+    'pages/features.mdx',
+    'pages/install.mdx',
+    'pages/privacy.mdx',
+    'pages/terms.mdx',
+    'posts/what-is-coming.md',
+  ])
     expect(site.has(`src/content/${file}`), file).toBe(false)
   const sampled = await site.astro('build')
   expect(sampled.code, sampled.output).toBe(0)
@@ -115,7 +121,10 @@ it.each([
 ])('keeps every word after %s', async (_what, file, from, to, saved) => {
   site = new SiteCopy({ keep: true })
   site.write('.github/build-notes.mjs', 'x\n')
+  site.write('src/content/pages/privacy.mdx', 'Foundations own\n')
+  site.write('src/content/pages/terms.mdx', 'Foundations own\n')
   await save()
+  site.write('src/content/pages/terms.mdx', 'Ours\n')
   site.edit(file, from, to)
   if (saved) await commit()
   const mine = site.read(file)
@@ -126,6 +135,9 @@ it.each([
   expect(site.read(file)).toBe(mine)
   expect(site.read('src/content/pages/home.mdx')).toBe(home)
   expect(site.has('src/content/posts/meet-foundations.md')).toBe(true)
+  // Foundations' privacy policy never stays on someone else's site. Terms they rewrote are theirs.
+  expect(site.has('src/content/pages/privacy.mdx')).toBe(false)
+  expect(site.read('src/content/pages/terms.mdx')).toBe('Ours\n')
 })
 
 it('keeps a post the owner added, and copes with a folder they emptied', async () => {
