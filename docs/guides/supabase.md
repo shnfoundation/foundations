@@ -60,7 +60,7 @@ The test project's two values go in two places:
 - **On your computer,** in the file named `.env`. If you have no `.env` yet, copy `.env.example`; if you have one, add to it. It is hidden: in Finder, press **Command + Shift + period**.
 - **In Netlify,** under **Project configuration**, **Environment variables**, for **Deploy Previews** and **Branch deploys**.
 
-Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn on extras](turn-on-features.md).
+Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn on extras](turn-on-features.md). **A site that shares the template's code** never changes `site.config.ts`: set `auth=clerk,database=supabase` in the `SITE_SWITCHES` variable instead, as [Turn on for one site only](turn-on-features.md#turn-on-for-one-site-only) says.
 
 ## 6. Check it
 
@@ -75,8 +75,8 @@ Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn
 
 1. Make a second project, such as `my-site-real`, and do steps 3 and 4 on it. In step 4, use the domain from Clerk's **Production** side.
 2. In Netlify, add its two values for **Production** only. Keep `.env` on the test project.
-3. Before the first release, give GitHub the two project IDs, both database passwords and an access token: [Database changes](turn-on-features.md#database-changes). Without them the release stops with "Nothing was changed".
-4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **Today a release stops here:** see [GitHub's check](clerk.md#githubs-check).
+3. Before the first release, give GitHub the two project IDs, both database passwords and an access token: [Database changes](turn-on-features.md#database-changes). Without them the release stops with "Nothing was changed". With `SITE_SWITCHES` instead, skip this: GitHub changes no database for you, so you do, as [Turn on for one site only](turn-on-features.md#turn-on-for-one-site-only) says.
+4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check).
 5. Sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
 
 ## Common traps

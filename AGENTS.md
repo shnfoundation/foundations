@@ -29,6 +29,7 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 - Read `docs/architecture.md` first.
 - `npm run check` must pass. After a change to how pages look or work, run `npm run test:ui` too. After a change to how settings, providers or features work, run `npm run test:builds`. That one is for Foundations itself: it expects Foundations' own content, so it fails in a site. After a change to sign-in, the database or its releases, run `npm run test:database`. It needs Docker and the Supabase command line.
 - After a change to a section, run `npm run sections`. After a new file in `supabase/migrations/`, run `node scripts/setup-sql.ts`. After a change to `src/content.config.ts`, run `npm run content:check -- --update-spec`.
+- In Foundations itself, never turn extras on in `site.config.ts`: a deployed site uses the `SITE_SWITCHES` variable, and each extra still needs its keys. See "Turn on for one site only" in `docs/guides/turn-on-features.md`.
 - TypeScript is strict. No `any`.
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
 - Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.

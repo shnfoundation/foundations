@@ -30,7 +30,7 @@ In **API Keys**, create two keys, each with **Sending access** only, limited to 
 
 1. Put the test key and `EMAIL_FROM` in the file named `.env` on your computer. If you have no `.env` yet, copy `.env.example`; if you have one, add to it.
 2. In Netlify, under **Project configuration**, **Environment variables**, add both for **Deploy Previews** and **Branch deploys**. Tick **Contains secret values** for the key.
-3. In `site.config.ts`, set `email: 'resend'` and check `contact.email`. See [Turn on extras](turn-on-features.md).
+3. In `site.config.ts`, set `email: 'resend'` and check `contact.email`. See [Turn on extras](turn-on-features.md). **A site that shares the template's code** never changes `site.config.ts`: set `email=resend` in the `SITE_SWITCHES` variable instead, as [Turn on for one site only](turn-on-features.md#turn-on-for-one-site-only) says.
 4. `npm run` commands need the site [on your computer](set-up.md#working-on-your-own-computer), or your agent can run them. Run `npm run status`, then `npm run dev`. Send a message from the contact page. Look in the inbox of `contact.email`, and in spam.
 5. Put the switch live: ask your agent to merge the `site.config.ts` change into `main`. That updates the test site. Add its test keys in Netlify first, or the build stops. Then send one from your test site.
 
@@ -38,7 +38,7 @@ In **API Keys**, create two keys, each with **Sending access** only, limited to 
 
 ## 5. The real site
 
-In Netlify, add the real key and `EMAIL_FROM` for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **Today a release stops here:** see [GitHub's check](clerk.md#githubs-check). Send a message from the real contact page, and check it arrives. Replying to it writes to the visitor.
+In Netlify, add the real key and `EMAIL_FROM` for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check). Send a message from the real contact page, and check it arrives. Replying to it writes to the visitor.
 
 ## Common traps
 

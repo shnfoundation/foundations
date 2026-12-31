@@ -110,21 +110,27 @@ const describe = (issue: z.core.$ZodIssue): string[] => {
   return [`${at || 'the settings'}: ${issue.message}`]
 }
 
-export function checkSite(config: unknown): Site {
+export function checkSite(config: unknown, where?: string): Site {
   const result = schema.safeParse(config, { reportInput: true })
-  if (!result.success) throw new SettingsError(result.error.issues.flatMap(describe))
+  if (!result.success) throw new SettingsError(result.error.issues.flatMap(describe), where)
   const site = result.data
   if (site.admin) {
     const off = (['auth', 'database'] as const).filter(k => !site[k])
     if (off.length)
-      throw new SettingsError([
-        `admin is on, but ${off.join(' and ')} ${off.length > 1 ? 'are' : 'is'} off. Staff screens need both sign-in (auth) and a database, or anyone could open them.`,
-      ])
+      throw new SettingsError(
+        [
+          `admin is on, but ${off.join(' and ')} ${off.length > 1 ? 'are' : 'is'} off. Staff screens need both sign-in (auth) and a database, or anyone could open them.`,
+        ],
+        where,
+      )
   }
   if (site.email && !site.contact.email)
-    throw new SettingsError([
-      'email is on, but contact.email is not set. It is the address that messages from the contact form go to.',
-    ])
+    throw new SettingsError(
+      [
+        'email is on, but contact.email is not set. It is the address that messages from the contact form go to.',
+      ],
+      where,
+    )
   return site
 }
 

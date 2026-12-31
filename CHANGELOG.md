@@ -7,6 +7,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 Merged since part 1 (#5).
 
 - Setup guides for Clerk, Supabase, Resend and Axiom, each from no account to working on the real site (#20)
+- One deployed site can turn extras on from its hosting settings, with `SITE_SWITCHES`, and leave `site.config.ts` as it is (#19)
 - Node 22.23.4 or newer is enough: `.nvmrc` is gone, so a version switcher no longer asks you to install that exact version (#18)
 - The switches from part 1 now have something behind them. All are still off until you turn them on. (#10)
 - Sign-in with Clerk, and roles in Supabase: member, admin and super admin (#10)
