@@ -42,8 +42,8 @@ Risks:
 - **We ask for donations and never require one.** Nothing is locked or held back without it.
 - **People can give on GitHub or on Zeffy.** GitHub's Sponsor button can list both.
 - **The free version has no support.** Anyone may open an issue. We decide which ones we address, and promise no reply, fix or date. Custom fixes are paid work.
-- **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
-- **Upgrading is separate from the workflow.** An owner upgrades when they want to, by asking the `upgrade-site` skill or running `npm run upgrade`. An upgrade never touches `.github/workflows/`.
+- **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases, and guides them step by step. It has its own brief. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
+- **Updates are optional and come from Foundations.** They are separate from the workflow. An owner upgrades when they want to, by asking the `upgrade-site` skill or running `npm run upgrade`. An upgrade never touches `.github/workflows/`.
 - **Owners can hide the donation request** in the admin area.
 - **No tax claims.** The donation request does not say gifts are tax-deductible until an accountant confirms what we may say.
 
