@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SiteCopy, project } from '../foundation/site-copy.ts'
+import { standInKeys } from '../foundation/stand-in-keys.ts'
 
 const site = new SiteCopy({ keep: true })
 const stop = () => {
@@ -33,7 +34,12 @@ site.write(
 )
 
 rmSync(join(site.dir, 'dist'), { recursive: true, force: true })
-const { code, output } = await site.astro('build')
+// A site may have extras on, and the copy has no .env file. SITE_SWITCHES tries them without changing a file.
+const { SITE_SWITCHES = '' } = process.env
+const { code, output } = await site.run(join(site.dir, 'node_modules/.bin/astro'), ['build'], {
+  ...standInKeys,
+  SITE_SWITCHES,
+})
 if (code) {
   console.error(output)
   site.remove()
@@ -52,7 +58,10 @@ const types: Record<string, string> = {
 }
 const dist = join(site.dir, 'dist')
 createServer((request, response) => {
-  const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname))
+  const asked = new URL(request.url ?? '/', 'http://localhost')
+  // With a server in the build, Netlify resizes pictures at this address. Here the original will do.
+  const picture = asked.pathname === '/.netlify/images' ? asked.searchParams.get('url') : null
+  const path = normalize(decodeURIComponent(new URL(picture ?? asked.pathname, asked.origin).pathname))
   let file = join(dist, path)
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
   if (!existsSync(file)) {

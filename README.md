@@ -20,6 +20,8 @@ SHN Inc. is pronounced S-H-N Inc.
 
 [The guides](docs/guides/README.md) have every step in plain words, with or without an agent.
 
+Need help installing, or want more? [See our services](https://foundations.shninc.dev/services/).
+
 ## For developers
 
 You need Node 22.23.4 or newer.

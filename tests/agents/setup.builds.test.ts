@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 let site: SiteCopy
+const SERVICES = 'src/content/pages/services.mdx'
 afterEach(() => {
   site.remove()
 })
@@ -75,12 +76,14 @@ it('turns a copy into a site of its own, and leaves it passing its checks', asyn
     'pages/install.mdx',
     'pages/privacy.mdx',
     'pages/terms.mdx',
+    'pages/services.mdx',
     'posts/what-is-coming.md',
   ])
     expect(site.has(`src/content/${file}`), file).toBe(false)
   const sampled = await site.astro('build')
   expect(sampled.code, sampled.output).toBe(0)
   expect(site.builtWith('shninc.dev')).toEqual([])
+  expect(site.builtWith('href="/services/')).toEqual([])
   expect(site.builtWith('Foundations is a fast')).toEqual([])
 
   // A second run must not undo what the owner wrote since.
@@ -138,6 +141,39 @@ it.each([
   // Foundations' privacy policy never stays on someone else's site. Terms they rewrote are theirs.
   expect(site.has('src/content/pages/privacy.mdx')).toBe(false)
   expect(site.read('src/content/pages/terms.mdx')).toBe('Ours\n')
+})
+
+it('takes the services page, and every link to it, when other words are kept', async () => {
+  site = new SiteCopy({ keep: true })
+  site.write('.github/build-notes.mjs', 'x\n')
+  await save()
+  site.edit('site.config.ts', 'contact: {}', "contact: { email: 'me@ours.invalid' }")
+  // Changed a little, and it still names SHN Inc.
+  site.write(SERVICES, `${site.read(SERVICES)}\nMore words.\n`)
+  await commit()
+  const kept = ['site.config.ts', 'src/content/pages/contact.mdx'].map(file => [file, site.read(file)])
+  const done = await setup()
+  ok(done)
+  expect(done.output).toMatch(/Your words were kept/)
+  expect(site.has(SERVICES)).toBe(false)
+  for (const [file = '', words] of kept) expect(site.read(file), file).toBe(words)
+  ok(await site.astro('build'))
+  expect(site.builtWith('href="/services/')).toEqual([])
+})
+
+it('keeps a services page the owner rewrote, and the links to it', async () => {
+  site = new SiteCopy({ keep: true })
+  site.write('.github/build-notes.mjs', 'x\n')
+  await save()
+  site.edit('site.config.ts', 'contact: {}', "contact: { email: 'me@ours.invalid' }")
+  site.write(SERVICES, '---\ntitle: Our help\ndescription: Ours.\n---\n\nWords.\n')
+  await commit()
+  ok(await setup())
+  expect(site.has(SERVICES)).toBe(true)
+  ok(await site.astro('build'))
+  expect(site.builtWith('href="/services/')).toEqual(
+    expect.arrayContaining(['index.html', 'contact/index.html', 'install/index.html', 'features/index.html']),
+  )
 })
 
 it('keeps a post the owner added, and copes with a folder they emptied', async () => {

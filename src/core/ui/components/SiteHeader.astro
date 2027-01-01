@@ -1,12 +1,13 @@
 ---
 /** The bar at the top: menu, site name, theme and account. The menu is Auk's popover. */
 import AccountMenu from '#auth/AccountMenu.astro'
-import { featureMenu, site } from 'virtual:foundations'
+import { site } from 'virtual:foundations'
 import '../auk/popover.css'
+import { getMenu } from '../lib/content.ts'
 import { words } from '../lib/words.ts'
 import ThemeToggle from './ThemeToggle.astro'
 
-const menu = [...site.menu, ...featureMenu]
+const menu = await getMenu()
 const path = Astro.url.pathname.replace(/\/?$/, '/')
 const isHere = (href: string) => href.replace(/\/?$/, '/') === path
 ---
