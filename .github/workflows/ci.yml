@@ -26,6 +26,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Includes a build with every switch on and stand-in keys, and one with every switch off.
       - run: npm run test:builds
+      # The checks a site runs on its pages must pass with extras on too.
+      - run: npm run test:ui
+        env:
+          SITE_SWITCHES: auth=clerk,database=supabase,logging=axiom,email=resend,pwa=true,admin=true,contact.email=office@example.org
 
   # Starts real databases, so it needs Docker, which GitHub's computers have.
   database:

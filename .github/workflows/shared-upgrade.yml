@@ -37,6 +37,16 @@ jobs:
           # 2 is failed checks and 3 is a conflict. Both are reported below. Anything else is a fault here.
           case $code in 0|2|3) ;; *) exit "$code" ;; esac
           git diff --binary "$GITHUB_SHA" HEAD > "$RUNNER_TEMP/upgrade/changes.patch"
+        # Made-up keys, as in shared-ci.yml: the upgrade runs the same check.
+        env:
+          PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_c3R1Yi5jbGVyay5hY2NvdW50cy5kZXYk
+          CLERK_SECRET_KEY: stand-in-clerk-secret
+          SUPABASE_URL: http://127.0.0.1:9
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_stand-in
+          AXIOM_TOKEN: stand-in-axiom-token
+          AXIOM_DATASET: stand-in-dataset
+          RESEND_API_KEY: stand-in-resend-key
+          EMAIL_FROM: stand-in@example.org
       - if: steps.upgrade.outputs.outcome != 'none'
         uses: actions/upload-artifact@v7
         with:
