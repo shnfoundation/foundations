@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 
 export const themes = ['light', 'dark'] as const
 /** The most a page may send, compressed. */
-export const limits = { css: 12, js: 10, jsWithComponent: 100 }
+export const limits = { css: 12, js: 10, jsWithComponent: 100, jsOfSignIn: 150 }
 
 /** Every page of the site: the sitemap, and the page for a wrong address. */
 export async function everyPage(page: Page): Promise<string[]> {
@@ -24,7 +24,9 @@ export async function weigh(page: Page, path: string): Promise<{ css: number; js
   const listen = (response: import('@playwright/test').Response) => {
     const kind = { stylesheet: 'css', script: 'js' }[response.request().resourceType()] as
       'css' | 'js' | undefined
-    if (kind) waiting.push(response.body().then(body => sent[kind].push(body)))
+    // A redirect has no body of its own. What it leads to comes as another response.
+    if (kind && (response.status() < 300 || response.status() > 399))
+      waiting.push(response.body().then(body => sent[kind].push(body)))
   }
   page.on('response', listen)
   await page.goto(path, { waitUntil: 'networkidle' })

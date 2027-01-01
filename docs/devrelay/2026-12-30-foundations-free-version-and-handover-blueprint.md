@@ -49,7 +49,7 @@ Risks:
 - **Sign-in accounts are not in the database backup.** Clerk holds them, so a restore can bring back roles that no longer match. Step 4 checks this.
 - **Two changes touch `README.md`:** step 1 and the update brief. Do step 1 last.
 - **The website would still promise automatic updates.** `README.md`, step 5 of `docs/guides/set-up.md`, `docs/guides/upgrade.md` and `src/content/pages/features.mdx` all say that new versions arrive by themselves or by a weekly check. The safe updates brief covers the README and "the guide" that describes the Monday check. It does not name step 5 of the setup guide or the features page, so both still need a place in the work.
-- **Turning on sign-in or the database in `site.config.ts` makes GitHub's check fail, and a release then stops.** The check has no keys. It is a [known problem](../guides/clerk.md#githubs-check), not fixed yet. The basic workflow in step 6 must pass with them on, or steps 6 and 8 cannot release a database change.
+- **A check with no keys fails once sign-in or the database is on,** and a release then stops. The shared check has made-up keys for this (`.github/workflows/shared-ci.yml`). The basic workflow in step 6 needs them too, or steps 6 and 8 cannot release a database change.
 - **There is no published version to upgrade to.** `npm run upgrade` looks for a version tag, and there is none. Until there is, step 6 can prove its upgrade only in a test, as its brief says.
 - **Moving accounts is not proven.** We have not shown that members keep their sign-ins when Netlify, Supabase and Clerk move. Step 5 finds out.
 

@@ -44,7 +44,7 @@ Now do steps 1 to 6 of [the Supabase guide](supabase.md), then come back. It con
    - Netlify cannot edit a record. Delete it and add it again.
 6. Back in Clerk, wait until every record says verified. If Clerk then shows **Deploy certificates** on its home page, click it.
 7. Make the real database: steps 1 to 3 of [the Supabase guide](supabase.md#7-the-real-site). Then turn on the Supabase integration again, with **Production** selected, at [the Supabase setup page](https://dashboard.clerk.com/setup/supabase). Give the new domain to your **real** Supabase project.
-8. In Netlify, add the two live keys for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check).
+8. In Netlify, add the two live keys for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge.
 
 Google, GitHub and other sign-in buttons need your own credentials from those companies on the Production side. Email sign-in does not.
 
@@ -61,9 +61,3 @@ Google, GitHub and other sign-in buttons need your own credentials from those co
 | Sign-in works, but the account page does not     | Supabase does not have this side's Clerk domain. Do step 7.                            |
 
 If a secret key leaks, make a new one in Clerk under **API keys**, delete the old one, and update Netlify.
-
-## GitHub's check
-
-**A known problem.** After `auth`, `database`, `logging` or `email` is turned on in `site.config.ts`, GitHub's check **Types, lint, tests and build** fails with "is missing", because the check has no keys. A release stops while it fails. Netlify builds are not affected. It is not fixed yet.
-
-**The way round it:** leave `site.config.ts` as it is and turn the feature on with the `SITE_SWITCHES` variable in Netlify, as [Turn on for one site only](turn-on-features.md#turn-on-for-one-site-only) says. GitHub does not see it, so the check passes. You then apply database changes yourself.
