@@ -4,7 +4,7 @@ type: docs
 priority: Medium
 difficulty: Medium
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 repo: shnfoundation/foundations
 artifact: 295806f1-6eb8-45d6-a6e9-16432f2270c7
 ---
@@ -24,7 +24,10 @@ Foundations is free and open source. This plan covers the work in this repositor
 What is here already:
 
 - Skills that set up a site and change its menu, hours, words and look from a plain request (`.claude/skills/`).
-- Guides with the same steps for people (`docs/guides/`).
+- Guides with the same steps for people (`docs/guides/`), and one for each outside service: [Clerk](../guides/clerk.md), [Supabase](../guides/supabase.md), [Resend](../guides/resend.md) and [Axiom](../guides/axiom.md). They cover accounts, keys, the test side and the real side. The Supabase guide already warns that the free plan has no automatic backups.
+- Sign-in, roles, the database and the `/admin/` page, all off until a site turns them on.
+- Setup that swaps the pages about Foundations for a sample organization, and removes what only Foundations needs, its privacy policy and terms included (`scripts/setup-site.ts`).
+- Foundations' own website pages (`src/content/pages/`), such as `install.mdx` and `features.mdx`.
 
 Three briefs go with this plan:
 
@@ -32,11 +35,7 @@ Three briefs go with this plan:
 - [Safe updates](https://github.com/shnfoundation/foundations/blob/main/docs/devrelay/2026-12-30-foundations-safe-updates-brief.md)
 - [More hosts](https://github.com/shnfoundation/foundations/blob/main/docs/devrelay/2026-12-30-foundations-more-hosts-brief.md)
 
-What is waiting:
-
-- **Everything here waits for [pull request 10](https://github.com/shnfoundation/foundations/pull/10).** It adds sign-in, roles, the database and the `/admin/` page, and it changes `README.md`, the setup script and the release workflow.
-
-Build order, once it is merged:
+Build order:
 
 1. A site's own workflow
 2. Safe updates
@@ -48,7 +47,10 @@ Risks:
 
 - **A site still calls this repository after it moves.** The workflows in `scripts/site-files/workflows/` call the shared ones here, so a moved site would depend on us, and a change we release runs in it at once. Step 6 removes that.
 - **Sign-in accounts are not in the database backup.** Clerk holds them, so a restore can bring back roles that no longer match. Step 4 checks this.
-- **Three changes touch `README.md`:** step 1, pull request 10 and the update brief. Do step 1 last.
+- **Two changes touch `README.md`:** step 1 and the update brief. Do step 1 last.
+- **The website would still promise automatic updates.** `README.md`, step 5 of `docs/guides/set-up.md`, `docs/guides/upgrade.md` and `src/content/pages/features.mdx` all say that new versions arrive by themselves or by a weekly check. The safe updates brief covers the README and "the guide" that describes the Monday check. It does not name step 5 of the setup guide or the features page, so both still need a place in the work.
+- **Turning on sign-in or the database in `site.config.ts` makes GitHub's check fail, and a release then stops.** The check has no keys. It is a [known problem](../guides/clerk.md#githubs-check), not fixed yet. The basic workflow in step 6 must pass with them on, or steps 6 and 8 cannot release a database change.
+- **There is no published version to upgrade to.** `npm run upgrade` looks for a version tag, and there is none. Until there is, step 6 can prove its upgrade only in a test, as its brief says.
 - **Moving accounts is not proven.** We have not shown that members keep their sign-ins when Netlify, Supabase and Clerk move. Step 5 finds out.
 
 ## Decisions
@@ -81,9 +83,11 @@ Need help installing, or want more? See our services.
 ## Files
 
 - README.md (modified) — free version, costs, donations, support and a help link
+- CHANGELOG.md (modified) — a line under Unreleased for each pull request, as `AGENTS.md` asks
 - .github/FUNDING.yml (new) — the Sponsor button, only in this repository
-- scripts/setup-site.ts (modified) — removes the Sponsor button from a new site, and gives it its own workflow unless the owner opts out
-- docs/guides/set-up.md (modified) — costs, backups and the donation request
+- scripts/setup-site.ts (modified) — adds the Sponsor button to the list of files it already removes from a new site, and gives the site its own workflow unless the owner opts out
+- tests/agents/setup.builds.test.ts (modified) — proves both. Today it expects a new site to call the workflows here.
+- docs/guides/set-up.md (modified) — costs, the donation request and a link to the backup warning
 - docs/guides/README.md (modified) — links to the new guides
 - docs/guides/back-up-and-restore.md (new) — the restore steps
 - docs/guides/move-your-site.md (new) — moving a site to other accounts
@@ -91,16 +95,20 @@ Need help installing, or want more? See our services.
 - .claude/skills/own-workflow/SKILL.md (new) — sets up a site's own basic workflow
 - foundations.json (modified) — lists the new skill, so updates include it
 - scripts/own-workflow.ts and scripts/site-files/basic-workflow/ (new) — the script the skill runs, and the basic files
-- src/features/admin/ and src/content/words.json (modified) — the request in the admin area
+- src/features/admin/, src/content/words.json and src/core/ui/lib/words.ts (modified) — the request in the admin area. An upgrade does not change a site's own `words.json`, so the words need a default in `words.ts` too.
 
 ## Developer Handoff
 
 ### Before starting
 
-- [ ] Merge pull request 10. Why you: you decide when sign-in is ready. Blocks: steps 1, 2, 3, 4, 5, 6, 7 and 8. Confirm: say "pull request 10 is merged".
 - [ ] Turn on GitHub Sponsors for the organization and create the Zeffy donation page. Why you: both need the organization's bank and tax details. Blocks: steps 1, 2, 3 and 7. Confirm: give both links.
 - [ ] Choose the page that "Need help installing, or want more?" leads to. Why you: it is your services page. Blocks: step 1. Confirm: give the link.
-- [ ] Set up test and real accounts at Netlify, Supabase (a paid plan, for backups) and Clerk for our own test site. Why you: they need your billing details. Blocks: steps 4, 5 and 8. Confirm: say "the test accounts are ready".
+- [ ] Finish the accounts for our own test site. The Clerk and Supabase test projects exist. What is left:
+  - the separate staging and production Supabase projects and their GitHub secrets, which is an open task in [the part 2 plan](2026-12-29-foundations-part-2-blueprint.md#before-starting). Do it there.
+  - a paid Supabase plan for the project we restore in step 4, because the free plan has no automatic backups
+  - a Netlify site for it, and Clerk's production side, which needs a web address we own
+
+  Why you: they need your billing details. Blocks: steps 4, 5, 6 and 8. Confirm: say "the test accounts are ready".
 
 ### Before merging
 
@@ -109,13 +117,22 @@ Need help installing, or want more? See our services.
 ## Steps
 
 1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." End with a "Need help installing, or want more?" link. Start from README words above. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get and how to donate.
-2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and have `scripts/setup-site.ts` remove it from a new site. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
-3. Add the costs, the donation request and a warning that Supabase's free plan has no backups to `docs/guides/set-up.md`. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows all three, and the backup warning comes before the step that turns on a database.
-4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
+2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and add it to `ONLY_FOUNDATIONS` in `scripts/setup-site.ts`, the list of files that setup already removes from a new site. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
+3. Add what `docs/guides/set-up.md` still lacks: what a site may cost, and the donation request. For the costs and the backup warning, link to the service guides and do not repeat them. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows the costs and the donation request, and its link to the Supabase guide opens the warning that the free plan has no automatic backups.
+4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Link to the Supabase and Clerk guides for how each is set up. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
 5. Write `docs/guides/move-your-site.md` and try it on our own test site: transfer or rebuild the repository, site, database and sign-in in the new owner's accounts; delete our secrets, deploy keys and webhooks; change every key and password; give it its own workflow with the step 6 skill; then remove our access. Why: moves "a moved site keeps its members and lets nobody from SHN Inc. in". Verify: after the move a member signs in, a release works, the member lists show none of our people, and our old keys are refused.
 6. Add an `own-workflow` skill, with a script it runs, that writes a basic workflow into the owner's repository: one file that checks every change, and one that releases to the real site or undoes a release. It first checks that the agent may change workflow files, removes the files that call this repository, and opens a pull request for the owner to read. Why: moves "a site with its own workflow calls nothing in this repository"; it lets an owner run without us. Verify: on our test site, after the skill runs, a search of `.github/workflows/` finds no `shnfoundation/foundations`, a broken change fails its check, a release and an undo both work, and `npm run upgrade` still brings a newer version and leaves the workflow files as they were.
 7. Add the donation request to the admin area, with its words in `src/content/words.json` and a setting that hides it. Why: moves "an admin sees the donation request and can hide it". Verify: an admin sees it, a member cannot open the page, and hiding it removes it after the next build.
-8. Write `docs/guides/checklist.md`, then set up our own test site twice by hand from the guides and record how long each setup took. Why: moves "someone who is not a developer finishes unaided"; the times show what a setup really takes. Verify: in both its test and real versions an admin signs in and changes a role, an ordinary user is refused `/admin/`, a release with a database change reaches the real database, and both times are written down.
+8. Write `docs/guides/checklist.md`. It links to the setup, service and backup guides and does not repeat them, and it tells owners to write their own privacy policy and terms before people can sign in or send messages, because setup removes ours. Then set up our own test site twice by hand from the guides and record how long each setup took. Why: moves "someone who is not a developer finishes unaided"; the times show what a setup really takes. Verify: in both its test and real versions an admin signs in and changes a role, an ordinary user is refused `/admin/`, a release with a database change reaches the real database, and both times are written down.
+
+## Open questions
+
+For the developer. None is answered yet.
+
+- **What are the links for GitHub Sponsors and Zeffy?** Steps 1, 2, 3 and 7 need them.
+- **Which page does "Need help installing, or want more?" open?** Step 1 needs it.
+- **Should the website also explain costs, donations and support?** This plan puts them only in the README, the guides and the admin area, but Foundations now has its own website. Its about page says a little about cost, and nothing about donating to Foundations or about support. Suggested: yes. If so, the pages in `src/content/pages/` join the files and steps here.
+- **Who, other than a developer, tests the checklist?** Step 8 and the acceptance criteria need that person.
 
 ## Acceptance Criteria
 
