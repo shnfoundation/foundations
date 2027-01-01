@@ -6,7 +6,7 @@ repo: shnfoundation/foundations
 priority: Medium
 difficulty: Medium
 artifact: 6470d49e-ac71-44a3-83a9-2ab802c23a56
-published: 9dfc44562761
+published: af99cb687f5f
 ---
 
 # Implementation brief: a Services page for the Foundations website
@@ -17,7 +17,7 @@ published: 9dfc44562761
 
 **Scope:**
 
-- A page at `/services/` (`src/content/pages/services.mdx`), built from the existing sections. The first version is a skeleton: six sections with short words you approve. Details come later, and no placeholder or invented text goes live.
+- A page at `/services/` (`src/content/pages/services.mdx`), built from the existing sections. The first version is a skeleton: six sections with short words you approve. Details come later. Until the email address is known, the marker `EMAIL ADDRESS TO COME` stands in for it, for building and review only. Nothing unfinished or invented goes live.
 - "Services" in the menu in `site.config.ts`, before Contact.
 - Links to it from `README.md` and from `contact.mdx`, `install.mdx` and `features.mdx`. "Need help installing, or want more?" opens the contact page until this page is live, then leads here.
 - A line in `privacy.mdx` on what happens to a request.
@@ -37,7 +37,8 @@ published: 9dfc44562761
 - Decided: Foundations stays free for anyone (MIT), without support. The page lists these three services and shows no figures. No claim that gifts are tax-deductible.
 - Assumed (defaults you can still change): the page is called "Services", no reply time is promised, and you approve the words after one team member reads them.
 - The website's words on what is free, hosting costs, donating and support are separate work ([free version plan](2026-12-30-foundations-free-version-and-handover-blueprint.md)). This page covers only paid work, and links there once those words exist.
-- Asking is by email, never a public GitHub issue.
+- Asking is by email, never a public GitHub issue. No made-up address: only the marker, then the real one.
+- A release takes everything on `main`, and new copies start from `main`. So the pull request is not merged while the marker is there.
 - The page must not reach a new site. Today it would: `scripts/setup-site.ts` removes only pages it lists by name, and keeps all of them when the owner has already changed some words. So remove it even then, unless the owner rewrote it so that it no longer names SHN Inc.
 - When the page is removed, no link to it shows. Files the owner changed, `site.config.ts` included, stay byte for byte, as the setup tests require. When the owner's own page stays, so do its links.
 - A copy that has not run setup shows the page, and upgrades never change pages. So it names SHN Inc. as the seller and foundations.shninc.dev as where to find the current version.
@@ -58,9 +59,9 @@ Before merging:
 
 **Acceptance criteria:**
 
-- [ ] `/services/` shows the six sections in order, names SHN Inc. and foundations.shninc.dev, and is in the menu; `npm run check` and `npm run test:ui` exit 0.
-- [ ] The built page has only approved words: the three services and no other, "ask us" with the price known before work starts, and no figure, reply time or placeholder.
-- [ ] The button writes to the approved address, which also shows as text, and `/privacy/` says what happens to a request (built pages).
+- [ ] `/services/` shows the six sections in order, names SHN Inc. and foundations.shninc.dev, and is in the menu, and `/privacy/` says what happens to a request; `npm run check` and `npm run test:ui` exit 0.
+- [ ] The built page has only approved words: the three services and no other, "ask us" with the price known before work starts, and no figure, reply time or invented text. The address marker is the one exception.
+- [ ] A search of the built site finds no `EMAIL ADDRESS TO COME`, and the button writes to the approved address, which also shows as text. This fails until the real address is in.
 - [ ] The README and the built contact, install and features pages link to `/services/`, and the README's help line no longer leads to the contact page.
 - [ ] After setup of an unchanged copy, `services.mdx` is gone and no built page links to `/services/` (`tests/agents/setup.builds.test.ts`; `npm run test:builds` exits 0).
 - [ ] With a contact email already added, setup still removes the page and shows no link to it. A page with one word changed that still names SHN Inc. is removed; a rewritten one is kept, links and all (same test file).
