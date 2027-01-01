@@ -41,7 +41,7 @@ Build order:
 2. Safe updates
 3. The other steps of this plan
 4. More hosts
-5. The README words, last
+5. The README and website words, last
 
 Risks:
 
@@ -57,7 +57,11 @@ Risks:
 
 - **The free version is for anyone,** developers and agencies included, under the MIT license.
 - **We ask for donations and never require one.** Nothing is locked or held back without it.
-- **People can give on GitHub or on Zeffy.** GitHub's Sponsor button can list both.
+- **People can give on GitHub or on Zeffy.** GitHub's Sponsor button can list both. GitHub Sponsors is not set up yet.
+- **Zeffy has a stand-in for now:** [a general giving form](https://www.zeffy.com/en-US/donation-form/recurring-giving-form), not one made for Foundations. Its gifts go to Say Hello Neighbor. Wherever we use the link, the donation request says so, so nobody thinks the money goes to Foundations itself. Nobody has checked the form as part of this plan, because the site blocks automated checks. It is confirmed or replaced before release.
+- **The website explains costs, donations and support too,** and says the same as the README.
+- **"Need help installing, or want more?" opens [the Foundations contact page](https://foundations.shninc.dev/contact/) for now.** It moves to a services page once that is live. That page gets its own brief.
+- **The product manager tests the checklist,** following only the written steps, with no help from a developer.
 - **The free version has no support.** Anyone may open an issue. We decide which ones we address, and promise no reply, fix or date. Custom fixes are paid work.
 - **A skill gives a site its own basic workflow.** It sets up a simple one in the owner's repository, for checks and releases, and guides them step by step. Every new site gets it during setup, unless its owner opts out. It has its own brief. It does not copy the workflows SHN Inc. uses, and it calls nothing in this repository.
 - **Updates are optional and come from Foundations.** They are separate from the workflow. Nothing updates by itself. An owner asks the `upgrade-site` skill, which checks the new version first, tries it on a throwaway copy, and updates only if both pass. That change has its own brief. An upgrade never touches `.github/workflows/`.
@@ -66,23 +70,25 @@ Risks:
 
 ## README words
 
-A draft to build from. The final words for the README, the guides and the admin area are settled before release.
+A draft to build from. The final words for the README, the website, the guides and the admin area are settled before release.
 
 ```text
 Foundations is free and open source. Anyone can use it.
 
 Hosting and services are yours. Many have free plans. A site people rely on may need paid ones, which you pay to those companies directly.
 
-If you use Foundations, please donate to support it.
+If you use Foundations, please donate to support it. Gifts through Zeffy go to Say Hello Neighbor.
 
 Support is not included. You can open an issue, but we decide which ones we address and can't promise a reply or a fix. Custom fixes are paid work.
 
-Need help installing, or want more? See our services.
+Need help installing, or want more? Contact us.
 ```
 
 ## Files
 
 - README.md (modified) — free version, costs, donations, support and a help link
+- src/content/pages/about.mdx (modified) — costs, donations and support, the same as the README
+- src/content/pages/contact.mdx (modified) — what to write for help installing or more, and that support is not included
 - CHANGELOG.md (modified) — a line under Unreleased for each pull request, as `AGENTS.md` asks
 - .github/FUNDING.yml (new) — the Sponsor button, only in this repository
 - scripts/setup-site.ts (modified) — adds the Sponsor button to the list of files it already removes from a new site, and gives the site its own workflow unless the owner opts out
@@ -101,8 +107,7 @@ Need help installing, or want more? See our services.
 
 ### Before starting
 
-- [ ] Turn on GitHub Sponsors for the organization and create the Zeffy donation page. Why you: both need the organization's bank and tax details. Blocks: steps 1, 2, 3 and 7. Confirm: give both links.
-- [ ] Choose the page that "Need help installing, or want more?" leads to. Why you: it is your services page. Blocks: step 1. Confirm: give the link.
+- [ ] Turn on GitHub Sponsors for the organization. Why you: it needs the organization's bank and tax details. Blocks: step 2. Steps 1, 3 and 7 can start with the Zeffy link, and add this one before release. Confirm: give the link.
 - [ ] Finish the accounts for our own test site. The Clerk and Supabase test projects exist. What is left:
   - the separate staging and production Supabase projects and their GitHub secrets, which is an open task in [the part 2 plan](2026-12-29-foundations-part-2-blueprint.md#before-starting). Do it there.
   - a paid Supabase plan for the project we restore in step 4, because the free plan has no automatic backups
@@ -112,37 +117,37 @@ Need help installing, or want more? See our services.
 
 ### Before merging
 
-- [ ] Settle the final words for the README, the guides and the donation request before release. Why you: they are public promises made in your name. Confirm: say "the words are right".
+- [ ] Before release, replace the stand-in Zeffy form with one made for Foundations, or confirm that gifts through Say Hello Neighbor are what you want and that the wording says so. Why you: it decides who receives people's money. Blocks: the release of steps 1, 2, 3 and 7. Confirm: give the new link, or say "gifts go to Say Hello Neighbor".
+- [ ] Settle the final words for the README, the website, the guides and the donation request before release. Why you: they are public promises made in your name. Confirm: say "the words are right".
 
 ## Steps
 
-1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." End with a "Need help installing, or want more?" link. Start from README words above. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get and how to donate.
-2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and add it to `ONLY_FOUNDATIONS` in `scripts/setup-site.ts`, the list of files that setup already removes from a new site. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
-3. Add what `docs/guides/set-up.md` still lacks: what a site may cost, and the donation request. For the costs and the backup warning, link to the service guides and do not repeat them. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows the costs and the donation request, and its link to the Supabase guide opens the warning that the free plan has no automatic backups.
+1. Update `README.md` to say the base is free and open source, how to install it, what the providers may cost, that support is not included, and "If you use Foundations, please donate to support it." Say who receives a gift beside the Zeffy link. End with a "Need help installing, or want more?" link to the contact page. Start from README words above. Then say the same on the website: costs, donations and support in `src/content/pages/about.mdx`, and in `src/content/pages/contact.mdx` what to write for help installing or more. Why: moves "a visitor learns from the README alone"; it is the first page most people see. Verify: someone new to the project reads only the README and correctly says what is free, what may cost money, what help they get, how to donate and who receives a Zeffy gift. Someone else reads only the website and gives the same answers, and the link opens the contact page.
+2. Add `.github/FUNDING.yml` with GitHub Sponsors and the Zeffy link, and add it to `ONLY_FOUNDATIONS` in `scripts/setup-site.ts`, the list of files that setup already removes from a new site. The button can show only links, so the README is where people read who receives a Zeffy gift. Why: moves "both ways to donate open the right page"; without the removal, every site's own repository would ask for donations to us. Verify: this repository shows a Sponsor button that lists both, each opens the right page, and a copy has no `FUNDING.yml` after setup.
+3. Add what `docs/guides/set-up.md` still lacks: what a site may cost, and the donation request. For the costs and the backup warning, link to the service guides and do not repeat them. Why: moves "a visitor learns from the README alone" into the guide people follow, before they rely on a site. Verify: the guide shows the costs and the donation request, the request says who receives a Zeffy gift, and its link to the Supabase guide opens the warning that the free plan has no automatic backups.
 4. Write `docs/guides/back-up-and-restore.md` and try it on our own test site: agree the time to go back to and what will be lost, stop changes, save the current data, restore the backup, check sign-in, roles and recent records, then tell people what was lost. Link to the Supabase and Clerk guides for how each is set up. Why: moves "restoring yesterday's backup brings back its records and roles". Verify: change a record and a role on the test site, restore yesterday's backup by the guide, and both return to yesterday's values while the same people can still sign in.
 5. Write `docs/guides/move-your-site.md` and try it on our own test site: transfer or rebuild the repository, site, database and sign-in in the new owner's accounts; delete our secrets, deploy keys and webhooks; change every key and password; give it its own workflow with the step 6 skill; then remove our access. Why: moves "a moved site keeps its members and lets nobody from SHN Inc. in". Verify: after the move a member signs in, a release works, the member lists show none of our people, and our old keys are refused.
 6. Add an `own-workflow` skill, with a script it runs, that writes a basic workflow into the owner's repository: one file that checks every change, and one that releases to the real site or undoes a release. It first checks that the agent may change workflow files, removes the files that call this repository, and opens a pull request for the owner to read. Why: moves "a site with its own workflow calls nothing in this repository"; it lets an owner run without us. Verify: on our test site, after the skill runs, a search of `.github/workflows/` finds no `shnfoundation/foundations`, a broken change fails its check, a release and an undo both work, and `npm run upgrade` still brings a newer version and leaves the workflow files as they were.
-7. Add the donation request to the admin area, with its words in `src/content/words.json` and a setting that hides it. Why: moves "an admin sees the donation request and can hide it". Verify: an admin sees it, a member cannot open the page, and hiding it removes it after the next build.
-8. Write `docs/guides/checklist.md`. It links to the setup, service and backup guides and does not repeat them, and it tells owners to write their own privacy policy and terms before people can sign in or send messages, because setup removes ours. Then set up our own test site twice by hand from the guides and record how long each setup took. Why: moves "someone who is not a developer finishes unaided"; the times show what a setup really takes. Verify: in both its test and real versions an admin signs in and changes a role, an ordinary user is refused `/admin/`, a release with a database change reaches the real database, and both times are written down.
+7. Add the donation request to the admin area, with its words in `src/content/words.json` and a setting that hides it. Why: moves "an admin sees the donation request and can hide it". Verify: an admin sees it and it says who receives a Zeffy gift, a member cannot open the page, and hiding it removes it after the next build.
+8. Write `docs/guides/checklist.md`. It links to the setup, service and backup guides and does not repeat them, and it tells owners to write their own privacy policy and terms before people can sign in or send messages, because setup removes ours. Then set up our own test site twice by hand from the guides and record how long each setup took. Why: moves "someone who is not a developer finishes unaided"; the times show what a setup really takes. Verify: in both its test and real versions an admin signs in and changes a role, an ordinary user is refused `/admin/`, a release with a database change reaches the real database, and both times are written down. Then the product manager finishes the checklist from the written steps alone.
 
 ## Open questions
 
-For the developer. None is answered yet.
+For the developer. Not answered yet.
 
-- **What are the links for GitHub Sponsors and Zeffy?** Steps 1, 2, 3 and 7 need them.
-- **Which page does "Need help installing, or want more?" open?** Step 1 needs it.
-- **Should the website also explain costs, donations and support?** This plan puts them only in the README, the guides and the admin area, but Foundations now has its own website. Its about page says a little about cost, and nothing about donating to Foundations or about support. Suggested: yes. If so, the pages in `src/content/pages/` join the files and steps here.
-- **Who, other than a developer, tests the checklist?** Step 8 and the acceptance criteria need that person.
+- **How does someone ask for paid help in private?** The contact page offers only GitHub issues, which are public and need a GitHub account. Step 1 sends people there for help installing or more.
 
 ## Acceptance Criteria
 
 - [ ] A visitor learns from the README alone what is free, what may cost money, that support is not included, and how to donate.
+- [ ] The website says the same as the README about costs, donations and support.
+- [ ] Every donation request in words says who receives the gift.
 - [ ] Both ways to donate open the right page from the repository.
 - [ ] Restoring yesterday's backup by the written steps brings back its records and roles, and people can still sign in.
 - [ ] A moved site keeps its members' sign-ins and lets nobody from SHN Inc. in.
 - [ ] A site with its own workflow calls nothing in this repository, can still release and undo, and can still upgrade when its owner asks.
 - [ ] An admin sees the donation request in the admin area and can hide it.
-- [ ] Someone who is not a developer finishes the checklist unaided.
+- [ ] The product manager finishes the checklist from the written steps alone, with no help from a developer.
 - [ ] `npm run check`, `npm run test:ui` and `npm run test:builds` exit 0.
 
 ## Verification
