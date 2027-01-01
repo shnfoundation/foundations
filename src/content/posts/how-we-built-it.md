@@ -5,7 +5,7 @@ date: 2026-12-30
 tags: [building]
 ---
 
-The most useful idea in Foundations is that an extra which is off adds nothing to your site. The plan is one line in one settings file for each extra, with the choice made while the site is built. The extras themselves are not in your copy yet.
+The most useful idea in Foundations is that an extra which is off adds nothing to your site. Each extra has one line in one settings file, and the choice is made while the site is built.
 
 ## What we measured
 
