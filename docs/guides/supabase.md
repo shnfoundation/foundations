@@ -76,7 +76,7 @@ Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn
 1. Make a second project, such as `my-site-real`, and do steps 3 and 4 on it. In step 4, use the domain from Clerk's **Production** side.
 2. In Netlify, add its two values for **Production** only. Keep `.env` on the test project.
 3. Before the first release, give GitHub the two project IDs, both database passwords and an access token: [Database changes](turn-on-features.md#database-changes). Without them the release stops with "Nothing was changed". With `SITE_SWITCHES` instead, skip this: GitHub changes no database for you, so you do, as [Turn on for one site only](turn-on-features.md#turn-on-for-one-site-only) says.
-4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check).
+4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge.
 5. Sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
 
 ## Common traps
@@ -87,6 +87,5 @@ Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn
 | The build says `SUPABASE_URL` is missing     | Netlify has no value for that kind of deploy. Production and test deploys each need their own.       |
 | Netlify still behaves as before              | A new value is used from the next deploy on. Publish one.                                            |
 | Sign-in works, but the account page does not | The Clerk domain in step 4 is missing or is the other side's, or step 3 was not run on this project. |
-| GitHub's check fails after you turn it on    | A known problem: see [the note in the Clerk guide](clerk.md#githubs-check).                          |
 
 If a database password or token leaks, change it in Supabase at once.
