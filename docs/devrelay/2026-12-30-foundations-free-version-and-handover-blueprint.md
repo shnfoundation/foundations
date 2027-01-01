@@ -1,12 +1,14 @@
 ---
-status: draft
+status: approved
 type: docs
 priority: Medium
 difficulty: Medium
 created: 2026-12-30
-updated: 2026-12-31
+updated: 2027-01-01
 repo: shnfoundation/foundations
 artifact: 295806f1-6eb8-45d6-a6e9-16432f2270c7
+issue: https://github.com/shnfoundation/foundations/issues/27
+published: 27b983f8bdf2
 ---
 
 # Plan: Foundations free version and handover
