@@ -6,6 +6,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- The website says that sign-in, the contact form and the other extras are here and off until you turn them on, no longer that they are coming (#24)
 - The free version plan matches what has merged since it was written, and lists the questions still open (#22)
 - A privacy policy and terms of service, linked from the footer and the sign-in forms. A new copy of Foundations does not keep them: setup removes them (#21)
 - Setup guides for Clerk, Supabase, Resend and Axiom, each from no account to working on the real site (#20)
