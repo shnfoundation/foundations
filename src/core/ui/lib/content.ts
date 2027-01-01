@@ -1,7 +1,7 @@
 // Reads the site's content. Every list of posts comes from here, so a draft cannot slip into one.
 import { type CollectionEntry, getCollection, getEntry } from 'astro:content'
 import type { GetStaticPathsOptions } from 'astro'
-import { site } from 'virtual:foundations'
+import { featureMenu, site } from 'virtual:foundations'
 import { words } from './words.ts'
 
 export type Page = CollectionEntry<'pages'>
@@ -37,6 +37,15 @@ export async function getPosts(): Promise<Post[]> {
 export async function getPage(id: string): Promise<Page | undefined> {
   const page = await getEntry('pages', id)
   return page?.data.draft ? undefined : page
+}
+
+/** The menu, without the items whose page is not here. */
+export async function getMenu() {
+  const items = [...site.menu, ...featureMenu]
+  const shown = await Promise.all(
+    items.map(async item => !item.ifPage || Boolean(await getPage(item.ifPage))),
+  )
+  return items.filter((_, i) => shown[i])
 }
 
 /** The privacy policy and terms, for the pages that exist. The footer and sign-in link to them. */

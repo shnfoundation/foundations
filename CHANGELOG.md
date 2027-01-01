@@ -6,7 +6,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
-- An approved brief for a Services page on Foundations' own website. The page is not built yet (#25)
+- A Services page on Foundations' own website says what SHN Inc. offers for pay and how to ask, and setup removes it from new sites. A menu item or call to action can now show only while a page exists (#25)
 - The free version plan has the developer's answers on the website, the help link, donations and who tests the checklist (#26)
 - Fixed: GitHub's check failed, and a release stopped, once a site turned on sign-in, the database, error reports or email in `site.config.ts` (#23)
 - The website says that sign-in, the contact form and the other extras are here and off until you turn them on, no longer that they are coming (#24)

@@ -90,6 +90,9 @@ await main(() => {
   if (existsSync(at(sample))) swapInSample(sample)
   // One the owner has rewritten is theirs, and stays.
   for (const file of LEGAL.filter(f => existsSync(at(f)) && asShipped([f]))) rmSync(at(file))
+  // What SHN Inc. sells goes too. A page rewritten so that it no longer names SHN Inc. is the owner's.
+  const offer = at('src/content/pages/services.mdx')
+  if (existsSync(offer) && readFileSync(offer, 'utf8').includes('SHN Inc.')) rmSync(offer)
 
   const removed = [...ONLY_FOUNDATIONS, ...FOUNDATIONS_WORKFLOWS.map(w => `.github/workflows/${w}`)].filter(
     name => existsSync(at(name)),

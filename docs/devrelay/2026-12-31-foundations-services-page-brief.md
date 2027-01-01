@@ -1,12 +1,13 @@
 ---
-status: approved
+status: in-progress
+branch: claude/services-page-brief-2ae85a
 created: 2026-12-31
 updated: 2026-12-31
 repo: shnfoundation/foundations
 priority: Medium
 difficulty: Medium
 artifact: 6470d49e-ac71-44a3-83a9-2ab802c23a56
-published: af99cb687f5f
+published: 76f62b862fc4
 ---
 
 # Implementation brief: a Services page for the Foundations website
@@ -48,7 +49,7 @@ published: af99cb687f5f
 
 Before starting:
 
-- [ ] Approve the short words for the six sections.
+- [x] Approve the short words for the six sections. (Approved for the build on 2026-12-31; the developer will read them again before release.)
 
 Before merging:
 
@@ -59,15 +60,19 @@ Before merging:
 
 **Acceptance criteria:**
 
-- [ ] `/services/` shows the six sections in order, names SHN Inc. and foundations.shninc.dev, and is in the menu, and `/privacy/` says what happens to a request; `npm run check` and `npm run test:ui` exit 0.
+- [x] `/services/` shows the six sections in order, names SHN Inc. and foundations.shninc.dev, and is in the menu, and `/privacy/` says what happens to a request; `npm run check` and `npm run test:ui` exit 0.
 - [ ] The built page has only approved words: the three services and no other, "ask us" with the price known before work starts, and no figure, reply time or invented text. The address marker is the one exception.
+  Blocked: the built page matches the approved words, but the page description and the "Email us" button are labels the developer has not approved yet.
 - [ ] A search of the built site finds no `EMAIL ADDRESS TO COME`, and the button writes to the approved address, which also shows as text. This fails until the real address is in.
-- [ ] The README and the built contact, install and features pages link to `/services/`, and the README's help line no longer leads to the contact page.
-- [ ] After setup of an unchanged copy, `services.mdx` is gone and no built page links to `/services/` (`tests/agents/setup.builds.test.ts`; `npm run test:builds` exits 0).
-- [ ] With a contact email already added, setup still removes the page and shows no link to it. A page with one word changed that still names SHN Inc. is removed; a rewritten one is kept, links and all (same test file).
+  Blocked: the real address is not given. The built `/services/` page has `EMAIL ADDRESS TO COME` twice.
+- [x] The README and the built contact, install and features pages link to `/services/`, and the README's help line no longer leads to the contact page.
+- [x] After setup of an unchanged copy, `services.mdx` is gone and no built page links to `/services/` (`tests/agents/setup.builds.test.ts`; `npm run test:builds` exits 0).
+- [x] With a contact email already added, setup still removes the page and shows no link to it. A page with one word changed that still names SHN Inc. is removed; a rewritten one is kept, links and all (same test file).
 - [ ] After release: a fresh copy, set up by hand, shows no trace of the page.
 
 **Verification:** Start on the README, follow "Need help installing, or want more?", read the page on a wide screen and at 320 pixels, and use its button. Setup compares a copy with Foundations' published `main`, so try a real fresh copy only after the merge; before it, the tests stand in.
+
+Ran: built the site and opened it in a browser at 1280 and 320 pixels. From the contact, install and features pages, "See our services" opened `/services/`, and neither width scrolled sideways. The button points at the marker, so no request could be sent. The README's link goes to the live site, which gets the page only at a release.
 
 **Open questions:**
 

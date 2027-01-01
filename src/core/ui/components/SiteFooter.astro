@@ -1,10 +1,10 @@
 ---
-import { featureMenu, site } from 'virtual:foundations'
-import { address, getLegalPages } from '../lib/content.ts'
+import { site } from 'virtual:foundations'
+import { address, getLegalPages, getMenu } from '../lib/content.ts'
 import { words } from '../lib/words.ts'
 
 const { email, phone } = site.contact
-const menu = [...site.menu, ...featureMenu]
+const menu = await getMenu()
 // A privacy policy or terms that the menu does not already name.
 const legal = (await getLegalPages())
   .map(page => ({ label: page.data.title, href: address(page) }))
