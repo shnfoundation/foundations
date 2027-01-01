@@ -14,10 +14,11 @@ test('no link inside the site is broken', async ({ page }) => {
       .locator('a[href], link[href], img[src]')
       .evaluateAll(all => all.map(e => (e as HTMLAnchorElement).href || (e as HTMLImageElement).src))
     for (const link of links) {
-      const { origin, pathname, hash } = new URL(link)
+      const { origin, pathname, search, hash } = new URL(link)
       if (origin !== new URL(page.url()).origin) continue
-      if (!checked.has(pathname)) checked.set(pathname, await answers(page, pathname))
-      if (checked.get(pathname) !== 200 && pathname !== path) broken.push(`${path} links to ${pathname}`)
+      const address = pathname + search
+      if (!checked.has(address)) checked.set(address, await answers(page, address))
+      if (checked.get(address) !== 200 && pathname !== path) broken.push(`${path} links to ${address}`)
       if (
         hash &&
         pathname === path &&
@@ -111,12 +112,16 @@ test('every page fits a screen 320 pixels wide', async ({ page }) => {
 
 test('every page is light', async ({ page }) => {
   const weights: Record<string, { css: number; js: number }> = {}
+  // Clerk sends its own script to every page once sign-in is on.
+  const signIn = (await answers(page, '/sign-in/')) === 200 ? limits.jsOfSignIn : 0
   for (const path of await everyPage(page)) {
     const { css, js } = (weights[path] = await weigh(page, path))
     expect(css, `styles on ${path}`).toBeLessThanOrEqual(limits.css)
     // A page only has one of these when its owner put a React component on it.
     const component = (await page.locator('astro-island').count()) > 0
-    expect(js, `scripts on ${path}`).toBeLessThanOrEqual(component ? limits.jsWithComponent : limits.js)
+    expect(js, `scripts on ${path}`).toBeLessThanOrEqual(
+      (component ? limits.jsWithComponent : limits.js) + signIn,
+    )
   }
   expect(
     Object.values(weights).every(w => w.css > 1),
@@ -132,7 +137,9 @@ test('a moving picture is swapped for its still one when someone asks for less m
     await page.goto('/test-sections/')
     return page.locator('.hero img').evaluate(async (img: HTMLImageElement) => {
       await img.decode()
-      return new URL(img.currentSrc).pathname
+      const address = new URL(img.currentSrc)
+      // With a server in the build, Netlify's own address comes first and names the picture.
+      return address.searchParams.get('url') ?? address.pathname
     })
   }
   expect(await shown('no-preference')).toMatch(/\.webp$/)

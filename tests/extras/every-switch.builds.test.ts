@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { afterAll, describe, expect, it } from 'vitest'
 import { SiteCopy, settings } from '../foundation/site-copy.ts'
-import { PUBLISHABLE_KEY } from '../identity/clerk-stub.ts'
+import { standInKeys as keys } from '../foundation/stand-in-keys.ts'
 
 let site = new SiteCopy()
 afterAll(() => {
@@ -13,16 +13,6 @@ afterAll(() => {
 const OFF = 'auth: false, database: false, logging: false, email: false, pwa: false,'
 const ON = `contact: { email: 'office@example.org' },
   auth: 'clerk', database: 'supabase', logging: 'axiom', email: 'resend', pwa: true, admin: true,`
-const keys = {
-  PUBLIC_CLERK_PUBLISHABLE_KEY: PUBLISHABLE_KEY,
-  CLERK_SECRET_KEY: `sk_${'test'}_stub`,
-  SUPABASE_URL: 'http://127.0.0.1:9',
-  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_stub',
-  AXIOM_TOKEN: 'xaat-stub',
-  AXIOM_DATASET: 'site',
-  RESEND_API_KEY: 're_stub',
-  EMAIL_FROM: 'site@example.org',
-}
 const build = (env: Record<string, string> = {}) =>
   site.run(join(site.dir, 'node_modules/.bin/astro'), ['build'], env)
 
@@ -41,6 +31,13 @@ const scripts = (page: string) => {
 }
 
 describe('every switch on', () => {
+  // A site with extras on has its check built with these, and has no keys of its own on GitHub.
+  it.each(['shared-ci', 'shared-upgrade'])('has a made-up value for every key in %s', name => {
+    const workflow = site.read(`.github/workflows/${name}.yml`)
+    for (const [key, value] of Object.entries(keys))
+      expect(workflow).toContain(`          ${key}: ${value}\n`)
+  })
+
   it('names every key that is missing, and builds nothing', async () => {
     site.write('site.config.ts', settings(ON).replace(OFF, ''))
     const stopped = await build()

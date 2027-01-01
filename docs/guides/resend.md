@@ -38,7 +38,7 @@ In **API Keys**, create two keys, each with **Sending access** only, limited to 
 
 ## 5. The real site
 
-In Netlify, add the real key and `EMAIL_FROM` for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check). Send a message from the real contact page, and check it arrives. Replying to it writes to the visitor.
+In Netlify, add the real key and `EMAIL_FROM` for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. Send a message from the real contact page, and check it arrives. Replying to it writes to the visitor.
 
 ## Common traps
 
@@ -49,6 +49,5 @@ In Netlify, add the real key and `EMAIL_FROM` for **Production** only. Publish a
 | Nothing arrives                             | Look in spam, and check `contact.email`.                                                        |
 | It asks you to wait                         | One visitor may send a few messages in ten minutes. That stops spam.                            |
 | The contact page shows no form              | The switch is not on, or the site was not deployed again.                                       |
-| GitHub's check fails after you turn it on   | A known problem: see [the note in the Clerk guide](clerk.md#githubs-check).                     |
 
 If a key leaks, delete it in Resend, make a new one and update Netlify.

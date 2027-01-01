@@ -33,15 +33,14 @@ Do this twice: once for testing, once for the real site, such as `my-site-test` 
 
 ## 4. The real site
 
-In Netlify, add the real dataset's values for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. **With the switch in `site.config.ts`, a release stops here today:** see [GitHub's check](clerk.md#githubs-check). Open one of those pages on the real site and look for it in the real dataset.
+In Netlify, add the real dataset's values for **Production** only. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge. Open one of those pages on the real site and look for it in the real dataset.
 
 ## Common traps
 
-| What happens                              | Why, and what to do                                                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Nothing arrives                           | You only opened ordinary pages. Open `/account/` or `/contact/send`.                                   |
-| Still nothing                             | Wrong token, dataset name or region. Netlify's function logs say "The log service did not take these". |
-| You find no entries                       | The time range is too short, or you picked another dataset.                                            |
-| GitHub's check fails after you turn it on | A known problem: see [the note in the Clerk guide](clerk.md#githubs-check).                            |
+| What happens        | Why, and what to do                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| Nothing arrives     | You only opened ordinary pages. Open `/account/` or `/contact/send`.                                   |
+| Still nothing       | Wrong token, dataset name or region. Netlify's function logs say "The log service did not take these". |
+| You find no entries | The time range is too short, or you picked another dataset.                                            |
 
 If a token leaks, delete it in Axiom, make a new one and update Netlify.
