@@ -1,6 +1,7 @@
 ---
 /** A band that asks for one thing, such as donating or signing up. */
 import Button from '../components/Button.astro'
+import { getPage } from '../lib/content.ts'
 
 interface Props {
   /** The heading: what you are asking. */
@@ -11,16 +12,21 @@ interface Props {
   buttonLabel: string
   /** Where the button goes: a page here, or a full address such as your donation page. */
   buttonHref: string
+  /** The name of a page. The band shows only while that page exists. */
+  ifPage?: string
 }
 
-const { title, text, buttonLabel, buttonHref } = Astro.props
+const { title, text, buttonLabel, buttonHref, ifPage } = Astro.props
+const shown = !ifPage || Boolean(await getPage(ifPage))
 ---
 
-<section class="section bleed">
-  <h2>{title}</h2>
-  {text && <p>{text}</p>}
-  <Button href={buttonHref}>{buttonLabel}</Button>
-</section>
+{shown && (
+  <section class="section bleed">
+    <h2>{title}</h2>
+    {text && <p>{text}</p>}
+    <Button href={buttonHref}>{buttonLabel}</Button>
+  </section>
+)}
 
 <style>
   section {

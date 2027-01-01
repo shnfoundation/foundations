@@ -4,6 +4,8 @@ import { type AdapterKind, type ProviderName, adapterKinds, providers } from './
 export interface MenuItem {
   label: string
   href: string
+  /** The name of a page. The item shows only while that page exists. */
+  ifPage?: string
 }
 
 export interface OpeningHours {
@@ -70,7 +72,7 @@ const schema = z.strictObject({
   stagingUrl: webAddress.optional(),
   description: text,
   language: text.default('en'),
-  menu: z.array(z.strictObject({ label: text, href: link })),
+  menu: z.array(z.strictObject({ label: text, href: link, ifPage: text.optional() })),
   contact: z
     .strictObject({
       email: z.email('is not an email address').optional(),

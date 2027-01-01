@@ -12,6 +12,7 @@ A band that asks for one thing, such as donating or signing up.
 - `text` (optional, string): One or two sentences on why.
 - `buttonLabel` (needed, string): What the button says.
 - `buttonHref` (needed, string): Where the button goes: a page here, or a full address such as your donation page.
+- `ifPage` (optional, string): The name of a page. The band shows only while that page exists.
 
 ## Card
 

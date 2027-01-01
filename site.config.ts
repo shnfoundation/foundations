@@ -17,6 +17,7 @@ export default defineSite({
     { label: 'Get started', href: '/install/' },
     { label: 'About', href: '/about/' },
     { label: 'Blog', href: '/blog/' },
+    { label: 'Services', href: '/services/', ifPage: 'services' },
     { label: 'Contact', href: '/contact/' },
   ],
 
