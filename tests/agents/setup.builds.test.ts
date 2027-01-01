@@ -148,8 +148,8 @@ it('takes the services page, and every link to it, when other words are kept', a
   site.write('.github/build-notes.mjs', 'x\n')
   await save()
   site.edit('site.config.ts', 'contact: {}', "contact: { email: 'me@ours.invalid' }")
-  // One word changed, and it still names SHN Inc.
-  site.edit(SERVICES, 'What we offer', 'What we sell')
+  // Changed a little, and it still names SHN Inc.
+  site.write(SERVICES, `${site.read(SERVICES)}\nMore words.\n`)
   await commit()
   const kept = ['site.config.ts', 'src/content/pages/contact.mdx'].map(file => [file, site.read(file)])
   const done = await setup()

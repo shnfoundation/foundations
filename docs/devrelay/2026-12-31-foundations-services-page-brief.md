@@ -7,7 +7,7 @@ repo: shnfoundation/foundations
 priority: Medium
 difficulty: Medium
 artifact: 6470d49e-ac71-44a3-83a9-2ab802c23a56
-published: 76f62b862fc4
+published: 7f0ca4ba1a35
 ---
 
 # Implementation brief: a Services page for the Foundations website
@@ -18,7 +18,7 @@ published: 76f62b862fc4
 
 **Scope:**
 
-- A page at `/services/` (`src/content/pages/services.mdx`), built from the existing sections. The first version is a skeleton: six sections with short words you approve. Details come later. Until the email address is known, the marker `EMAIL ADDRESS TO COME` stands in for it, for building and review only. Nothing unfinished or invented goes live.
+- A page at `/services/` (`src/content/pages/services.mdx`), built from the existing sections. The first version is a skeleton: six sections with short placeholder words, until a content design review and your approval. Until the email address is known, the marker `EMAIL ADDRESS TO COME` stands in for it, for building and review only. Nothing unfinished or invented goes live.
 - "Services" in the menu in `site.config.ts`, before Contact.
 - Links to it from `README.md` and from `contact.mdx`, `install.mdx` and `features.mdx`. "Need help installing, or want more?" opens the contact page until this page is live, then leads here.
 - A line in `privacy.mdx` on what happens to a request.
@@ -49,11 +49,13 @@ published: 76f62b862fc4
 
 Before starting:
 
-- [x] Approve the short words for the six sections. (Approved for the build on 2026-12-31; the developer will read them again before release.)
+- [ ] Approve the short words for the six sections.
+  The build may go ahead with placeholder words. The final words come after a content design review and your approval.
 
 Before merging:
 
 - [ ] Give the public email address for requests (suggested: a shared SHN Inc. one).
+- [ ] Have the words go through a content design review, then approve them.
 - [ ] Have a lawyer or accountant review the service agreement and the tax questions.
 - [ ] Have one team member read the finished page, then say the words are right.
 - [ ] Send a test request to the address, and see it arrive.
@@ -62,7 +64,7 @@ Before merging:
 
 - [x] `/services/` shows the six sections in order, names SHN Inc. and foundations.shninc.dev, and is in the menu, and `/privacy/` says what happens to a request; `npm run check` and `npm run test:ui` exit 0.
 - [ ] The built page has only approved words: the three services and no other, "ask us" with the price known before work starts, and no figure, reply time or invented text. The address marker is the one exception.
-  Blocked: the built page matches the approved words, but the page description and the "Email us" button are labels the developer has not approved yet.
+  Blocked: every word on the page is a placeholder until the content design review and the developer's approval.
 - [ ] A search of the built site finds no `EMAIL ADDRESS TO COME`, and the button writes to the approved address, which also shows as text. This fails until the real address is in.
   Blocked: the real address is not given. The built `/services/` page has `EMAIL ADDRESS TO COME` twice.
 - [x] The README and the built contact, install and features pages link to `/services/`, and the README's help line no longer leads to the contact page.
