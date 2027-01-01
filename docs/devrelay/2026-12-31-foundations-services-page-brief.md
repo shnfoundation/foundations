@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 created: 2026-12-31
 updated: 2026-12-31
 repo: shnfoundation/foundations
@@ -76,4 +76,4 @@ Before merging:
 
 **Delivery:** One pull request with tests and a `CHANGELOG.md` line, once the words are approved.
 
-**Approval:** Awaiting approval. No issue is open yet; one is opened if this is approved. Ask: "Approve and create an issue", "Approve only" or "Request changes"?
+**Approval:** Approved by the developer on 2026-12-31, with an issue. This approves the brief, not the page's words: every developer task and check above is still open, and building waits for the words.
