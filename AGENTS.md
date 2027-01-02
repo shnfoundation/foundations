@@ -34,6 +34,7 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
 - Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.
 - In Foundations itself, every pull request adds a line in plain words under **Unreleased** in `CHANGELOG.md`, newest first, ending with its number, such as `(#12)`. A check asks for it. Add the line before the last push, once the pull request has its number.
+- In Foundations itself, the live site, `foundations.shninc.dev`, is hidden from search engines on purpose until Shawn launches it, so do not remove the tag or report it as a fault. Removing it is a launch step that Shawn decides.
 - In Foundations itself, write the company name as "SHN Inc." (pronounced S-H-N Inc.); keep domains, repository names and identifiers as they are.
 
 ## After a pull request merges
