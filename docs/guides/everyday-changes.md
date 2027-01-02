@@ -36,7 +36,7 @@ The date does not hold a post back. A post with a later date shows as soon as it
 
 ## Words from an agent
 
-An agent can write posts and change words by itself, and you still decide. It works on a branch that starts with `content/` and opens a pull request. Such a branch may change only words and pictures. If it touches anything else, leaves out a title or forgets to describe a picture, it is refused with the reason.
+An agent can write posts and change words by itself, and you still decide. It works on a branch that starts with `content/` and opens a pull request. Such a branch may change only words and pictures. If it touches anything else, leaves out a title or forgets to describe a picture, it is refused with the reason. If your repository is public, [allow this check](set-up.md#6-let-github-check-an-agents-words) once first.
 
 `cms-publish.json` tells agents such as [cm-agent](https://github.com/shawn-sandy/cm-agent) which fields there are. If you change `src/content.config.ts`, update it with:
 

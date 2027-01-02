@@ -70,6 +70,34 @@ dig +short TXT _dmarc.example.org
 
 On GitHub, open **Settings**, **Actions**, **General**. At the bottom, tick **Allow GitHub Actions to create and approve pull requests**. New versions of Foundations then arrive as a pull request. Without it, you get an issue with a link.
 
+## 6. Let GitHub check an agent's words
+
+Skip this if your repository is private. In a public one, GitHub blocks the check on [words from an agent](everyday-changes.md#words-from-an-agent) until you allow it. Until then, every run of **Content check** says "startup failure" and nothing is checked.
+
+On GitHub, open **Settings**. Under **Actions**, choose **Policies** and make a new policy:
+
+- **Name:** Content check
+- **Enforcement:** active
+- **Workflows:** only `.github/workflows/content-check.yml`
+- **Events:** allow only `pull_request_target`
+
+Keep it to that one file. This kind of start is safe there, because the check only reads the change and cannot write anything. In another workflow it may not be.
+
+Your agent can do this instead, if you say yes and it is signed in to GitHub as an admin of the repository. Put your own account and repository in place of `OWNER/REPOSITORY`:
+
+```bash
+gh api -X POST repos/OWNER/REPOSITORY/actions/policies -H "X-GitHub-Api-Version: 2026-03-10" --input - <<'JSON'
+{
+  "name": "Content check",
+  "enforcement": "active",
+  "conditions": { "workflow_path": { "include": [".github/workflows/content-check.yml"], "exclude": [] } },
+  "rules": [{ "type": "restrict_action_events", "parameters": { "allowed_events": ["pull_request_target"] } }]
+}
+JSON
+```
+
+To see it work, look at the next pull request from a `content/` branch: **Content check** ends in a tick, or in a cross with the reason. To undo it, delete the policy.
+
 ## Working on your own computer
 
 You need [Node](https://nodejs.org) 22.23.4 or newer.

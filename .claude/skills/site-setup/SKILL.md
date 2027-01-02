@@ -38,4 +38,6 @@ The person may never have used GitHub or a terminal. You do the technical work; 
 
 8. **Save and go online.** Ask before you save a version and send it to GitHub. Then, unless they already asked for one live site, offer the test site, in these words or your own: "I can give you a second, private copy where every change shows first. The real site changes only when you say so. Would you like that?" If yes, make the branch with `git push origin main:production` and walk them through the two settings in Netlify, one at a time. If no, skip it.
 
+   If their repository is public, GitHub blocks the check on an agent's words until a policy allows it. Explain that, ask, and on a yes follow "Let GitHub check an agent's words" in the guide. A private one needs nothing.
+
 9. **Tell them what is next:** the address, what is still a sample, and three things they can say to you, such as "Change our hours".

@@ -3,6 +3,8 @@ name: Content check
 
 # This kind of start uses the file on main, so a change cannot switch off its own check. It is safe here:
 # the change is only read, never run, and the job may not write anything.
+# GitHub blocks this start in a public repository until an Actions policy allows it for this file. Without one,
+# every run ends in "startup failure". See "Let GitHub check an agent's words" in docs/guides/set-up.md.
 on:
   pull_request_target:
 
