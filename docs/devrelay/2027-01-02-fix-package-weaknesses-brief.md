@@ -6,9 +6,14 @@ repo: shnfoundation/foundations
 priority: High
 difficulty: Medium
 artifact: 6a28e733-dca3-4092-af0f-b6b04e71edc4
+issue: https://github.com/shnfoundation/foundations/issues/32
 ---
 
 # Implementation brief: Fix the weak packages Snyk found
+
+**View:** [published page](https://claude.ai/artifact/E7KtJBJ3ttJuVs3MYgRqGF)
+
+**Issue:** [#32](https://github.com/shnfoundation/foundations/issues/32)
 
 **Goal:** Foundations, and every site built on it, installs with no known package weaknesses. Today `npm audit` lists 18 packages, 3 of them high. That is the likely reason Snyk is red on [ShawnSandy.dev](https://github.com/shawn-sandy/shawnsandy-dev/pull/121), which uses the same packages.
 
@@ -57,4 +62,4 @@ artifact: 6a28e733-dca3-4092-af0f-b6b04e71edc4
 
 **Delivery:** One pull request with the tests, the guides and a `CHANGELOG.md` line, merged once every check is green. Then the same files go into pull request 121. Foundations is tagged 0.1.0 only after Snyk passes there.
 
-**Approval:** Approved by the developer on 2027-01-02, with the build and the merge.
+**Approval:** Approved by the developer on 2027-01-02. Building waits until the developer says to start.
