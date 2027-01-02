@@ -3,8 +3,16 @@ name: Content check
 
 # This kind of start uses the file on main, so a change cannot switch off its own check. It is safe here:
 # the change is only read, never run, and the job may not write anything.
+# GitHub blocks this start in a public repository until an Actions policy allows it for this file. Without one,
+# every run ends in "startup failure". See "Let GitHub check an agent's words" in docs/guides/set-up.md.
 on:
   pull_request_target:
+    # Only a change to words starts it. Do not make this a required check: when a filter skips it, GitHub
+    # waits for it for ever and nobody can merge.
+    paths:
+      - 'src/content/**/*.md'
+      - 'src/content/**/*.mdx'
+      - 'src/content/words.json'
 
 permissions:
   contents: read
