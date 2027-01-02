@@ -39,4 +39,4 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 
 ## After a pull request merges
 
-Document it with the `build-story` skill (`.claude/skills/build-story/SKILL.md`). It turns the pull request's Build notes, code and review into a Markdown guide in `docs/case-study/`. Several can be done in one go, so offer it when a lane or a day's work is finished. Do not write entries on a feature branch. The usage guide for people is `docs/case-study/README.md`.
+Document it with the `build-story` skill (`.claude/skills/build-story/SKILL.md`). It turns the pull request's Build notes, code and review into a Markdown guide in `docs/case-study/`. In Foundations itself, every merged pull request gets an entry, without waiting to be asked. The session that merged it writes it, or the next one that works here. Several can share one pull request. The only ones that get no entry are the build story's own, labelled `build-story`. Do not write entries on a feature branch, and merging them still needs Shawn's yes. The usage guide for people is `docs/case-study/README.md`.
