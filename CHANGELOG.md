@@ -6,6 +6,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- The build story has entries for the two changes merged after it was caught up, and its log is rebuilt (#39)
 - Fixed: the check on an agent's words never ran, because GitHub now blocks how it starts in public repositories. A policy allows it here. A public site made from Foundations needs the same policy once: see step 6 of the setup guide (#38)
 - The check on an agent's words starts only when a page, a post or `words.json` changes. A `content/` branch with only code or only pictures is not checked. Do not make it a required check. To get this in a site you already have, copy `content-check.yml` from `scripts/site-files/workflows/` to `.github/workflows/` (#38)
 - Agents are now told that the live site is hidden from search engines on purpose until launch, so they leave it that way, and to write a build story entry after every merge without being asked. Nothing in the code changed (#36)
