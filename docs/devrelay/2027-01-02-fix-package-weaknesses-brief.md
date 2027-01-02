@@ -6,7 +6,7 @@ repo: shnfoundation/foundations
 priority: High
 difficulty: Medium
 artifact: 6a28e733-dca3-4092-af0f-b6b04e71edc4
-published: 9d3ac5d79da5
+published: 6f924fcf0966
 issue: https://github.com/shnfoundation/foundations/issues/32
 ---
 
@@ -17,6 +17,8 @@ issue: https://github.com/shnfoundation/foundations/issues/32
 **Issue:** [#32](https://github.com/shnfoundation/foundations/issues/32)
 
 **Goal:** Foundations, and every site built on it, installs with no known package weaknesses. Today `npm audit` lists 18 packages, 3 of them high. That is the likely reason Snyk is red on [ShawnSandy.dev](https://github.com/shawn-sandy/shawnsandy-dev/pull/121), which uses the same packages.
+
+**Snyk:** [your projects](https://app.snyk.io/org/shawn-sandy/projects), [the report on ShawnSandy.dev](https://app.snyk.io/org/shawn-sandy/pr-checks/14b978fc-cf69-4844-8af0-2b58fb17bc6d), and [how to add a GitHub repository](https://docs.snyk.io/developer-tools/scm-integrations/organization-level-integrations/github). The first two need your Snyk sign-in.
 
 **Scope:**
 
@@ -35,6 +37,7 @@ issue: https://github.com/shnfoundation/foundations/issues/32
 - Make `npm run upgrade` carry `overrides` to a site, with its own rules (see Constraints). Today it skips them.
 - A test that runs the forced packages: shrink an SVG, zip a function, and pack and unpack an archive. No test does that today.
 - Update `docs/guides/upgrade.md`, and say in `docs/architecture.md` why each override is there and when to remove it.
+- Add Snyk to Foundations itself, so it checks every pull request here. It is not connected today.
 
 **Constraints:**
 
@@ -45,15 +48,22 @@ issue: https://github.com/shnfoundation/foundations/issues/32
 - Upgrade, when a site uses that package directly: leave the override out, and say so. Otherwise npm refuses to install.
 - An override can be a group, as above. Today's merge code crashes on one.
 - A site upgrades with the command it already has, so this must be in 0.1.0, the first tag. ShawnSandy.dev has the older command and gets these files by hand.
-- Not included: a regular check for new weaknesses, other updates, or the header work in [#31](https://github.com/shnfoundation/foundations/issues/31).
+- Snyk never holds a key in this repository: it connects through the developer's Snyk account. A Snyk check that is missing counts as not done, not as passed.
+- Not included: adding Snyk to the developer's other sites, which the developer reviews first, other package updates, or the header work in [#31](https://github.com/shnfoundation/foundations/issues/31).
 
 **Tried already:** In a throwaway copy with these overrides, `npm audit` found 0 weaknesses. `npm run check`, all 24 browser tests and all 47 tests in `npm run test:builds` passed, and so did a quick try of the SVG, zip and archive work. Snyk has not been run, and the upgrade change is not built.
+
+**Developer handoff:**
+
+Before starting:
+
+- [ ] Add `shnfoundation/foundations` to your Snyk projects, with pull request checks on.
 
 **Acceptance criteria:**
 
 - [ ] After a clean `npm ci`, `npm audit` reports 0 weaknesses.
-- [ ] `npm run check`, `npm run test:ui` and `npm run test:builds` exit 0.
-- [ ] The SVG, zip and archive test passes with the fixed versions.
+- [ ] `npm run check`, with the new SVG, zip and archive test in it, `npm run test:ui` and `npm run test:builds` exit 0.
+- [ ] Snyk reports on the pull request that builds this, and passes.
 - [ ] An upgrade adds an override the site never had, also when the site's starting release had it, and removes an unchanged one that Foundations dropped (unit test).
 - [ ] An upgrade keeps an override the site changed, newer or older, grouped or not, and names it in its report (unit test).
 - [ ] A site that uses `tar` directly at another version still installs after an upgrade, and the report says the override was left out (test).
@@ -63,4 +73,4 @@ issue: https://github.com/shnfoundation/foundations/issues/32
 
 **Delivery:** One pull request with the tests, the guides and a `CHANGELOG.md` line, merged once every check is green. Then the same files go into pull request 121. Foundations is tagged 0.1.0 only after Snyk passes there.
 
-**Approval:** Approved by the developer on 2027-01-02. Building waits until the developer says to start.
+**Approval:** Approved by the developer on 2027-01-02. The developer then asked for the Snyk links and for Snyk on Foundations itself. Building waits until the developer says to start.
