@@ -1,5 +1,4 @@
 ---
-title: This one is not finished
 description: A draft stays off the site until you change draft to false.
 date: 2026-12-20
 tags: [drafts]
