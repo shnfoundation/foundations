@@ -6,6 +6,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- The plan for fixing known weaknesses in the packages Foundations brings in is approved, and has its own issue. Nothing in it is built yet (#33)
 - The version is 0.1.0, the first one to be released. The files said 1.1.0, but nothing had been released under that number (#30)
 - The guides now have the setup steps that were missing: Google sign-in on the real site, the DNS records to expect, protecting a domain from fake email, keys in a worktree, and deleting an old database project (#29)
 - The free version and handover plan is approved, and has its own issue. Nothing in it is built yet (#28)
