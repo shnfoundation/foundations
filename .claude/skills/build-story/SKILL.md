@@ -22,7 +22,7 @@ The usage guide for people is `docs/case-study/README.md`. Keep it in step when 
 
 ## When to write
 
-Write an entry **after** the pull request merges. By then the reviews are in, so the entry can tell what went wrong too, and writing it does not restart that pull request's checks.
+Every merged pull request gets an entry, without waiting to be asked. Write it **after** the merge. By then the reviews are in, so the entry can tell what went wrong too, and writing it does not restart that pull request's checks.
 
 Several merged pull requests can be written up in one go. Put the entries on a branch named `docs/build-story-<date>` and open one pull request labelled `build-story`. That label keeps the log from documenting itself.
 
