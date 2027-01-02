@@ -1,11 +1,12 @@
 # Changelog
 
-What changed, newest first. Every pull request adds a line under Unreleased. When a version is made, those lines move under its number. A version is a tag such as `v1.0.0`.
+What changed, newest first. Every pull request adds a line under Unreleased. When a version is made, those lines move under its number. A version is a tag such as `v0.1.0`.
 
 ## Unreleased
 
 Merged since part 1 (#5).
 
+- The version is 0.1.0, the first one to be released. The files said 1.1.0, but nothing had been released under that number (#30)
 - The guides now have the setup steps that were missing: Google sign-in on the real site, the DNS records to expect, protecting a domain from fake email, keys in a worktree, and deleting an old database project (#29)
 - The free version and handover plan is approved, and has its own issue. Nothing in it is built yet (#28)
 - A Services page on Foundations' own website says what SHN Inc. offers for pay and how to ask, and setup removes it from new sites. A menu item or call to action can now show only while a page exists (#25)
@@ -40,7 +41,7 @@ Merged since part 1 (#5).
 - Claude reviews pull requests, and answers when it is mentioned on GitHub (#8)
 - The build story covers pull requests 3, 4 and 5 (#7)
 
-## 1.0.0, not released yet
+## 0.1.0, not released yet
 
 The first version. It replaces the `astro-basics` template, and starts fresh.
 
@@ -48,7 +49,7 @@ The first version. It replaces the `astro-basics` template, and starts fresh.
 - 14 page sections that need no code
 - One settings file, `site.config.ts`, and one file for colours and font, `src/site/brand.css`
 - Light and dark themes
-- Switches for sign-in, a database, error reports, email, phone install and staff screens. All are off, and the first providers come in the next version.
+- Switches for sign-in, a database, error reports, email, phone install and staff screens. All are off.
 - A test site and a real site from one repository, with a Release action that can undo itself
 - `npm run upgrade`, and a weekly pull request when there is a new version
 - Agent skills to set up, design, build, manage, release and upgrade a site, and `cms-publish.json` for publishing agents
