@@ -79,6 +79,16 @@ Then turn on the switch: `database: 'supabase'`, with `auth: 'clerk'`. See [Turn
 4. Publish a new deploy. Then release, as [Test and release](test-and-release.md) says. With one site and no `production` branch, merging is already live, so add these values before you merge.
 5. Sign up on the real site and do step 6 again. The test database and the real one share no people, so you make the first super admin in each.
 
+## Delete a project you no longer need
+
+Deleting cannot be undone. Supabase removes the data, the people in it and the backups.
+
+1. Check that nothing still uses it: no Netlify variable, no `.env`, no GitHub setting and no other app holds its address or ID.
+2. If you may want anything back, save a copy first, and check the file holds what you expect. `supabase db dump` saves only the structure unless you ask for the data too, with `--data-only`. It leaves out Supabase's own tables and uploaded files. Keep the copy private, since it can hold people's details.
+3. In the project, open **Project Settings**, **General**, **Delete project**. Check the project's name, type it and confirm.
+
+Not sure yet? A free project can be paused instead.
+
 ## Common traps
 
 | What happens                                 | Why, and what to do                                                                                  |
