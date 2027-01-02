@@ -1,12 +1,12 @@
 ---
 status: approved
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2027-01-02
 repo: shnfoundation/foundations
 priority: Medium
 difficulty: Small
 artifact: ce3d82d3-a58c-4fd4-8ed5-3128785fd2b1
-published: 39da67eeb556
+published: 5cf2430892ce
 ---
 
 # Implementation brief: Foundations on foundations.shninc.dev
@@ -70,6 +70,7 @@ Before merging:
 - [ ] `dig` shows `foundations.shninc.dev` resolving and `v=spf1 -all` on `shninc.dev`, and neither the apex nor `www` serves this site.
 - [ ] `https://foundations.shninc.dev/version.json` loads with a valid certificate and the same commit and stage as the first check.
 - [ ] The home page there has no "Test site" label and no `noindex` tag, and a made-up path returns 404.
+  Note, 2027-01-02: the live site is hidden from search engines on purpose until Shawn launches it, so a `noindex` tag there is expected until then. At launch, take the search tag off and check the live pages.
 - [ ] `https://main--shn-foundations.netlify.app/` still shows stage `staging`, the label and `noindex`.
 - [ ] The Release action, run from `main` with "Show what would go live", ends with "Nothing to release".
 
@@ -137,6 +138,7 @@ gh variable set SITE_URL --repo shnfoundation/foundations --body "https://shn-fo
 ## Known limits
 
 - The live site shows the sample organization, Riverside Neighbors. It is open to search engines, and its canonical links and sitemap point to `example.org`. Fixing that is a code change.
+  Note, 2027-01-02: it is now hidden from search engines on purpose until Shawn launches it.
 - A real release and undo are not tested here: right after step 5 there is nothing to release.
 
 ## Netlify behavior
