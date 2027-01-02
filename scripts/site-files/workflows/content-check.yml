@@ -7,6 +7,12 @@ name: Content check
 # every run ends in "startup failure". See "Let GitHub check an agent's words" in docs/guides/set-up.md.
 on:
   pull_request_target:
+    # Only a change to words starts it. Do not make this a required check: when a filter skips it, GitHub
+    # waits for it for ever and nobody can merge.
+    paths:
+      - 'src/content/**/*.md'
+      - 'src/content/**/*.mdx'
+      - 'src/content/words.json'
 
 permissions:
   contents: read

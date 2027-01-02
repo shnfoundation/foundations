@@ -7,6 +7,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 Merged since part 1 (#5).
 
 - Fixed: the check on an agent's words never ran, because GitHub now blocks how it starts in public repositories. A policy allows it here. A public site made from Foundations needs the same policy once: see step 6 of the setup guide (#38)
+- The check on an agent's words starts only when a page, a post or `words.json` changes. A `content/` branch with only code or only pictures is not checked. Do not make it a required check. To get this in a site you already have, copy `content-check.yml` from `scripts/site-files/workflows/` to `.github/workflows/` (#38)
 - The part 1 plan says what is proven and what is still missing for each open item. It and the website brief say the live site is hidden from search engines on purpose until launch. Nothing in the code changed (#34)
 - The plan for fixing known weaknesses in the packages Foundations brings in is approved, and has its own issue. Nothing in it is built yet (#33)
 - The version is 0.1.0, the first one to be released. The files said 1.1.0, but nothing had been released under that number (#30)

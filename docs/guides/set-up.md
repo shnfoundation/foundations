@@ -96,7 +96,7 @@ gh api -X POST repos/OWNER/REPOSITORY/actions/policies -H "X-GitHub-Api-Version:
 JSON
 ```
 
-To see it work, look at the next pull request from a `content/` branch: **Content check** ends in a tick, or in a cross with the reason. To undo it, delete the policy.
+To see it work, look at the next pull request from a `content/` branch that changes a page or a post: **Content check** ends in a tick, or in a cross with the reason. To undo it, delete the policy.
 
 ## Working on your own computer
 

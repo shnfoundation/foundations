@@ -38,6 +38,10 @@ The date does not hold a post back. A post with a later date shows as soon as it
 
 An agent can write posts and change words by itself, and you still decide. It works on a branch that starts with `content/` and opens a pull request. Such a branch may change only words and pictures. If it touches anything else, leaves out a title or forgets to describe a picture, it is refused with the reason. If your repository is public, [allow this check](set-up.md#6-let-github-check-an-agents-words) once first.
 
+The check starts only when the pull request changes a page, a post or `src/content/words.json`. So a `content/` branch that changes only code, or only pictures, is not checked: look at those yourself before you merge. A change that mixes words and code is still checked, and refused.
+
+**Do not make Content check a required check on GitHub.** When it has nothing to check it does not start, and GitHub would wait for it for ever and block the merge. A refusal is a red cross. It does not lock the merge button, so look before you merge.
+
 `cms-publish.json` tells agents such as [cm-agent](https://github.com/shawn-sandy/cm-agent) which fields there are. If you change `src/content.config.ts`, update it with:
 
 ```bash
