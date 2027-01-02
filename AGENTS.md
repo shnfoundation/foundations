@@ -34,8 +34,9 @@ The skills are in `.claude/skills/`. The same steps for people are in `docs/guid
 - With every switch off a page sends at most 12 KB of styles and 10 KB of scripts, compressed. A test checks it.
 - Words on the page come from content, `site.config.ts` or `src/content/words.json`, never from a component.
 - In Foundations itself, every pull request adds a line in plain words under **Unreleased** in `CHANGELOG.md`, newest first, ending with its number, such as `(#12)`. A check asks for it. Add the line before the last push, once the pull request has its number.
+- In Foundations itself, the live site, `foundations.shninc.dev`, is hidden from search engines on purpose until Shawn launches it, so do not remove the tag or report it as a fault. Removing it is a launch step that Shawn decides.
 - In Foundations itself, write the company name as "SHN Inc." (pronounced S-H-N Inc.); keep domains, repository names and identifiers as they are.
 
 ## After a pull request merges
 
-Document it with the `build-story` skill (`.claude/skills/build-story/SKILL.md`). It turns the pull request's Build notes, code and review into a Markdown guide in `docs/case-study/`. Several can be done in one go, so offer it when a lane or a day's work is finished. Do not write entries on a feature branch. The usage guide for people is `docs/case-study/README.md`.
+Document it with the `build-story` skill (`.claude/skills/build-story/SKILL.md`). It turns the pull request's Build notes, code and review into a Markdown guide in `docs/case-study/`. In Foundations itself, every merged pull request gets an entry, without waiting to be asked. The session that merged it writes it, or the next one that works here. Several can share one pull request. The only ones that get no entry are the build story's own, labelled `build-story`. Do not write entries on a feature branch, and merging them still needs Shawn's yes. The usage guide for people is `docs/case-study/README.md`.
