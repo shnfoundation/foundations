@@ -124,7 +124,7 @@ On GitHub, open **Settings**, **Secrets and variables**, **Actions**, and add:
 | Secrets   | `PRODUCTION_DB_PASSWORD` | The real project's database password                             |
 | Secrets   | `SUPABASE_ACCESS_TOKEN`  | A Supabase access token, from your Supabase account              |
 
-A site made before version 1.1.0 also needs two files. Copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/`.
+A site made before December 31, 2026 also needs two files. Copy `migrations.yml` and `release.yml` from `scripts/site-files/workflows/` to `.github/workflows/`.
 
 **With one site and no test site,** put your one project in `STAGING_PROJECT_ID` and `STAGING_DB_PASSWORD`, and leave the two `PRODUCTION` names out. Every merge then applies its changes. The site is published at the same moment, so pages that need the change may fail for a few minutes.
 
