@@ -6,6 +6,7 @@ repo: shnfoundation/foundations
 priority: High
 difficulty: Medium
 artifact: 6a28e733-dca3-4092-af0f-b6b04e71edc4
+published: 9d3ac5d79da5
 issue: https://github.com/shnfoundation/foundations/issues/32
 ---
 
