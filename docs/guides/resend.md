@@ -15,6 +15,7 @@ One domain serves both your test site and your real site.
    - Type only the part before your domain. For `resend._domainkey.app.example.org`, enter `resend._domainkey.app`.
    - Netlify cannot edit a record. Delete it and add it again.
    - You do not need the record for receiving email.
+   - Give the sending name its own DMARC record too: a TXT record named `_dmarc.mail` for `mail.example.org`, with `v=DMARC1; p=none;`. If that name already has one, such as the one Clerk asked for, keep it and add nothing. See [email protection](set-up.md#protect-a-domain-from-fake-email).
 3. Click **I've added the records** and wait for **Verified**. It can take minutes or hours.
 
 ## 3. Make the keys

@@ -39,6 +39,33 @@ Now `main` is your test site, at `https://main--your-site.netlify.app`, and `pro
 
 In Netlify, open **Domain management** and follow the steps there. Then change `url` in `site.config.ts` to the new address. If you have a test site, add its address too, or releases stop: `stagingUrl: 'https://main--your-site.netlify.app'`.
 
+### Protect a domain from fake email
+
+Do this if you own a domain such as `example.org` and **nobody sends email from it**: no mailbox and no newsletter ends in `@example.org`. If anyone does, leave these records to your email provider.
+
+Two TXT records tell other mail servers what to do with fakes. Add them where your domain's nameservers point. In Netlify, open **Domains**, choose the domain, then **Add new record**.
+
+| Record | Name     | Value                 | What it says                                                            |
+| ------ | -------- | --------------------- | ----------------------------------------------------------------------- |
+| SPF    | `@`      | `v=spf1 -all`         | No server may send mail as `example.org`                                |
+| DMARC  | `_dmarc` | `v=DMARC1; p=reject;` | Refuse mail that shows `example.org` as its sender and fails the checks |
+
+`@` means the domain itself. SPF checks a hidden return address, and DMARC checks the "From" line people see, so you want both. Keep only one SPF record on a name: if there is one, change it instead of adding another.
+
+**Subdomains.** The SPF record covers `example.org` only, so the records Resend and Clerk ask for under names such as `mail.example.org` are left alone. DMARC is different: this rule also covers any subdomain that has no `_dmarc` record of its own. So before you add it, give every subdomain that sends mail its own record, as the [Clerk](clerk.md#4-the-real-site) and [Resend](resend.md#2-verify-your-domain) guides say. We have tried the SPF record, not `p=reject`.
+
+**Before you ever send mail from `example.org` itself,** change both first. Put in the SPF value and the signing records your mail provider gives you, and set DMARC to `p=none` until you know mail arrives.
+
+To check, run these on a Mac and look for your values. On Windows, use `nslookup -type=TXT` with the same names.
+
+```bash
+dig +short TXT example.org
+```
+
+```bash
+dig +short TXT _dmarc.example.org
+```
+
 ## 5. Let updates arrive
 
 On GitHub, open **Settings**, **Actions**, **General**. At the bottom, tick **Allow GitHub Actions to create and approve pull requests**. New versions of Foundations then arrive as a pull request. Without it, you get an issue with a link.
@@ -57,6 +84,8 @@ npm run dev
 
 Then open `http://localhost:4321`. A site with every extra off needs no keys and no `.env` file.
 
+**If your agent works in a worktree** (a second copy of the project's folder, such as one under `.claude/worktrees/`), it reads the `.env` in that copy, not the one at the top of your project. A new worktree does not get your `.env`. Put the keys in the folder the agent is working in.
+
 ## If something goes wrong
 
 | What you see                   | What to do                                                                                      |
@@ -65,3 +94,4 @@ Then open `http://localhost:4321`. A site with every extra off needs no keys and
 | Netlify says the deploy failed | Open the deploy and read the last lines, or give them to your agent. Your site stays as it was. |
 | "Port 4321 is in use"          | Another copy is running. Close it, or run `npm run dev -- --port 4322`.                         |
 | "Unsupported engine"           | Your Node is too old. Install the newest one from nodejs.org.                                   |
+| Keys in `.env` are "MISSING"   | The agent may be in a worktree, which has its own `.env`.                                       |
