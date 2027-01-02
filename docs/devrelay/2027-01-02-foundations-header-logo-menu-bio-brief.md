@@ -6,11 +6,14 @@ repo: shnfoundation/foundations
 priority: High
 difficulty: Medium
 artifact: 53cc1876-bc53-4660-a181-8136409ad645
+issue: https://github.com/shnfoundation/foundations/issues/31
 ---
 
 # Implementation brief: A logo, an open menu and a short bio
 
 **View:** [published page](https://claude.ai/artifact/BMAU2FhKTCi8mceDLEDsd6)
+
+**Issue:** [#31](https://github.com/shnfoundation/foundations/issues/31)
 
 **Goal:** A site built with Foundations can show its own logo, keep its menu open on wide screens, and say who writes it, all from `site.config.ts`. Today the header shows only the name and hides the menu behind a button at every width, and a site that edits it clashes with the next upgrade. [ShawnSandy.dev](https://github.com/shawn-sandy/shawnsandy-dev/issues/119) needs this before it can move to Foundations.
 
