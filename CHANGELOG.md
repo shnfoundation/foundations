@@ -6,6 +6,7 @@ What changed, newest first. Every pull request adds a line under Unreleased. Whe
 
 Merged since part 1 (#5).
 
+- Agents are now told that the live site is hidden from search engines on purpose until launch, so they leave it that way. Nothing in the code changed (#36)
 - The part 1 plan says what is proven and what is still missing for each open item. It and the website brief say the live site is hidden from search engines on purpose until launch. Nothing in the code changed (#34)
 - The plan for fixing known weaknesses in the packages Foundations brings in is approved, and has its own issue. Nothing in it is built yet (#33)
 - The version is 0.1.0, the first one to be released. The files said 1.1.0, but nothing had been released under that number (#30)
